@@ -10751,7 +10751,8 @@ spreads to where processors are free.
   use at fine granularity.
 - `scope` and `spawn` run any number of tasks for their effects, and
   wait for all of them.
-- `async` and `await` compute values with futures.
+- `async` and `await` compute values with futures. `try-await` polls a
+  future without waiting.
 - `for-range!`, `map-reduce-range`, `fold-map-range`, `for-each!`,
   `map-into!`, `map-reduce`, `fold-map`, `map` and `sort!` operate on
   ranges and on collections, such as vectors and `Seq`s. They split work
@@ -10788,7 +10789,7 @@ the operation signal `TaskAborted`.
 
 ### Types
 
-#### <a href="#coalton-threads-parallel-future-type"><code>Future</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L188-L189">src</a></sub></sup><a name="coalton-threads-parallel-future-type"></a>
+#### <a href="#coalton-threads-parallel-future-type"><code>Future</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L214-L215">src</a></sub></sup><a name="coalton-threads-parallel-future-type"></a>
 
 The eventual value of a parallel computation started with `async`.
 
@@ -10803,7 +10804,7 @@ The eventual value of a parallel computation started with `async`.
 
 ***
 
-#### <a href="#coalton-threads-parallel-scope-type"><code>Scope</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L170-L171">src</a></sub></sup><a name="coalton-threads-parallel-scope-type"></a>
+#### <a href="#coalton-threads-parallel-scope-type"><code>Scope</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L196-L197">src</a></sub></sup><a name="coalton-threads-parallel-scope-type"></a>
 
 A scope in which tasks can be spawned with `spawn`. See `scope`.
 
@@ -10818,7 +10819,7 @@ A scope in which tasks can be spawned with `spawn`. See `scope`.
 
 ***
 
-#### <a href="#coalton-threads-parallel-taskaborted-type"><code>TaskAborted</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L147-L148">src</a></sub></sup><a name="coalton-threads-parallel-taskaborted-type"></a>
+#### <a href="#coalton-threads-parallel-taskaborted-type"><code>TaskAborted</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L173-L174">src</a></sub></sup><a name="coalton-threads-parallel-taskaborted-type"></a>
 
 Signaled by an operation waiting for a task that was unwound before it finished, for example because its worker thread was interrupted.
 
@@ -10836,7 +10837,7 @@ Signaled by an operation waiting for a task that was unwound before it finished,
 
 ### Classes
 
-#### <a href="#coalton-threads-parallel-parallelfoldable-class"><code>ParallelFoldable</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L269-L278">src</a></sub></sup><a name="coalton-threads-parallel-parallelfoldable-class"></a>
+#### <a href="#coalton-threads-parallel-parallelfoldable-class"><code>ParallelFoldable</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L302-L311">src</a></sub></sup><a name="coalton-threads-parallel-parallelfoldable-class"></a>
 <code><a href="#coalton-threads-parallel-parallelfoldable-class">ParallelFoldable</a> :F :A</code>
 
 
@@ -10863,7 +10864,7 @@ style="display:inline-flex;align-items:center;margin-left:8px;padding:2px 7px;bo
 
 ***
 
-#### <a href="#coalton-threads-parallel-parallelmap-class"><code>ParallelMap</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L349-L351">src</a></sub></sup><a name="coalton-threads-parallel-parallelmap-class"></a>
+#### <a href="#coalton-threads-parallel-parallelmap-class"><code>ParallelMap</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L382-L384">src</a></sub></sup><a name="coalton-threads-parallel-parallelmap-class"></a>
 <code><a href="#coalton-threads-parallel-parallelmap-class">ParallelMap</a> :F</code>
 
 
@@ -10886,7 +10887,7 @@ Methods:
 
 ### Values
 
-#### <a href="#coalton-threads-parallel-async-value"><code>(ASYNC THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L192-L195">src</a></sub></sup><a name="coalton-threads-parallel-async-value"></a>
+#### <a href="#coalton-threads-parallel-async-value"><code>(ASYNC THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L218-L221">src</a></sub></sup><a name="coalton-threads-parallel-async-value"></a>
 <code>&forall; :A. (Void &rarr; :A) &rarr; <a href="#coalton-threads-parallel-future-type">Future</a> :A</code>
 
 Start computing `thunk` in parallel, returning a future for its value.
@@ -10895,10 +10896,10 @@ Start computing `thunk` in parallel, returning a future for its value.
 
 ***
 
-#### <a href="#coalton-threads-parallel-await-value"><code>(AWAIT FUTURE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L198-L203">src</a></sub></sup><a name="coalton-threads-parallel-await-value"></a>
+#### <a href="#coalton-threads-parallel-await-value"><code>(AWAIT FUTURE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L224-L229">src</a></sub></sup><a name="coalton-threads-parallel-await-value"></a>
 <code>&forall; :A. <a href="#coalton-threads-parallel-future-type">Future</a> :A &rarr; :A</code>
 
-Wait for `future` and return its value. If its computation signaled an error, signal it again. A future may be awaited any number of times, from any thread.
+Wait for `future` and return its value. If its computation signaled an error, signal it again. A future may be awaited any number of times. In a `worker-around` hook before or after `run`, `await` signals `Panic` instead of waiting for an unfinished future. Use `try-await` to poll it there.
 
 A worker awaiting a computation that has not started runs it itself; a worker awaiting a computation in progress runs other tasks of its own computation in the meantime.
 
@@ -10906,16 +10907,16 @@ A worker awaiting a computation that has not started runs it itself; a worker aw
 
 ***
 
-#### <a href="#coalton-threads-parallel-done?-value"><code>(DONE? FUTURE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L206-L209">src</a></sub></sup><a name="coalton-threads-parallel-done?-value"></a>
+#### <a href="#coalton-threads-parallel-done?-value"><code>(DONE? FUTURE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L232-L235">src</a></sub></sup><a name="coalton-threads-parallel-done?-value"></a>
 <code>&forall; :A. <a href="#coalton-threads-parallel-future-type">Future</a> :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
-Has the computation of `future` finished?
+Has the computation of `future` finished? Once true, it stays true: a subsequent `await` does not wait or run other tasks.
 
 
 
 ***
 
-#### <a href="#coalton-threads-parallel-fold-map-value"><code>(FOLD-MAP F COLLECTION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L345-L347">src</a></sub></sup><a name="coalton-threads-parallel-fold-map-value"></a>
+#### <a href="#coalton-threads-parallel-fold-map-value"><code>(FOLD-MAP F COLLECTION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L378-L380">src</a></sub></sup><a name="coalton-threads-parallel-fold-map-value"></a>
 <code>&forall; :A :M :F. (<a href="#coalton-classes-monoid-class">Monoid</a> :M) (<a href="#coalton-threads-parallel-parallelfoldable-class">ParallelFoldable</a> :F :A) &rArr; (:A &rarr; :M) * :F &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; :M</code>
 
 Combine the values of `f` on the elements of `collection` with `<>`, in parallel. See `map-reduce-range`.
@@ -10924,7 +10925,7 @@ Combine the values of `f` on the elements of `collection` with `<>`, in parallel
 
 ***
 
-#### <a href="#coalton-threads-parallel-fold-map-range-value"><code>(FOLD-MAP-RANGE START END F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L235-L237">src</a></sub></sup><a name="coalton-threads-parallel-fold-map-range-value"></a>
+#### <a href="#coalton-threads-parallel-fold-map-range-value"><code>(FOLD-MAP-RANGE START END F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L268-L270">src</a></sub></sup><a name="coalton-threads-parallel-fold-map-range-value"></a>
 <code>&forall; :M. <a href="#coalton-classes-monoid-class">Monoid</a> :M &rArr; <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * (<a href="#coalton-ufix-type">UFix</a> &rarr; :M) &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; :M</code>
 
 Combine the values of `f` on the integers from `start` (inclusive) to `end` (exclusive) with `<>`, in parallel. See `map-reduce-range`.
@@ -10933,7 +10934,7 @@ Combine the values of `f` on the integers from `start` (inclusive) to `end` (exc
 
 ***
 
-#### <a href="#coalton-threads-parallel-for-chunks!-value"><code>(FOR-CHUNKS! START END F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L240-L245">src</a></sub></sup><a name="coalton-threads-parallel-for-chunks!-value"></a>
+#### <a href="#coalton-threads-parallel-for-chunks!-value"><code>(FOR-CHUNKS! START END F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L273-L278">src</a></sub></sup><a name="coalton-threads-parallel-for-chunks!-value"></a>
 <code><a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * (<a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> &rarr; Void) &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; Void</code>
 
 Call `f` on disjoint chunks of consecutive integers that together cover the integers from `start` (inclusive) to `end` (exclusive), in parallel. A chunk is passed as two integers `lo` and `hi`, and contains the integers from `lo` (inclusive) to `hi` (exclusive); it is never empty.
@@ -10944,7 +10945,7 @@ Because `f` processes a whole chunk at a time, it can use an efficient sequentia
 
 ***
 
-#### <a href="#coalton-threads-parallel-for-each!-value"><code>(FOR-EACH! F COLLECTION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L303-L309">src</a></sub></sup><a name="coalton-threads-parallel-for-each!-value"></a>
+#### <a href="#coalton-threads-parallel-for-each!-value"><code>(FOR-EACH! F COLLECTION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L336-L342">src</a></sub></sup><a name="coalton-threads-parallel-for-each!-value"></a>
 <code>&forall; :A :F. <a href="#coalton-threads-parallel-parallelfoldable-class">ParallelFoldable</a> :F :A &rArr; (:A &rarr; Void) * :F &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; Void</code>
 
 Call `f` on every element of `collection`, in parallel. See `for-range!` for `grain`.
@@ -10953,7 +10954,7 @@ Call `f` on every element of `collection`, in parallel. See `for-range!` for `gr
 
 ***
 
-#### <a href="#coalton-threads-parallel-for-range!-value"><code>(FOR-RANGE! START END F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L218-L223">src</a></sub></sup><a name="coalton-threads-parallel-for-range!-value"></a>
+#### <a href="#coalton-threads-parallel-for-range!-value"><code>(FOR-RANGE! START END F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L251-L256">src</a></sub></sup><a name="coalton-threads-parallel-for-range!-value"></a>
 <code><a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * (<a href="#coalton-ufix-type">UFix</a> &rarr; Void) &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; Void</code>
 
 Call `f` on every integer from `start` (inclusive) to `end` (exclusive), in parallel.
@@ -10964,7 +10965,7 @@ By default the range is split adaptively. A positive `grain` instead splits it i
 
 ***
 
-#### <a href="#coalton-threads-parallel-join-value"><code>(JOIN LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L151-L167">src</a></sub></sup><a name="coalton-threads-parallel-join-value"></a>
+#### <a href="#coalton-threads-parallel-join-value"><code>(JOIN LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L177-L193">src</a></sub></sup><a name="coalton-threads-parallel-join-value"></a>
 <code>&forall; :A :B. (Void &rarr; :A) * (Void &rarr; :B) &rarr; :A * :B</code>
 
 Call `left` and `right`, potentially in parallel, and return both of their values.
@@ -10986,7 +10987,7 @@ For example, a parallel Fibonacci function:
 
 ***
 
-#### <a href="#coalton-threads-parallel-map-into!-value"><code>(MAP-INTO! F SOURCE DESTINATION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L314-L327">src</a></sub></sup><a name="coalton-threads-parallel-map-into!-value"></a>
+#### <a href="#coalton-threads-parallel-map-into!-value"><code>(MAP-INTO! F SOURCE DESTINATION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L347-L360">src</a></sub></sup><a name="coalton-threads-parallel-map-into!-value"></a>
 <code>&forall; :A :B :F :G. (<a href="#coalton-randomaccess-randomaccess-class">RandomAccess</a> :F :A) (<a href="#coalton-randomaccess-randomaccess-class">RandomAccess</a> :G :B) &rArr; (:A &rarr; :B) * :F * :G &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; Void</code>
 
 Store the value of `f` on each element of `source` at the same index of `destination`, in parallel. `destination` must be at least as long as `source`. See `for-range!` for `grain`, which is rounded up to a multiple of 64.
@@ -10997,7 +10998,7 @@ The elements are stored in blocks of 64 consecutive indices, starting at multipl
 
 ***
 
-#### <a href="#coalton-threads-parallel-map-reduce-value"><code>(MAP-REDUCE F COMBINE IDENTITY COLLECTION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L332-L340">src</a></sub></sup><a name="coalton-threads-parallel-map-reduce-value"></a>
+#### <a href="#coalton-threads-parallel-map-reduce-value"><code>(MAP-REDUCE F COMBINE IDENTITY COLLECTION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L365-L373">src</a></sub></sup><a name="coalton-threads-parallel-map-reduce-value"></a>
 <code>&forall; :A :B :F. <a href="#coalton-threads-parallel-parallelfoldable-class">ParallelFoldable</a> :F :A &rArr; (:A &rarr; :B) * (:B * :B &rarr; :B) * :B * :F &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; :B</code>
 
 Combine the values of `f` on the elements of `collection` with `combine`, in parallel, or return `identity` if `collection` is empty. See `map-reduce-range`.
@@ -11006,7 +11007,7 @@ Combine the values of `f` on the elements of `collection` with `combine`, in par
 
 ***
 
-#### <a href="#coalton-threads-parallel-map-reduce-chunks-value"><code>(MAP-REDUCE-CHUNKS START END F COMBINE IDENTITY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L249-L267">src</a></sub></sup><a name="coalton-threads-parallel-map-reduce-chunks-value"></a>
+#### <a href="#coalton-threads-parallel-map-reduce-chunks-value"><code>(MAP-REDUCE-CHUNKS START END F COMBINE IDENTITY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L282-L300">src</a></sub></sup><a name="coalton-threads-parallel-map-reduce-chunks-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * (<a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> &rarr; :A) * (:A * :A &rarr; :A) * :A &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; :A</code>
 
 Compute a value with `f` for each of a set of disjoint chunks that together cover the integers from `start` (inclusive) to `end` (exclusive), as in `for-chunks!`, and combine the values with `combine` in the order of the chunks, in parallel. Returns `identity` if the range is empty.
@@ -11030,7 +11031,7 @@ For example, to sum a function over a range with an unboxed accumulator in each 
 
 ***
 
-#### <a href="#coalton-threads-parallel-map-reduce-range-value"><code>(MAP-REDUCE-RANGE START END F COMBINE IDENTITY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L226-L231">src</a></sub></sup><a name="coalton-threads-parallel-map-reduce-range-value"></a>
+#### <a href="#coalton-threads-parallel-map-reduce-range-value"><code>(MAP-REDUCE-RANGE START END F COMBINE IDENTITY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L259-L264">src</a></sub></sup><a name="coalton-threads-parallel-map-reduce-range-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * (<a href="#coalton-ufix-type">UFix</a> &rarr; :A) * (:A * :A &rarr; :A) * :A &key (:grain <a href="#coalton-ufix-type">UFix</a>) &rarr; :A</code>
 
 Combine the values of `f` on the integers from `start` (inclusive) to `end` (exclusive) with `combine`, in parallel, or return `identity` if the range is empty.
@@ -11041,7 +11042,7 @@ Combine the values of `f` on the integers from `start` (inclusive) to `end` (exc
 
 ***
 
-#### <a href="#coalton-threads-parallel-scope-value"><code>(SCOPE F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L174-L179">src</a></sub></sup><a name="coalton-threads-parallel-scope-value"></a>
+#### <a href="#coalton-threads-parallel-scope-value"><code>(SCOPE F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L200-L205">src</a></sub></sup><a name="coalton-threads-parallel-scope-value"></a>
 <code>&forall; (:RESULT Values). (<a href="#coalton-threads-parallel-scope-type">Scope</a> &rarr; :RESULT) &rarr; :RESULT</code>
 
 Call `f` with a new scope, then wait for every task spawned in the scope, and return the values of `f`. Tasks may spawn more tasks in the same scope.
@@ -11052,25 +11053,42 @@ If a task signals an error, `scope` signals it again once all tasks have finishe
 
 ***
 
-#### <a href="#coalton-threads-parallel-set-worker-count!-value"><code>(SET-WORKER-COUNT! COUNT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L120-L123">src</a></sub></sup><a name="coalton-threads-parallel-set-worker-count!-value"></a>
-<code><a href="#coalton-ufix-type">UFix</a> &rarr; Void</code>
+#### <a href="#coalton-threads-parallel-set-worker-count!-value"><code>(SET-WORKER-COUNT! COUNT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L122-L147">src</a></sub></sup><a name="coalton-threads-parallel-set-worker-count!-value"></a>
+<code><a href="#coalton-ufix-type">UFix</a> &key (:worker-around <a href="#coalton-optional-type">Optional</a> (<a href="#coalton-ufix-type">UFix</a> * (Void &rarr; Void) &rarr; Void)) &rarr; Void</code>
 
 Use `count` worker threads, which must be positive, for parallel tasks from now on. This stops the current workers, if any, after they finish all submitted work. It must not be called from a task, nor while other threads are running parallel operations.
 
+A `worker-around` hook, if given, is called by each worker thread when it starts, with the index of the worker and a function `run`, which the hook must call exactly once, from the same thread. `run` executes tasks until the workers are stopped, then returns. Before calling `run`, the hook can prepare the thread, for example by pinning it to a processor, by binding dynamic variables, which the worker's tasks see, or by allocating a resource for the worker; afterwards, it can clean up, as with `protect`. The hook's handlers and resumptions, on the other hand, are invisible to the tasks, which could otherwise unwind `run` through them. Omitting `worker-around` removes any hook.
+
+Outside `run`, the hook may inspect a future with `done?` or `try-await`, but must not submit or wait for pool work, wait for threads that use the pool, or stop or resize the workers. `await` delivers a completed future's value or error as usual, but signals `Panic` if the future is still pending. `worker-index` returns the hook's worker index here too.
+
+The parallel operation that starts the workers waits until every hook has called `run`. If a hook signals an error that it does not handle, or returns without calling `run`, the operation stops the workers and signals that error. Errors that hooks signal later are reported by an error from `shutdown!` or `set-worker-count!`, once the workers have stopped. So is the unwinding of a hook's `run` before the workers stop, for example by terminating its thread, which is not supported: the other workers carry on without it, and if there are none, later parallel operations wait forever.
+
+For example, with `pin-to-processor!`, `make-buffer` and `free-buffer!` provided by the program:
+
+```lisp
+(par:set-worker-count! 8
+  :worker-around (Some (fn (index run)
+                         (pin-to-processor! index)
+                         (dynamic-bind ((*buffer* (make-buffer)))
+                           (protect (run)
+                             (free-buffer! *buffer*))))))
+```
+
 
 
 ***
 
-#### <a href="#coalton-threads-parallel-shutdown!-value"><code>(SHUTDOWN!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L126-L129">src</a></sub></sup><a name="coalton-threads-parallel-shutdown!-value"></a>
+#### <a href="#coalton-threads-parallel-shutdown!-value"><code>(SHUTDOWN!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L150-L153">src</a></sub></sup><a name="coalton-threads-parallel-shutdown!-value"></a>
 <code>Void &rarr; Void</code>
 
-Stop the worker threads after they finish all submitted work. The next parallel operation starts them again. This must not be called from a task, nor while other threads are running parallel operations.
+Stop the worker threads after they finish all submitted work. The next parallel operation starts them again. This must not be called from a task, nor while other threads are running parallel operations. If the workers have a `worker-around` hook (see `set-worker-count!`) that failed, signal its error once the workers have stopped.
 
 
 
 ***
 
-#### <a href="#coalton-threads-parallel-sort!-value"><code>(SORT! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L375-L377">src</a></sub></sup><a name="coalton-threads-parallel-sort!-value"></a>
+#### <a href="#coalton-threads-parallel-sort!-value"><code>(SORT! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L408-L410">src</a></sub></sup><a name="coalton-threads-parallel-sort!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-ord-class">Ord</a> :A &rArr; <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Sort `v` in place in ascending order, in parallel. The sort is stable.
@@ -11079,7 +11097,7 @@ Sort `v` in place in ascending order, in parallel. The sort is stable.
 
 ***
 
-#### <a href="#coalton-threads-parallel-sort-by!-value"><code>(SORT-BY! LESS? V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L368-L371">src</a></sub></sup><a name="coalton-threads-parallel-sort-by!-value"></a>
+#### <a href="#coalton-threads-parallel-sort-by!-value"><code>(SORT-BY! LESS? V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L401-L404">src</a></sub></sup><a name="coalton-threads-parallel-sort-by!-value"></a>
 <code>&forall; :A. (:A * :A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Sort `v` in place, in parallel, ordering elements by `less?`, which must be a strict less-than relation. The sort is stable. If `less?` signals an error, `v` is left unchanged.
@@ -11088,7 +11106,7 @@ Sort `v` in place, in parallel, ordering elements by `less?`, which must be a st
 
 ***
 
-#### <a href="#coalton-threads-parallel-spawn-value"><code>(SPAWN S TASK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L182-L185">src</a></sub></sup><a name="coalton-threads-parallel-spawn-value"></a>
+#### <a href="#coalton-threads-parallel-spawn-value"><code>(SPAWN S TASK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L208-L211">src</a></sub></sup><a name="coalton-threads-parallel-spawn-value"></a>
 <code><a href="#coalton-threads-parallel-scope-type">Scope</a> * (Void &rarr; Void) &rarr; Void</code>
 
 Run `task` in parallel, as part of the scope `s`. Any thread may spawn tasks in a scope until the scope finishes; after that, `spawn` signals an error.
@@ -11097,7 +11115,16 @@ Run `task` in parallel, as part of the scope `s`. Any thread may spawn tasks in 
 
 ***
 
-#### <a href="#coalton-threads-parallel-worker-count-value"><code>(WORKER-COUNT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L114-L117">src</a></sub></sup><a name="coalton-threads-parallel-worker-count-value"></a>
+#### <a href="#coalton-threads-parallel-try-await-value"><code>(TRY-AWAIT FUTURE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L238-L242">src</a></sub></sup><a name="coalton-threads-parallel-try-await-value"></a>
+<code>&forall; :A. <a href="#coalton-threads-parallel-future-type">Future</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
+
+Poll `future` without waiting or running any tasks. Return `None` if its computation has not finished, or `Some` of its value if it has. If the computation failed, signal its error again as `await` does.
+
+
+
+***
+
+#### <a href="#coalton-threads-parallel-worker-count-value"><code>(WORKER-COUNT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L116-L119">src</a></sub></sup><a name="coalton-threads-parallel-worker-count-value"></a>
 <code>Void &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 The number of worker threads that run parallel tasks.
@@ -11106,10 +11133,12 @@ The number of worker threads that run parallel tasks.
 
 ***
 
-#### <a href="#coalton-threads-parallel-worker-index-value"><code>(WORKER-INDEX)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L132-L138">src</a></sub></sup><a name="coalton-threads-parallel-worker-index-value"></a>
+#### <a href="#coalton-threads-parallel-worker-index-value"><code>(WORKER-INDEX)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/parallel.ct#L156-L164">src</a></sub></sup><a name="coalton-threads-parallel-worker-index-value"></a>
 <code>Void &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
-The index, between 0 and `(worker-count)` exclusive, of the worker thread calling this function, or `None` if it is called from another thread. This can be used to give each worker its own scratch space.
+The index, between 0 and `(worker-count)` exclusive, of the calling worker thread, or `None` outside the pool.
+
+The index identifies a worker, not a task. A worker waiting in `join`, `await` or a `scope` may run another task with the same index. Borrow per-worker scratch space only for leaf work, releasing it before calling another parallel operation, or give each active call its own buffer.
 
 
 
@@ -11246,7 +11275,7 @@ Signaled by `join` for a thread that ended without returning a value or signalin
 
 ### Values
 
-#### <a href="#coalton-threads-thread-alive?-value"><code>(ALIVE? THREAD)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L66-L69">src</a></sub></sup><a name="coalton-threads-thread-alive?-value"></a>
+#### <a href="#coalton-threads-thread-alive?-value"><code>(ALIVE? THREAD)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L68-L71">src</a></sub></sup><a name="coalton-threads-thread-alive?-value"></a>
 <code>&forall; :A. <a href="#coalton-threads-thread-thread-type">Thread</a> :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is `thread` still running?
@@ -11255,7 +11284,7 @@ Is `thread` still running?
 
 ***
 
-#### <a href="#coalton-threads-thread-current-name-value"><code>(CURRENT-NAME)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L84-L87">src</a></sub></sup><a name="coalton-threads-thread-current-name-value"></a>
+#### <a href="#coalton-threads-thread-current-name-value"><code>(CURRENT-NAME)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L86-L89">src</a></sub></sup><a name="coalton-threads-thread-current-name-value"></a>
 <code>Void &rarr; <a href="#coalton-string-type">String</a></code>
 
 The name of the calling thread.
@@ -11264,7 +11293,7 @@ The name of the calling thread.
 
 ***
 
-#### <a href="#coalton-threads-thread-join-value"><code>(JOIN THREAD)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L60-L63">src</a></sub></sup><a name="coalton-threads-thread-join-value"></a>
+#### <a href="#coalton-threads-thread-join-value"><code>(JOIN THREAD)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L62-L65">src</a></sub></sup><a name="coalton-threads-thread-join-value"></a>
 <code>&forall; :A. <a href="#coalton-threads-thread-thread-type">Thread</a> :A &rarr; :A</code>
 
 Wait for `thread` to end and return the value of its function. If the function signaled an error, signal it again in the calling thread; if the thread ended without returning, for example because it was terminated, signal `ThreadAborted`. A thread may be joined any number of times.
@@ -11273,7 +11302,7 @@ Wait for `thread` to end and return the value of its function. If the function s
 
 ***
 
-#### <a href="#coalton-threads-thread-name-value"><code>(NAME THREAD)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L72-L75">src</a></sub></sup><a name="coalton-threads-thread-name-value"></a>
+#### <a href="#coalton-threads-thread-name-value"><code>(NAME THREAD)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L74-L77">src</a></sub></sup><a name="coalton-threads-thread-name-value"></a>
 <code>&forall; :A. <a href="#coalton-threads-thread-thread-type">Thread</a> :A &rarr; <a href="#coalton-string-type">String</a></code>
 
 The name of `thread`.
@@ -11282,16 +11311,18 @@ The name of `thread`.
 
 ***
 
-#### <a href="#coalton-threads-thread-spawn-value"><code>(SPAWN THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L51-L57">src</a></sub></sup><a name="coalton-threads-thread-spawn-value"></a>
+#### <a href="#coalton-threads-thread-spawn-value"><code>(SPAWN THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L51-L59">src</a></sub></sup><a name="coalton-threads-thread-spawn-value"></a>
 <code>&forall; :A. (Void &rarr; :A) &key (:name <a href="#coalton-string-type">String</a>) &rarr; <a href="#coalton-threads-thread-thread-type">Thread</a> :A</code>
 
 Start a thread, named `name`, that calls `thunk`. Output from the new thread goes to the output streams of the calling thread.
+
+By default, an unhandled error is saved for `join`. To debug just this thread before it unwinds, bind the Lisp variable `coalton/threads/runtime:*debug-tasks*` to true inside `thunk`. A binding around `spawn` is not inherited. Choose the `TRANSFER-ERROR` restart in the debugger to save the condition for `join` as usual.
 
 
 
 ***
 
-#### <a href="#coalton-threads-thread-yield!-value"><code>(YIELD!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L78-L81">src</a></sub></sup><a name="coalton-threads-thread-yield!-value"></a>
+#### <a href="#coalton-threads-thread-yield!-value"><code>(YIELD!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/threads/thread.ct#L80-L83">src</a></sub></sup><a name="coalton-threads-thread-yield!-value"></a>
 <code>Void &rarr; Void</code>
 
 Offer the processor running the calling thread to other threads.
