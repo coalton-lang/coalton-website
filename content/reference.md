@@ -3307,14 +3307,14 @@ Methods:
 
 Containers which can be unwrapped to get access to their contents.
 
-`(unwrap-or-else succeed fail container)` should invoke the `succeed` continuation on the unwrapped contents of
-`container` when successful, or invoke the `fail` continuation with no arguments (i.e., with `Unit` as an argument)
+`(unwrap-or-else on-success on-failure container)` should invoke the `on-success` continuation on the unwrapped contents of
+`container` when successful, or invoke the `on-failure` continuation with no arguments (i.e., with `Unit` as an argument)
 when unable to unwrap a value.
 
-The `succeed` continuation will often, but not always, be the identity function. `as-optional` passes `Some` to
+The `on-success` continuation will often, but not always, be the identity function. `as-optional` passes `Some` to
 construct an `Optional`.
 
-Typical `fail` continuations are:
+Typical `on-failure` continuations are:
 - Return a default value, or
 - Signal an error.
 
@@ -3568,10 +3568,10 @@ Same as `tryInto` followed by `unwrap`.
 
 ***
 
-#### <a href="#coalton-classes-with-default-value"><code>(WITH-DEFAULT DEFAULT CONTAINER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/classes.ct#L644-L648">src</a></sub></sup><a name="coalton-classes-with-default-value"></a>
+#### <a href="#coalton-classes-with-default-value"><code>(WITH-DEFAULT DEFAULT-VALUE CONTAINER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/classes.ct#L644-L648">src</a></sub></sup><a name="coalton-classes-with-default-value"></a>
 <code>&forall; :ELEMENT (:CONTAINER (Type &rarr; Type)). <a href="#coalton-classes-unwrappable-class">Unwrappable</a> :CONTAINER &rArr; :ELEMENT * :CONTAINER :ELEMENT &rarr; :ELEMENT</code>
 
-Unwrap `container`, returning `default` on failure.
+Unwrap `container`, returning `default-value` on failure.
 
 
 
@@ -7998,7 +7998,7 @@ Run a computation in a modified environment.
 
 ***
 
-#### <a href="#coalton-monad-environment-run-env-value"><code>(RUN-ENV (ENV ENV-COMPUTATION) ENV)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L53-L55">src</a></sub></sup><a name="coalton-monad-environment-run-env-value"></a>
+#### <a href="#coalton-monad-environment-run-env-value"><code>(RUN-ENV (ENV ENV-COMPUTATION) E)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L53-L55">src</a></sub></sup><a name="coalton-monad-environment-run-env-value"></a>
 <code>&forall; :ENV :VALUE. <a href="#coalton-monad-environment-env-type">Env</a> :ENV :VALUE * :ENV &rarr; :VALUE</code>
 
 Run a Env inside an environment.
@@ -8007,7 +8007,7 @@ Run a Env inside an environment.
 
 ***
 
-#### <a href="#coalton-monad-environment-run-envt-value"><code>(RUN-ENVT (ENVT FENV-&gt;VAL) ENV)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L145-L147">src</a></sub></sup><a name="coalton-monad-environment-run-envt-value"></a>
+#### <a href="#coalton-monad-environment-run-envt-value"><code>(RUN-ENVT (ENVT FENV-&gt;VAL) E)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L145-L147">src</a></sub></sup><a name="coalton-monad-environment-run-envt-value"></a>
 <code>&forall; :ENV (:M (Type &rarr; Type)) :VALUE. <a href="#coalton-monad-environment-envt-type">EnvT</a> :ENV :M :VALUE * :ENV &rarr; :M :VALUE</code>
 
 Run a EnvT inside an environment.
