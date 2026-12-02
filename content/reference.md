@@ -109,7 +109,7 @@ A named constructor for function types. `Arrow :a :b` is equivalent to `:a -> :b
 
 ***
 
-#### <a href="#coalton-bit-type"><code>Bit</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L77-L78">src</a></sub></sup><a name="coalton-bit-type"></a>
+#### <a href="#coalton-bit-type"><code>Bit</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L78-L79">src</a></sub></sup><a name="coalton-bit-type"></a>
 
 A single bit, equal to 0 or 1. Uses `cl:bit`.
 
@@ -214,7 +214,7 @@ A character represented by a Common Lisp `cl:character`.
 
 ***
 
-#### <a href="#coalton-double-float-type"><code>Double-Float</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L123-L124">src</a></sub></sup><a name="coalton-double-float-type"></a>
+#### <a href="#coalton-double-float-type"><code>Double-Float</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L124-L125">src</a></sub></sup><a name="coalton-double-float-type"></a>
 
 Deprecated name for F64. This is provided for backward compatibility.
 
@@ -372,7 +372,7 @@ A ratio of integers always in reduced form. Represented by a Common Lisp `cl:rat
 
 ***
 
-#### <a href="#coalton-i16-type"><code>I16</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L101-L102">src</a></sub></sup><a name="coalton-i16-type"></a>
+#### <a href="#coalton-i16-type"><code>I16</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L102-L103">src</a></sub></sup><a name="coalton-i16-type"></a>
 
 Signed 16-bit integer capable of storing values in `[-32768, 32767]`. Uses `(signed-byte 16)`.
 
@@ -429,7 +429,7 @@ Signed 16-bit integer capable of storing values in `[-32768, 32767]`. Uses `(sig
 
 ***
 
-#### <a href="#coalton-i32-type"><code>I32</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L105-L106">src</a></sub></sup><a name="coalton-i32-type"></a>
+#### <a href="#coalton-i32-type"><code>I32</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L106-L107">src</a></sub></sup><a name="coalton-i32-type"></a>
 
 Signed 32-bit integer capable of storing values in `[-2147483648, 2147483647]`. Uses `(signed-byte 32)`.
 
@@ -489,7 +489,7 @@ Signed 32-bit integer capable of storing values in `[-2147483648, 2147483647]`. 
 
 ***
 
-#### <a href="#coalton-i64-type"><code>I64</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L109-L110">src</a></sub></sup><a name="coalton-i64-type"></a>
+#### <a href="#coalton-i64-type"><code>I64</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L110-L111">src</a></sub></sup><a name="coalton-i64-type"></a>
 
 Signed 64-bit integer capable of storing values in `[-9223372036854775808, 9223372036854775807]`. Uses `(signed-byte 64)`.
 
@@ -549,7 +549,7 @@ Signed 64-bit integer capable of storing values in `[-9223372036854775808, 92233
 
 ***
 
-#### <a href="#coalton-i8-type"><code>I8</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L97-L98">src</a></sub></sup><a name="coalton-i8-type"></a>
+#### <a href="#coalton-i8-type"><code>I8</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L98-L99">src</a></sub></sup><a name="coalton-i8-type"></a>
 
 Signed 8-bit integer capable of storing values in `[-128, 127]`. Uses `(signed-byte 8)`.
 
@@ -609,7 +609,7 @@ Signed 8-bit integer capable of storing values in `[-128, 127]`. Uses `(signed-b
 
 ***
 
-#### <a href="#coalton-ifix-type"><code>IFix</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L113-L114">src</a></sub></sup><a name="coalton-ifix-type"></a>
+#### <a href="#coalton-ifix-type"><code>IFix</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L114-L115">src</a></sub></sup><a name="coalton-ifix-type"></a>
 
 Non-allocating tagged integer; range is platform-dependent. Does not error on overflow. Uses `fixnum`.
 
@@ -829,7 +829,7 @@ A type that allows indicating the presence or absence of a value. The underlying
 
 ***
 
-#### <a href="#coalton-single-float-type"><code>Single-Float</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L120-L121">src</a></sub></sup><a name="coalton-single-float-type"></a>
+#### <a href="#coalton-single-float-type"><code>Single-Float</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L121-L122">src</a></sub></sup><a name="coalton-single-float-type"></a>
 
 Deprecated name for F32. This is provided for backward compatibility.
 
@@ -884,7 +884,7 @@ String of characters. Represented by Common Lisp `cl:string`.
 
 ***
 
-#### <a href="#coalton-u16-type"><code>U16</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L85-L86">src</a></sub></sup><a name="coalton-u16-type"></a>
+#### <a href="#coalton-u16-type"><code>U16</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L86-L87">src</a></sub></sup><a name="coalton-u16-type"></a>
 
 Unsigned 16-bit integer capable of storing values in `[0, 65535]`. Uses `(unsigned-byte 16)`.
 
@@ -942,7 +942,7 @@ Unsigned 16-bit integer capable of storing values in `[0, 65535]`. Uses `(unsign
 
 ***
 
-#### <a href="#coalton-u32-type"><code>U32</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L89-L90">src</a></sub></sup><a name="coalton-u32-type"></a>
+#### <a href="#coalton-u32-type"><code>U32</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L90-L91">src</a></sub></sup><a name="coalton-u32-type"></a>
 
 Unsigned 32-bit integer capable of storing values in `[0, 4294967295]`. Uses `(unsigned-byte 32)`.
 
@@ -1003,7 +1003,7 @@ Unsigned 32-bit integer capable of storing values in `[0, 4294967295]`. Uses `(u
 
 ***
 
-#### <a href="#coalton-u64-type"><code>U64</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L93-L94">src</a></sub></sup><a name="coalton-u64-type"></a>
+#### <a href="#coalton-u64-type"><code>U64</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L94-L95">src</a></sub></sup><a name="coalton-u64-type"></a>
 
 Unsigned 64-bit integer capable of storing values in `[0, 18446744073709551615]`. Uses `(unsigned-byte 64)`.
 
@@ -1064,7 +1064,7 @@ Unsigned 64-bit integer capable of storing values in `[0, 18446744073709551615]`
 
 ***
 
-#### <a href="#coalton-u8-type"><code>U8</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L81-L82">src</a></sub></sup><a name="coalton-u8-type"></a>
+#### <a href="#coalton-u8-type"><code>U8</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L82-L83">src</a></sub></sup><a name="coalton-u8-type"></a>
 
 Unsigned 8-bit integer capable of storing values in `[0, 255]`. Uses `(unsigned-byte 8)`.
 
@@ -1125,7 +1125,7 @@ Unsigned 8-bit integer capable of storing values in `[0, 255]`. Uses `(unsigned-
 
 ***
 
-#### <a href="#coalton-ufix-type"><code>UFix</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L117-L118">src</a></sub></sup><a name="coalton-ufix-type"></a>
+#### <a href="#coalton-ufix-type"><code>UFix</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L118-L119">src</a></sub></sup><a name="coalton-ufix-type"></a>
 
 Non-allocating tagged non-negative integer; range is platform-dependent. Uses `(and fixnum unsigned-byte)`.
 
@@ -1240,7 +1240,7 @@ inlining when the argument is syntactically a function application.
 
 ***
 
-#### <a href="#coalton-some-value"><code>(SOME X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L47-L59">src</a></sub></sup><a name="coalton-some-value"></a>
+#### <a href="#coalton-some-value"><code>(SOME X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L47-L60">src</a></sub></sup><a name="coalton-some-value"></a>
 <code>&forall; :A. :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 A constructor for the type, `Optional`. This constructor can be used
@@ -1279,7 +1279,7 @@ Hint to the compiler that `predicate` is likely `False`.
 
 ***
 
-#### <a href="#coalton-none-value"><code>None</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L62-L74">src</a></sub></sup><a name="coalton-none-value"></a>
+#### <a href="#coalton-none-value"><code>None</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/primitive-types.ct#L63-L75">src</a></sub></sup><a name="coalton-none-value"></a>
 <code>&forall; :A. <a href="#coalton-optional-type">Optional</a> :A</code>
 
 A constructor for the type, `Optional`. This constructor can be used
@@ -1665,7 +1665,7 @@ width is returned as a non-negative value.
 
 ### Values
 
-#### <a href="#coalton-builtin-boolean-and-value"><code>(BOOLEAN-AND X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L62-L65">src</a></sub></sup><a name="coalton-builtin-boolean-and-value"></a>
+#### <a href="#coalton-builtin-boolean-and-value"><code>(BOOLEAN-AND X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L64-L67">src</a></sub></sup><a name="coalton-builtin-boolean-and-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> * <a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Are both `x` and `y` true? Note that this is a *function* which means both `x` and `y` will be evaluated. Use the `and` macro for short-circuiting behavior.
@@ -1674,7 +1674,7 @@ Are both `x` and `y` true? Note that this is a *function* which means both `x` a
 
 ***
 
-#### <a href="#coalton-builtin-boolean-not-value"><code>(BOOLEAN-NOT X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L48-L51">src</a></sub></sup><a name="coalton-builtin-boolean-not-value"></a>
+#### <a href="#coalton-builtin-boolean-not-value"><code>(BOOLEAN-NOT X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L50-L53">src</a></sub></sup><a name="coalton-builtin-boolean-not-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 The logical negation of `x`. Is `x` false?
@@ -1683,7 +1683,7 @@ The logical negation of `x`. Is `x` false?
 
 ***
 
-#### <a href="#coalton-builtin-boolean-or-value"><code>(BOOLEAN-OR X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L55-L58">src</a></sub></sup><a name="coalton-builtin-boolean-or-value"></a>
+#### <a href="#coalton-builtin-boolean-or-value"><code>(BOOLEAN-OR X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L57-L60">src</a></sub></sup><a name="coalton-builtin-boolean-or-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> * <a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is either `x` or `y` true? Note that this is a *function* which means both `x` and `y` will be evaluated. Use the `or` macro for short-circuiting behavior.
@@ -1692,7 +1692,7 @@ Is either `x` or `y` true? Note that this is a *function* which means both `x` a
 
 ***
 
-#### <a href="#coalton-builtin-boolean-xor-value"><code>(BOOLEAN-XOR X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L69-L73">src</a></sub></sup><a name="coalton-builtin-boolean-xor-value"></a>
+#### <a href="#coalton-builtin-boolean-xor-value"><code>(BOOLEAN-XOR X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L71-L75">src</a></sub></sup><a name="coalton-builtin-boolean-xor-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> * <a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Are `x` or `y` true, but not both?
@@ -1701,7 +1701,7 @@ Are `x` or `y` true, but not both?
 
 ***
 
-#### <a href="#coalton-builtin-not-value"><code>(NOT X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L36-L38">src</a></sub></sup><a name="coalton-builtin-not-value"></a>
+#### <a href="#coalton-builtin-not-value"><code>(NOT X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L38-L40">src</a></sub></sup><a name="coalton-builtin-not-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Synonym for `boolean-not`.
@@ -1710,7 +1710,7 @@ Synonym for `boolean-not`.
 
 ***
 
-#### <a href="#coalton-builtin-undefined-value"><code>(UNDEFINED _)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L30-L32">src</a></sub></sup><a name="coalton-builtin-undefined-value"></a>
+#### <a href="#coalton-builtin-undefined-value"><code>(UNDEFINED _)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L32-L34">src</a></sub></sup><a name="coalton-builtin-undefined-value"></a>
 <code>&forall; :A (:B Values). :A &rarr; :B</code>
 
 A function which can be used in place of any value, throwing an error at runtime.
@@ -1719,7 +1719,7 @@ A function which can be used in place of any value, throwing an error at runtime
 
 ***
 
-#### <a href="#coalton-builtin-xor-value"><code>(XOR X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L42-L44">src</a></sub></sup><a name="coalton-builtin-xor-value"></a>
+#### <a href="#coalton-builtin-xor-value"><code>(XOR X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/builtin.ct#L44-L46">src</a></sub></sup><a name="coalton-builtin-xor-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> * <a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Synonym for `boolean-xor`.
@@ -5109,13 +5109,13 @@ For example, the following expressions are equivalent.
 
 ### Values
 
-#### <a href="#coalton-hash-combine-hashes-value"><code>(COMBINE-HASHES LHS RHS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hash.ct#L40-L42">src</a></sub></sup><a name="coalton-hash-combine-hashes-value"></a>
+#### <a href="#coalton-hash-combine-hashes-value"><code>(COMBINE-HASHES LHS RHS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hash.ct#L40-L43">src</a></sub></sup><a name="coalton-hash-combine-hashes-value"></a>
 <code><a href="#coalton-classes-hash-type">Hash</a> * <a href="#coalton-classes-hash-type">Hash</a> &rarr; <a href="#coalton-classes-hash-type">Hash</a></code>
 
 
 ***
 
-#### <a href="#coalton-hash-combine-hashes-order-independent-value"><code>(COMBINE-HASHES-ORDER-INDEPENDENT LHS RHS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hash.ct#L46-L48">src</a></sub></sup><a name="coalton-hash-combine-hashes-order-independent-value"></a>
+#### <a href="#coalton-hash-combine-hashes-order-independent-value"><code>(COMBINE-HASHES-ORDER-INDEPENDENT LHS RHS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hash.ct#L47-L49">src</a></sub></sup><a name="coalton-hash-combine-hashes-order-independent-value"></a>
 <code><a href="#coalton-classes-hash-type">Hash</a> * <a href="#coalton-classes-hash-type">Hash</a> &rarr; <a href="#coalton-classes-hash-type">Hash</a></code>
 
 
@@ -7561,7 +7561,7 @@ Exponentiate BASE to a signed POWER.
 
 ### Structs
 
-#### <a href="#coalton-math-real-quantization-type"><code>Quantization :A</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L235-L246">src</a></sub></sup><a name="coalton-math-real-quantization-type"></a>
+#### <a href="#coalton-math-real-quantization-type"><code>Quantization :A</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L237-L248">src</a></sub></sup><a name="coalton-math-real-quantization-type"></a>
 
 Represents an integer quantization of `:a`.
 
@@ -7712,7 +7712,7 @@ Methods:
 
 ### Values
 
-#### <a href="#coalton-math-real-ceiling/-value"><code>(CEILING/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L302-L305">src</a></sub></sup><a name="coalton-math-real-ceiling/-value"></a>
+#### <a href="#coalton-math-real-ceiling/-value"><code>(CEILING/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L304-L307">src</a></sub></sup><a name="coalton-math-real-ceiling/-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Divide two integers and compute the ceiling of the quotient.
@@ -7721,7 +7721,7 @@ Divide two integers and compute the ceiling of the quotient.
 
 ***
 
-#### <a href="#coalton-math-real-exact/-value"><code>(EXACT/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L281-L283">src</a></sub></sup><a name="coalton-math-real-exact/-value"></a>
+#### <a href="#coalton-math-real-exact/-value"><code>(EXACT/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L283-L285">src</a></sub></sup><a name="coalton-math-real-exact/-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-fraction-type">Fraction</a></code>
 
 Exactly divide two integers and produce a fraction.
@@ -7730,7 +7730,7 @@ Exactly divide two integers and produce a fraction.
 
 ***
 
-#### <a href="#coalton-math-real-floor/-value"><code>(FLOOR/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L295-L298">src</a></sub></sup><a name="coalton-math-real-floor/-value"></a>
+#### <a href="#coalton-math-real-floor/-value"><code>(FLOOR/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L297-L300">src</a></sub></sup><a name="coalton-math-real-floor/-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Divide two integers and compute the floor of the quotient.
@@ -7739,7 +7739,7 @@ Divide two integers and compute the floor of the quotient.
 
 ***
 
-#### <a href="#coalton-math-real-fromfrac-value"><code>(FROMFRAC Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L315-L321">src</a></sub></sup><a name="coalton-math-real-fromfrac-value"></a>
+#### <a href="#coalton-math-real-fromfrac-value"><code>(FROMFRAC Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L317-L323">src</a></sub></sup><a name="coalton-math-real-fromfrac-value"></a>
 <code>&forall; :A. <a href="#coalton-math-arith-dividable-class">Dividable</a> <a href="#coalton-integer-type">Integer</a> :A &rArr; <a href="#coalton-fraction-type">Fraction</a> &rarr; :A</code>
 
 Converts a fraction to a target type.
@@ -7752,7 +7752,7 @@ This conversion may result in loss of fidelity.
 
 ***
 
-#### <a href="#coalton-math-real-inexact/-value"><code>(INEXACT/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L287-L291">src</a></sub></sup><a name="coalton-math-real-inexact/-value"></a>
+#### <a href="#coalton-math-real-inexact/-value"><code>(INEXACT/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L289-L293">src</a></sub></sup><a name="coalton-math-real-inexact/-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-f64-type">F64</a></code>
 
 Compute the quotient of integers as a double-precision float.
@@ -7763,7 +7763,7 @@ Note: This does *not* divide double-float arguments.
 
 ***
 
-#### <a href="#coalton-math-real-quantize-value"><code>(QUANTIZE X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L249-L257">src</a></sub></sup><a name="coalton-math-real-quantize-value"></a>
+#### <a href="#coalton-math-real-quantize-value"><code>(QUANTIZE X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L251-L259">src</a></sub></sup><a name="coalton-math-real-quantize-value"></a>
 <code>&forall; :A. <a href="#coalton-math-real-real-class">Real</a> :A &rArr; :A &rarr; <a href="#coalton-math-real-quantization-type">Quantization</a> :A</code>
 
 Given X, (QUANTIZE X) will return the least integer greater or equal to X,
@@ -7783,7 +7783,7 @@ Return the nearest integer to X, with ties breaking towards even numbers.
 
 ***
 
-#### <a href="#coalton-math-real-round-half-down-value"><code>(ROUND-HALF-DOWN X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L267-L269">src</a></sub></sup><a name="coalton-math-real-round-half-down-value"></a>
+#### <a href="#coalton-math-real-round-half-down-value"><code>(ROUND-HALF-DOWN X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L269-L271">src</a></sub></sup><a name="coalton-math-real-round-half-down-value"></a>
 <code>&forall; :A. (<a href="#coalton-math-real-quantizable-class">Quantizable</a> :A) (<a href="#coalton-classes-num-class">Num</a> :A) &rArr; :A &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Return the nearest integer to X, with ties breaking toward positive infinity.
@@ -7792,7 +7792,7 @@ Return the nearest integer to X, with ties breaking toward positive infinity.
 
 ***
 
-#### <a href="#coalton-math-real-round-half-up-value"><code>(ROUND-HALF-UP X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L261-L263">src</a></sub></sup><a name="coalton-math-real-round-half-up-value"></a>
+#### <a href="#coalton-math-real-round-half-up-value"><code>(ROUND-HALF-UP X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L263-L265">src</a></sub></sup><a name="coalton-math-real-round-half-up-value"></a>
 <code>&forall; :A. (<a href="#coalton-math-real-quantizable-class">Quantizable</a> :A) (<a href="#coalton-classes-num-class">Num</a> :A) &rArr; :A &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Return the nearest integer to X, with ties breaking toward positive infinity.
@@ -7801,7 +7801,7 @@ Return the nearest integer to X, with ties breaking toward positive infinity.
 
 ***
 
-#### <a href="#coalton-math-real-round/-value"><code>(ROUND/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L309-L311">src</a></sub></sup><a name="coalton-math-real-round/-value"></a>
+#### <a href="#coalton-math-real-round/-value"><code>(ROUND/ A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L311-L313">src</a></sub></sup><a name="coalton-math-real-round/-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Divide two integers and round the quotient.
@@ -7810,7 +7810,7 @@ Divide two integers and round the quotient.
 
 ***
 
-#### <a href="#coalton-math-real-safe/-value"><code>(SAFE/ X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L273-L277">src</a></sub></sup><a name="coalton-math-real-safe/-value"></a>
+#### <a href="#coalton-math-real-safe/-value"><code>(SAFE/ X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/math/real.ct#L275-L279">src</a></sub></sup><a name="coalton-math-real-safe/-value"></a>
 <code>&forall; :A :B. (<a href="#coalton-classes-num-class">Num</a> :A) (<a href="#coalton-math-arith-dividable-class">Dividable</a> :A :B) &rArr; :A * :A &rarr; <a href="#coalton-optional-type">Optional</a> :B</code>
 
 Safely divide X by Y, returning None if Y is zero.
