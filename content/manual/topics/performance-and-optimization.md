@@ -26,6 +26,12 @@ Setting the environment variable `COALTON_ENV=release` before compiling Coalton 
 - Enables **multi-entrypoint calling conventions** (`:unpacked` and `:unboxed`) so direct calls across non-inlined functions pass and return flattened struct/tuple fields, sum tags and payloads, and 64-bit numbers/floats without heap allocation.
 - Enables stack allocation (`dynamic-extent`) of freshly constructed `match` scrutinees whose pattern bindings do not escape.
 
+## Unused floating-point results
+
+Coalton may omit primitive `F32` and `F64` arithmetic whose results are unused. Its operands still run in order for their effects. Do not rely on a discarded calculation to trigger a hardware floating-point trap or set a floating-point status flag, even if the host Lisp has enabled traps. This is not a fast-math mode: it does not permit reassociation, change rounding, or alter a result that is used.
+
+This rule does not discard explicit errors, checked integer overflow, or a call to an unknown numeric method. Converting a nonfinite float to an integer, for example, is not ordinary floating-point arithmetic.
+
 ## Local `Cell` unboxing
 
 Imperative accumulation inside [`for`](/manual/operators/for/) loops and local algorithms often uses `coalton/cell:Cell`. At runtime, an escaping `Cell :a` is a heap-allocated struct whose slot has Lisp type `t` (which requires boxing machine words such as `U64` or `F64`).
@@ -111,7 +117,7 @@ Scalar replacement eliminates allocations *within* a single function body, but r
 
 1. **`:lisp` (Boxed Common Lisp Entrypoint, `f`)**:
    - Bound to `(cl:fdefinition 'f)` and the global lexical value `f`.
-   - Uses standard boxed Common Lisp arguments and return values so higher-order calls (`(map f xs)`), first-class function values, [`call-coalton-function`](/manual/topics/lisp-interop/), keyword arguments, and REPL callers work unchanged.
+   - Lisp callers, including [`call-coalton-function`](/manual/topics/lisp-interop/), and calls through a function value whose target is unknown use this boxed interface. It accepts ordinary Lisp keywords for functions declared with `&key`.
 2. **`:unpacked` (Flattened Composite Entrypoint, `f%UNPACKED`)**:
    - Portable across all Common Lisp implementations (`cl:defun` + `cl:values`).
    - Flattens single-constructor product parameters ([`define-struct`](/manual/operators/define-struct/) and single-constructor [`define-type`](/manual/operators/define-type/) ADTs such as `Tuple`) into separate positional arguments when the parameter is only destructured inside the function.
@@ -120,7 +126,9 @@ Scalar replacement eliminates allocations *within* a single function body, but r
    - Available on SBCL (`:x86-64` and `:arm64`) when type annotations are enabled.
    - Combines the flattened `:unpacked` signature with unboxed register passing so `U64`, `I64`, `F32`, and `F64` arguments and return values remain in CPU general-purpose and floating-point registers across non-inlined and cross-file call boundaries without heap boxing.
 
-When a direct call `(f a1 ... an)` targets a function with a specialized entrypoint, the compiler calls `f%UNBOXED` (or `f%UNPACKED`) directly and cancels intermediate pack/unpack steps across chained calls and `match` expressions:
+In release mode, the compiler can pass [keyword arguments](/manual/operators/keyword-tail/) by position when it knows the callee. The call is then eligible for the same unpacking and unboxing as an ordinary positional call, even when the caller and callee are compiled separately.
+
+When a direct call targets a specialized worker, the compiler can also eliminate intermediate packing and unpacking across chained calls and `match` expressions:
 
 ```lisp
 (coalton-toplevel
@@ -191,7 +199,7 @@ Coalton provides several directives for guiding the optimizer:
 - [`inline`](/manual/operators/inline/) and [`noinline`](/manual/operators/noinline/): Control function inlining at definition sites or individual call sites. Inlining higher-order helpers and small constructors often exposes local `Cell`s and structs to scalar replacement.
 - [`abi`](/manual/operators/abi/): Control the calling convention (`:auto`, `:lisp`, `:unpacked`, or `:unboxed`) and worker entrypoints generated for a top-level function or instance method.
 - [`specialize`](/manual/operators/specialize/): Register type-directed rewrite rules that replace generic typeclass-constrained functions with specialized implementations when concrete types are known.
-- [`monomorphize`](/manual/operators/monomorphize/): Inline and specialize a polymorphic definition at its call sites to eliminate runtime dictionary dispatch.
+- [`monomorphize`](/manual/operators/monomorphize/): Specialize calls reachable from a marked definition on known dictionaries and capture-free callbacks, without requiring the helper to be inlined.
 - [`repr`](/manual/operators/repr/): Choose the underlying runtime representation of a `define-type` (`:enum`, `:transparent`, `:lisp`, or `:native`).
 - [`likely`](/manual/operators/likely/) and [`unlikely`](/manual/operators/unlikely/): Provide branch probability hints on conditionals.
 - [`unsafe`](/manual/operators/unsafe/): Locally compile a body with `(optimize (safety 0) (sb-c::type-check 0))`.
