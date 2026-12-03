@@ -751,9 +751,9 @@ Homogeneous list of objects. Represented as a typical Common Lisp chain of `cl:c
 - <code><a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-list-type">List</a> :A)</code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> :A &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-list-type">List</a> :A)</code>
 - <code><a href="#coalton-classes-foldable-class">Foldable</a> <a href="#coalton-list-type">List</a></code>
-- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-list-type">List</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-list-type">List</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-fromcollectioncomprehension-class">FromCollectionComprehension</a> (<a href="#coalton-list-type">List</a> :ELT) :ELT (<a href="#coalton-list-type">List</a> :ELT)</code>
-- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-list-type">List</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-list-type">List</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-fromitemizedcollection-class">FromItemizedCollection</a> (<a href="#coalton-list-type">List</a> :ELT) :ELT (<a href="#coalton-list-type">List</a> :ELT)</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-list-type">List</a> :ELT) :ELT</code>
 - <code><a href="#coalton-classes-functor-class">Functor</a> <a href="#coalton-list-type">List</a></code>
@@ -2119,18 +2119,19 @@ A heterogeneous collection of items.
 <details>
 <summary>Instances</summary>
 
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B]</code>
 - <code><a href="#coalton-classes-bifunctor-class">Bifunctor</a> <a href="#coalton-classes-tuple-type">Tuple</a></code>
-- <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
-- <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :0 :1)</code>
+- <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
+- <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) #[:KEY :VALUE]</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) #[:KEY :VALUE]</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) #[:KEY :VALUE]</code>
+- <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) #[:KEY :VALUE]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1]</code>
 - <code><a href="#coalton-classes-traversable-class">Traversable</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A)</code>
 
 </details>
@@ -2237,10 +2238,13 @@ Methods:
 - <code><a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-list-type">List</a> :A)</code>
 - <code><a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-optional-type">Optional</a> :A)</code>
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) (<a href="#coalton-classes-default-class">Default</a> :F) (<a href="#coalton-classes-default-class">Default</a> :G) (<a href="#coalton-classes-default-class">Default</a> :H) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) (<a href="#coalton-classes-default-class">Default</a> :F) (<a href="#coalton-classes-default-class">Default</a> :G) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) (<a href="#coalton-classes-default-class">Default</a> :F) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B]</code>
 - <code><a href="#coalton-classes-default-class">Default</a> :A &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-cell-cell-type">Cell</a> :A)</code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-f32-type">F32</a></code>
@@ -2300,10 +2304,13 @@ Note: Eq only compares the primal component.
 - <code><a href="#coalton-classes-eq-class">Eq</a> :T &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T)</code>
 - <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-classes-result-type">Result</a> :A :B)</code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> :A &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-optional-type">Optional</a> :A)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) (<a href="#coalton-classes-eq-class">Eq</a> :F) (<a href="#coalton-classes-eq-class">Eq</a> :G) (<a href="#coalton-classes-eq-class">Eq</a> :H) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) (<a href="#coalton-classes-eq-class">Eq</a> :F) (<a href="#coalton-classes-eq-class">Eq</a> :G) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) (<a href="#coalton-classes-eq-class">Eq</a> :F) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B]</code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> :A &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-cell-cell-type">Cell</a> :A)</code>
 - <code><a href="#coalton-math-complex-complexcomponent-class">ComplexComponent</a> :A &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-math-complex-complex-type">Complex</a> :A)</code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-fraction-type">Fraction</a></code>
@@ -2444,11 +2451,11 @@ Methods:
 <details>
 <summary>Instances</summary>
 
-- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-list-type">List</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-list-type">List</a> #[:KEY :VALUE])</code>
 
 </details>
 
@@ -2522,11 +2529,11 @@ Methods:
 <details>
 <summary>Instances</summary>
 
-- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-seq-seq-type">Seq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-seq-seq-type">Seq</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-list-type">List</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-list-type">List</a> #[:KEY :VALUE])</code>
 
 </details>
 
@@ -2637,10 +2644,13 @@ Note: Hash only considers the primal component in order to be consistent with Eq
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-string-type">String</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :A &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-list-type">List</a> :A)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) (<a href="#coalton-classes-hash-class">Hash</a> :F) (<a href="#coalton-classes-hash-class">Hash</a> :G) (<a href="#coalton-classes-hash-class">Hash</a> :H) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) (<a href="#coalton-classes-hash-class">Hash</a> :F) (<a href="#coalton-classes-hash-class">Hash</a> :G) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) (<a href="#coalton-classes-hash-class">Hash</a> :F) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B]</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-ufix-type">UFix</a></code>
@@ -3090,10 +3100,13 @@ Note: Ord only compares the primal component.
 - <code><a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-list-type">List</a> :ELT)</code>
 - <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-classes-result-type">Result</a> :A :B)</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :A &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-optional-type">Optional</a> :A)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) (<a href="#coalton-classes-ord-class">Ord</a> :F) (<a href="#coalton-classes-ord-class">Ord</a> :G) (<a href="#coalton-classes-ord-class">Ord</a> :H) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) (<a href="#coalton-classes-ord-class">Ord</a> :F) (<a href="#coalton-classes-ord-class">Ord</a> :G) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) (<a href="#coalton-classes-ord-class">Ord</a> :F) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B]</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :A &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-cell-cell-type">Cell</a> :A)</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> <a href="#coalton-fraction-type">Fraction</a></code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> <a href="#coalton-f64-type">F64</a></code>
@@ -4951,7 +4964,7 @@ A function that always returns its first argument.
 ***
 
 #### <a href="#coalton-functions-curry-value"><code>(CURRY FUNC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/functions.ct#L162-L165">src</a></sub></sup><a name="coalton-functions-curry-value"></a>
-<code>&forall; :LEFT :RIGHT (:RESULT Values). (<a href="#coalton-classes-tuple-type">Tuple</a> :LEFT :RIGHT &rarr; :RESULT) &rarr; :LEFT * :RIGHT &rarr; :RESULT</code>
+<code>&forall; :LEFT :RIGHT (:RESULT Values). (#[:LEFT :RIGHT] &rarr; :RESULT) &rarr; :LEFT * :RIGHT &rarr; :RESULT</code>
 
 Adapt a function on `(Tuple left right)` into a two-argument function.
 
@@ -5012,7 +5025,7 @@ Fold over a list using `<>`.
 ***
 
 #### <a href="#coalton-functions-pair-with-value"><code>(PAIR-WITH FUNC LEFT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/functions.ct#L180-L182">src</a></sub></sup><a name="coalton-functions-pair-with-value"></a>
-<code>&forall; :LEFT :RIGHT. (:LEFT &rarr; :RIGHT) * :LEFT &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> :LEFT :RIGHT</code>
+<code>&forall; :LEFT :RIGHT. (:LEFT &rarr; :RIGHT) * :LEFT &rarr; #[:LEFT :RIGHT]</code>
 
 Create a `Tuple` of the form `(Tuple left (func left))`.
 
@@ -5061,7 +5074,7 @@ Print a line to `cl:*standard-output*` in the form "{STR}: {ITEM}".
 ***
 
 #### <a href="#coalton-functions-uncurry-value"><code>(UNCURRY FUNC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/functions.ct#L171-L176">src</a></sub></sup><a name="coalton-functions-uncurry-value"></a>
-<code>&forall; :LEFT :RIGHT (:RESULT Values). (:LEFT * :RIGHT &rarr; :RESULT) &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> :LEFT :RIGHT &rarr; :RESULT</code>
+<code>&forall; :LEFT :RIGHT (:RESULT Values). (:LEFT * :RIGHT &rarr; :RESULT) &rarr; #[:LEFT :RIGHT] &rarr; :RESULT</code>
 
 Adapt a two-argument function into one that accepts a single `Tuple`.
 
@@ -5140,12 +5153,12 @@ Immutable map (also known as a dictionary or dict) using hashes. Implemented as 
 - <code>(<a href="#coalton-classes-hash-class">Hash</a> :K) (<a href="#coalton-classes-hash-class">Hash</a> :V) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code>(<a href="#coalton-classes-hash-class">Hash</a> :K) (<a href="#coalton-show-show-class">Show</a> :K) (<a href="#coalton-show-show-class">Show</a> :V) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code><a href="#coalton-classes-functor-class">Functor</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY)</code>
-- <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
+- <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-classes-monoid-class">Monoid</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-classes-semigroup-class">Semigroup</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :0 :1)</code>
 
 </details>
@@ -5194,7 +5207,7 @@ Returns True if a hashmap HM is empty, False if not.
 ***
 
 #### <a href="#coalton-hashmap-entries-value"><code>(ENTRIES HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L708-L710">src</a></sub></sup><a name="coalton-hashmap-entries-value"></a>
-<code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
+<code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:K :V]</code>
 
 Returns an iterator over all entries in hashmap hm.
 
@@ -5356,8 +5369,8 @@ A mutable hash table.
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) #[:KEY :VALUE]</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :0 :1)</code>
 
 </details>
@@ -5378,7 +5391,7 @@ Returns the number of entries in TABLE
 ***
 
 #### <a href="#coalton-hashtable-entries-value"><code>(ENTRIES TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L103-L113">src</a></sub></sup><a name="coalton-hashtable-entries-value"></a>
-<code>&forall; :KEY :VALUE. <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+<code>&forall; :KEY :VALUE. <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE]</code>
 
 Returns the key-values pairs as a list.
 
@@ -5387,7 +5400,7 @@ Returns the key-values pairs as a list.
 ***
 
 #### <a href="#coalton-hashtable-extend!-value"><code>(EXTEND! TABLE ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L145-L152">src</a></sub></sup><a name="coalton-hashtable-extend!-value"></a>
-<code>&forall; :KEY :VALUE :CONTAINER. (<a href="#coalton-classes-hash-class">Hash</a> :KEY) (<a href="#coalton-iterator-intoiterator-class">IntoIterator</a> :CONTAINER (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) &rArr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE * :CONTAINER &rarr; Void</code>
+<code>&forall; :KEY :VALUE :CONTAINER. (<a href="#coalton-classes-hash-class">Hash</a> :KEY) (<a href="#coalton-iterator-intoiterator-class">IntoIterator</a> :CONTAINER #[:KEY :VALUE]) &rArr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE * :CONTAINER &rarr; Void</code>
 
 Insert all of the key value pairs from ITER into TABLE, overwriting duplicate keys.
 
@@ -5490,11 +5503,11 @@ Methods:
 <summary>Instances</summary>
 
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A</code>
-- <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT) :ELT</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-queue-queue-type">Queue</a> :A) :A</code>
-- <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
-- <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
+- <code><a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A) :A</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> <a href="#coalton-string-type">String</a> <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A</code>
@@ -5533,11 +5546,11 @@ Methods:
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-char-type">Char</a>) <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT) :ELT</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-queue-queue-type">Queue</a> :A) :A</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) (<a href="#coalton-classes-tuple-type">Tuple</a> :K :V)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A) :A</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> <a href="#coalton-string-type">String</a> <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A</code>
@@ -5648,7 +5661,7 @@ the Nth element of the second iterator.
 ***
 
 #### <a href="#coalton-iterator-enumerate!-value"><code>(ENUMERATE! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L355-L357">src</a></sub></sup><a name="coalton-iterator-enumerate!-value"></a>
-<code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> <a href="#coalton-ufix-type">UFix</a> :ELT)</code>
+<code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[<a href="#coalton-ufix-type">UFix</a> :ELT]</code>
 
 Pair successive zero-based incides with elements from ITER
 
@@ -5902,7 +5915,7 @@ Returns True if any iterator elements are True. May not consume the entire itera
 ***
 
 #### <a href="#coalton-iterator-pair-with!-value"><code>(PAIR-WITH! FUNC KEYS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L486-L489">src</a></sub></sup><a name="coalton-iterator-pair-with!-value"></a>
-<code>&forall; :KEY :VALUE. (:KEY &rarr; :VALUE) * <a href="#coalton-iterator-iterator-type">Iterator</a> :KEY &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+<code>&forall; :KEY :VALUE. (:KEY &rarr; :VALUE) * <a href="#coalton-iterator-iterator-type">Iterator</a> :KEY &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE]</code>
 
 Returns an iterator over tuples whose FSTs are elements from KEYS, and whose SNDs are the results of applying FUNC to those KEYS.
 
@@ -6024,7 +6037,7 @@ An iterator which begins at zero and counts up to, but not including, LIMIT.
 ***
 
 #### <a href="#coalton-iterator-zip!-value"><code>(ZIP! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L350-L352">src</a></sub></sup><a name="coalton-iterator-zip!-value"></a>
-<code>&forall; :LEFT :RIGHT. <a href="#coalton-iterator-iterator-type">Iterator</a> :LEFT * <a href="#coalton-iterator-iterator-type">Iterator</a> :RIGHT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :LEFT :RIGHT)</code>
+<code>&forall; :LEFT :RIGHT. <a href="#coalton-iterator-iterator-type">Iterator</a> :LEFT * <a href="#coalton-iterator-iterator-type">Iterator</a> :RIGHT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:LEFT :RIGHT]</code>
 
 Return an iterator of tuples contining elements from two iterators.
 
@@ -6427,7 +6440,7 @@ Returns the length of a list.
 ***
 
 #### <a href="#coalton-list-lookup-value"><code>(LOOKUP E XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L396-L405">src</a></sub></sup><a name="coalton-list-lookup-value"></a>
-<code>&forall; :A :B. <a href="#coalton-classes-eq-class">Eq</a> :A &rArr; :A * <a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B) &rarr; <a href="#coalton-optional-type">Optional</a> :B</code>
+<code>&forall; :A :B. <a href="#coalton-classes-eq-class">Eq</a> :A &rArr; :A * <a href="#coalton-list-type">List</a> #[:A :B] &rarr; <a href="#coalton-optional-type">Optional</a> :B</code>
 
 Returns the value of the first (key, value) tuple in XS where the key matches E.
 
@@ -6499,7 +6512,7 @@ Returns an optimum according to a total order.
 ***
 
 #### <a href="#coalton-list-partition-value"><code>(PARTITION F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L600-L609">src</a></sub></sup><a name="coalton-list-partition-value"></a>
-<code>&forall; :A. (:A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> (<a href="#coalton-list-type">List</a> :A) (<a href="#coalton-list-type">List</a> :A)</code>
+<code>&forall; :A. (:A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-list-type">List</a> :A &rarr; #[(<a href="#coalton-list-type">List</a> :A) (<a href="#coalton-list-type">List</a> :A)]</code>
 
 Splits a list into two new lists. The first list contains elements matching predicate F.
 
@@ -6623,7 +6636,7 @@ Sort `xs` by a custom comparison function `cmp`.
 ***
 
 #### <a href="#coalton-list-split-around-value"><code>(SPLIT-AROUND N XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L236-L240">src</a></sub></sup><a name="coalton-list-split-around-value"></a>
-<code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-tuple-tuple3-type">Tuple3</a> (<a href="#coalton-list-type">List</a> :A) (<a href="#coalton-optional-type">Optional</a> :A) (<a href="#coalton-list-type">List</a> :A)</code>
+<code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :A &rarr; #[(<a href="#coalton-list-type">List</a> :A) (<a href="#coalton-optional-type">Optional</a> :A) (<a href="#coalton-list-type">List</a> :A)]</code>
 
 Splits a list around N into a Tuple of the first N elements, the element at index N, and a tail of all remaining elements. N must be a valid index.
 
@@ -6632,7 +6645,7 @@ Splits a list around N into a Tuple of the first N elements, the element at inde
 ***
 
 #### <a href="#coalton-list-split-at-value"><code>(SPLIT-AT N XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L224-L233">src</a></sub></sup><a name="coalton-list-split-at-value"></a>
-<code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> (<a href="#coalton-list-type">List</a> :A) (<a href="#coalton-list-type">List</a> :A)</code>
+<code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :A &rarr; #[(<a href="#coalton-list-type">List</a> :A) (<a href="#coalton-list-type">List</a> :A)]</code>
 
 Splits a list into a Tuple of the first N elements and all remaining elements. The return value is equivalent to `(Tuple (take n xs) (drop n xs)`.
 
@@ -6686,7 +6699,7 @@ Returns a new list with the elements from both XS and YS and without duplicates.
 ***
 
 #### <a href="#coalton-list-zip-value"><code>(ZIP XS YS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L505-L507">src</a></sub></sup><a name="coalton-list-zip-value"></a>
-<code>&forall; :A :B. <a href="#coalton-list-type">List</a> :A * <a href="#coalton-list-type">List</a> :B &rarr; <a href="#coalton-list-type">List</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+<code>&forall; :A :B. <a href="#coalton-list-type">List</a> :A * <a href="#coalton-list-type">List</a> :B &rarr; <a href="#coalton-list-type">List</a> #[:A :B]</code>
 
 Builds a list of tuples with the elements of XS and YS.
 
@@ -8341,7 +8354,7 @@ Map FERR over the error value of a Result contained in M.
 ### Types
 
 #### <a href="#coalton-monad-state-st-type"><code>ST</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/state.ct#L38-L41">src</a></sub></sup><a name="coalton-monad-state-st-type"></a>
-- <code>(ST :A &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+- <code>(ST :A &rarr; #[:A :B])</code>
 
 A computation of a value which may affect the state.
 Represented as a closure from initial state to updated state and value.
@@ -8400,7 +8413,7 @@ A StatefulComputation with state set to be the given state. The returned value i
 ***
 
 #### <a href="#coalton-monad-state-run-value"><code>(RUN SC STATE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/state.ct#L57-L61">src</a></sub></sup><a name="coalton-monad-state-run-value"></a>
-<code>&forall; :STATE :A. <a href="#coalton-monad-state-st-type">ST</a> :STATE :A * :STATE &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> :STATE :A</code>
+<code>&forall; :STATE :A. <a href="#coalton-monad-state-st-type">ST</a> :STATE :A * :STATE &rarr; #[:STATE :A]</code>
 
 Runs a StatefulComputation to produce a final updated state and value given an initial state
 
@@ -8431,7 +8444,7 @@ A StatefulComputation which returns the current state as the value.
 ### Types
 
 #### <a href="#coalton-monad-statet-statet-type"><code>StateT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L39-L41">src</a></sub></sup><a name="coalton-monad-statet-statet-type"></a>
-- <code>(StateT :A &rarr; :B (<a href="#coalton-classes-tuple-type">Tuple</a> :A :C))</code>
+- <code>(StateT :A &rarr; :B #[:A :C])</code>
 
 A monadic computation that tracks state of type :s.
 
@@ -8464,7 +8477,7 @@ Lift a stateless computation into a stateful context.
 ***
 
 #### <a href="#coalton-monad-statet-map-statet-value"><code>(MAP-STATET FMA-&gt;NB (STATET FS-&gt;MSA))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L81-L84">src</a></sub></sup><a name="coalton-monad-statet-map-statet-value"></a>
-<code>&forall; (:M (Type &rarr; Type)) :S :A (:N (Type &rarr; Type)) :B. (:M (<a href="#coalton-classes-tuple-type">Tuple</a> :S :A) &rarr; :N (<a href="#coalton-classes-tuple-type">Tuple</a> :S :B)) * <a href="#coalton-monad-statet-statet-type">StateT</a> :S :M :A &rarr; <a href="#coalton-monad-statet-statet-type">StateT</a> :S :N :B</code>
+<code>&forall; (:M (Type &rarr; Type)) :S :A (:N (Type &rarr; Type)) :B. (:M #[:S :A] &rarr; :N #[:S :B]) * <a href="#coalton-monad-statet-statet-type">StateT</a> :S :M :A &rarr; <a href="#coalton-monad-statet-statet-type">StateT</a> :S :N :B</code>
 
 Map the return value, the final state, and the execution context.
 
@@ -8491,7 +8504,7 @@ A stateful computation with state set to the given state. The returned value is 
 ***
 
 #### <a href="#coalton-monad-statet-run-statet-value"><code>(RUN-STATET (STATET FS-&gt;MSA) S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L58-L59">src</a></sub></sup><a name="coalton-monad-statet-run-statet-value"></a>
-<code>&forall; :S (:M (Type &rarr; Type)) :A. <a href="#coalton-classes-applicative-class">Applicative</a> :M &rArr; <a href="#coalton-monad-statet-statet-type">StateT</a> :S :M :A * :S &rarr; :M (<a href="#coalton-classes-tuple-type">Tuple</a> :S :A)</code>
+<code>&forall; :S (:M (Type &rarr; Type)) :A. <a href="#coalton-classes-applicative-class">Applicative</a> :M &rArr; <a href="#coalton-monad-statet-statet-type">StateT</a> :S :M :A * :S &rarr; :M #[:S :A]</code>
 
 
 ***
@@ -8572,10 +8585,10 @@ A binary tree which associates each :KEY with a :VALUE, sorted by `<=>' on the k
 - <code>(<a href="#coalton-classes-hash-class">Hash</a> :KEY) (<a href="#coalton-classes-hash-class">Hash</a> :VALUE) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code>(<a href="#coalton-show-show-class">Show</a> :KEY) (<a href="#coalton-show-show-class">Show</a> :VALUE) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-functor-class">Functor</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY)</code>
-- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) :KEY :VALUE (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
-- <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+- <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE) #[:KEY :VALUE]</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-classes-monoid-class">Monoid</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-classes-semigroup-class">Semigroup</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :0 :1)</code>
@@ -8600,7 +8613,7 @@ If `mp` already contains an association with `k`, `mp` is returned as is.
 ***
 
 #### <a href="#coalton-ordmap-collect-value"><code>(COLLECT COLL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L202-L211">src</a></sub></sup><a name="coalton-ordmap-collect-value"></a>
-<code>&forall; (:COLLECTION (Type &rarr; Type)) :KEY :VALUE. (<a href="#coalton-classes-ord-class">Ord</a> :KEY) (<a href="#coalton-classes-foldable-class">Foldable</a> :COLLECTION) &rArr; :COLLECTION (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE) &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
+<code>&forall; (:COLLECTION (Type &rarr; Type)) :KEY :VALUE. (<a href="#coalton-classes-ord-class">Ord</a> :KEY) (<a href="#coalton-classes-foldable-class">Foldable</a> :COLLECTION) &rArr; :COLLECTION #[:KEY :VALUE] &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Construct a `OrdMap` containing all the `(key value)` pairs in `coll`.
 
@@ -8611,7 +8624,7 @@ If `coll` contains duplicate keys, later values will overwrite earlier values.
 ***
 
 #### <a href="#coalton-ordmap-collect!-value"><code>(COLLECT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L190-L199">src</a></sub></sup><a name="coalton-ordmap-collect!-value"></a>
-<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE) &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
+<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE] &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Construct a `OrdMap` containing all the `(key value)` pairs in `iter`.
 
@@ -8640,7 +8653,7 @@ Returns True iff the given OrdMap is empty.
 ***
 
 #### <a href="#coalton-ordmap-entries-value"><code>(ENTRIES MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L152-L155">src</a></sub></sup><a name="coalton-ordmap-entries-value"></a>
-<code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+<code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE]</code>
 
 Iterate over the (key value) pairs in MP, sorted by the keys in least-to-greatest order.
 
@@ -8687,7 +8700,7 @@ Retrieve the value associated with K in MP, or None if MP does not contain K.
 ***
 
 #### <a href="#coalton-ordmap-lookup-neighbors-value"><code>(LOOKUP-NEIGHBORS MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L107-L115">src</a></sub></sup><a name="coalton-ordmap-lookup-neighbors-value"></a>
-<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY &rarr; <a href="#coalton-tuple-tuple3-type">Tuple3</a> (<a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) (<a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) (<a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY &rarr; #[(<a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]) (<a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]) (<a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE])]</code>
 
 Returns elements LO, ON, and HI, such that LO has the closest
 key that is strictly less than `k`, ON is the entry with `k`,
@@ -8699,7 +8712,7 @@ Any of these values can be None if there's no such entry.
 ***
 
 #### <a href="#coalton-ordmap-max-key-entry-value"><code>(MAX-KEY-ENTRY MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L92-L95">src</a></sub></sup><a name="coalton-ordmap-max-key-entry-value"></a>
-<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]</code>
 
 Returns the entry (Tuple :key :value) with the maximum key in the map `mp`. If the map is empty, None is returned.
 
@@ -8708,7 +8721,7 @@ Returns the entry (Tuple :key :value) with the maximum key in the map `mp`. If t
 ***
 
 #### <a href="#coalton-ordmap-min-key-entry-value"><code>(MIN-KEY-ENTRY MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L98-L101">src</a></sub></sup><a name="coalton-ordmap-min-key-entry-value"></a>
-<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)</code>
+<code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]</code>
 
 Returns the entry (Tuple :key :value) with the minimum key in the map `mp`. If the map is empty, None is returned.
 
@@ -8907,7 +8920,7 @@ If HAYSTACK contains an element `==` to NEEDLE, return it.
 ***
 
 #### <a href="#coalton-ordtree-lookup-neighbors-value"><code>(LOOKUP-NEIGHBORS HAYSTACK NEEDLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L491-L497">src</a></sub></sup><a name="coalton-ordtree-lookup-neighbors-value"></a>
-<code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; <a href="#coalton-tuple-tuple3-type">Tuple3</a> (<a href="#coalton-optional-type">Optional</a> :ELT) (<a href="#coalton-optional-type">Optional</a> :ELT) (<a href="#coalton-optional-type">Optional</a> :ELT)</code>
+<code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; #[(<a href="#coalton-optional-type">Optional</a> :ELT) (<a href="#coalton-optional-type">Optional</a> :ELT) (<a href="#coalton-optional-type">Optional</a> :ELT)]</code>
 
 Returns elements LO, ON, and HI, such that LO is the closest
 element that is strictly less than `needle`, ON is the element
@@ -9370,9 +9383,9 @@ Persistent sequences based on relaxed radix balanced trees.
 title="Declared with (overlap); permits overlap with other marked instances."
 style="display:inline-flex;align-items:center;margin-left:8px;padding:2px 7px;border:1px solid #bccbea;border-radius:999px;background:#eef3ff;color:#355184;font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;vertical-align:baseline;white-space:nowrap;text-decoration:none">overlap</a>
 - <code><a href="#coalton-classes-foldable-class">Foldable</a> <a href="#coalton-seq-seq-type">Seq</a></code>
-- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-fromcollectioncomprehension-class">FromCollectionComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
-- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-seq-seq-type">Seq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-seq-seq-type">Seq</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-fromitemizedcollection-class">FromItemizedCollection</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A</code>
 - <code><a href="#coalton-classes-functor-class">Functor</a> <a href="#coalton-seq-seq-type">Seq</a></code>
@@ -9539,7 +9552,7 @@ Create a new empty `Seq`.
 ***
 
 #### <a href="#coalton-seq-pop-value"><code>(POP SEQ)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/seq.ct#L212-L217">src</a></sub></sup><a name="coalton-seq-pop-value"></a>
-<code>&forall; :A. <a href="#coalton-seq-seq-type">Seq</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A (<a href="#coalton-seq-seq-type">Seq</a> :A))</code>
+<code>&forall; :A. <a href="#coalton-seq-seq-type">Seq</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> #[:A (<a href="#coalton-seq-seq-type">Seq</a> :A)]</code>
 
 If `seq` is empty, return `None`. Otherwise, the last member of `seq` and
 a new `Seq` instance.
@@ -9549,7 +9562,7 @@ a new `Seq` instance.
 ***
 
 #### <a href="#coalton-seq-pop-front-value"><code>(POP-FRONT SEQ)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/seq.ct#L227-L233">src</a></sub></sup><a name="coalton-seq-pop-front-value"></a>
-<code>&forall; :A. <a href="#coalton-seq-seq-type">Seq</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :A (<a href="#coalton-seq-seq-type">Seq</a> :A))</code>
+<code>&forall; :A. <a href="#coalton-seq-seq-type">Seq</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> #[:A (<a href="#coalton-seq-seq-type">Seq</a> :A)]</code>
 
 If `seq` is empty, return `None`. Otherwise, the first member of `seq` and
 a new `Seq` instance.
@@ -9722,6 +9735,13 @@ Methods:
 - <code>(<a href="#coalton-show-show-class">Show</a> :KEY) (<a href="#coalton-show-show-class">Show</a> :VALUE) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :A)</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) (<a href="#coalton-show-show-class">Show</a> :F) (<a href="#coalton-show-show-class">Show</a> :G) (<a href="#coalton-show-show-class">Show</a> :H) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) (<a href="#coalton-show-show-class">Show</a> :F) (<a href="#coalton-show-show-class">Show</a> :G) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) (<a href="#coalton-show-show-class">Show</a> :F) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B]</code>
 - <code>(<a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T) (<a href="#coalton-show-show-class">Show</a> :T) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-math-complex-complex-type">Complex</a> :T)</code>
 - <code><a href="#coalton-show-show-class">Show</a> <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-show-show-class">Show</a> <a href="#coalton-string-type">String</a></code>
@@ -9982,7 +10002,7 @@ Split a string around the separator character `c`.
 ***
 
 #### <a href="#coalton-string-split-at-value"><code>(SPLIT-AT N STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L82-L85">src</a></sub></sup><a name="coalton-string-split-at-value"></a>
-<code><a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> <a href="#coalton-string-type">String</a> <a href="#coalton-string-type">String</a></code>
+<code><a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-string-type">String</a> &rarr; #[<a href="#coalton-string-type">String</a> <a href="#coalton-string-type">String</a>]</code>
 
 Splits a string into a substring of the first N characters and a substring of the remaining characters.
 
@@ -11335,18 +11355,19 @@ Offer the processor running the calling thread to other threads.
 
 ### Structs
 
-#### <a href="#coalton-tuple-tuple3-type"><code>Tuple3 :A :B :C</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L57-L60">src</a></sub></sup><a name="coalton-tuple-tuple3-type"></a>
+#### <a href="#coalton-tuple-tuple3-type"><code>Tuple3 :A :B :C</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L68-L71">src</a></sub></sup><a name="coalton-tuple-tuple3-type"></a>
 - <code>FIRST :: :A</code>
 - <code>SECOND :: :B</code>
 - <code>THIRD :: :C</code>
 <details>
 <summary>Instances</summary>
 
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :0 :1 :2)</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2]</code>
 
 </details>
 
@@ -11354,7 +11375,7 @@ Offer the processor running the calling thread to other threads.
 
 ***
 
-#### <a href="#coalton-tuple-tuple4-type"><code>Tuple4 :A :B :C :D</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L75-L79">src</a></sub></sup><a name="coalton-tuple-tuple4-type"></a>
+#### <a href="#coalton-tuple-tuple4-type"><code>Tuple4 :A :B :C :D</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L86-L90">src</a></sub></sup><a name="coalton-tuple-tuple4-type"></a>
 - <code>FIRST :: :A</code>
 - <code>SECOND :: :B</code>
 - <code>THIRD :: :C</code>
@@ -11362,11 +11383,12 @@ Offer the processor running the calling thread to other threads.
 <details>
 <summary>Instances</summary>
 
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :0 :1 :2 :3)</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3]</code>
 
 </details>
 
@@ -11374,7 +11396,7 @@ Offer the processor running the calling thread to other threads.
 
 ***
 
-#### <a href="#coalton-tuple-tuple5-type"><code>Tuple5 :A :B :C :D :E</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L95-L100">src</a></sub></sup><a name="coalton-tuple-tuple5-type"></a>
+#### <a href="#coalton-tuple-tuple5-type"><code>Tuple5 :A :B :C :D :E</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L106-L111">src</a></sub></sup><a name="coalton-tuple-tuple5-type"></a>
 - <code>FIRST :: :A</code>
 - <code>SECOND :: :B</code>
 - <code>THIRD :: :C</code>
@@ -11383,11 +11405,84 @@ Offer the processor running the calling thread to other threads.
 <details>
 <summary>Instances</summary>
 
-- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) &rArr; <a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) &rArr; <a href="#coalton-classes-ord-class">Ord</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :0 :1 :2 :3 :4)</code>
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4]</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-tuple-tuple6-type"><code>Tuple6 :A :B :C :D :E :F</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L128-L134">src</a></sub></sup><a name="coalton-tuple-tuple6-type"></a>
+- <code>FIRST :: :A</code>
+- <code>SECOND :: :B</code>
+- <code>THIRD :: :C</code>
+- <code>FOURTH :: :D</code>
+- <code>FIFTH :: :E</code>
+- <code>SIXTH :: :F</code>
+<details>
+<summary>Instances</summary>
+
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) (<a href="#coalton-classes-default-class">Default</a> :F) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) (<a href="#coalton-classes-eq-class">Eq</a> :F) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) (<a href="#coalton-classes-hash-class">Hash</a> :F) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) (<a href="#coalton-classes-ord-class">Ord</a> :F) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E :F]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) (<a href="#coalton-show-show-class">Show</a> :F) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E :F]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5]</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-tuple-tuple7-type"><code>Tuple7 :A :B :C :D :E :F :G</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L151-L158">src</a></sub></sup><a name="coalton-tuple-tuple7-type"></a>
+- <code>FIRST :: :A</code>
+- <code>SECOND :: :B</code>
+- <code>THIRD :: :C</code>
+- <code>FOURTH :: :D</code>
+- <code>FIFTH :: :E</code>
+- <code>SIXTH :: :F</code>
+- <code>SEVENTH :: :G</code>
+<details>
+<summary>Instances</summary>
+
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) (<a href="#coalton-classes-default-class">Default</a> :F) (<a href="#coalton-classes-default-class">Default</a> :G) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) (<a href="#coalton-classes-eq-class">Eq</a> :F) (<a href="#coalton-classes-eq-class">Eq</a> :G) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) (<a href="#coalton-classes-hash-class">Hash</a> :F) (<a href="#coalton-classes-hash-class">Hash</a> :G) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) (<a href="#coalton-classes-ord-class">Ord</a> :F) (<a href="#coalton-classes-ord-class">Ord</a> :G) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E :F :G]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) (<a href="#coalton-show-show-class">Show</a> :F) (<a href="#coalton-show-show-class">Show</a> :G) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E :F :G]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5 :6]</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-tuple-tuple8-type"><code>Tuple8 :A :B :C :D :E :F :G :H</code></a> <sup><sub>[STRUCT] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L176-L184">src</a></sub></sup><a name="coalton-tuple-tuple8-type"></a>
+- <code>FIRST :: :A</code>
+- <code>SECOND :: :B</code>
+- <code>THIRD :: :C</code>
+- <code>FOURTH :: :D</code>
+- <code>FIFTH :: :E</code>
+- <code>SIXTH :: :F</code>
+- <code>SEVENTH :: :G</code>
+- <code>EIGHTH :: :H</code>
+<details>
+<summary>Instances</summary>
+
+- <code>(<a href="#coalton-classes-default-class">Default</a> :A) (<a href="#coalton-classes-default-class">Default</a> :B) (<a href="#coalton-classes-default-class">Default</a> :C) (<a href="#coalton-classes-default-class">Default</a> :D) (<a href="#coalton-classes-default-class">Default</a> :E) (<a href="#coalton-classes-default-class">Default</a> :F) (<a href="#coalton-classes-default-class">Default</a> :G) (<a href="#coalton-classes-default-class">Default</a> :H) &rArr; <a href="#coalton-classes-default-class">Default</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-eq-class">Eq</a> :A) (<a href="#coalton-classes-eq-class">Eq</a> :B) (<a href="#coalton-classes-eq-class">Eq</a> :C) (<a href="#coalton-classes-eq-class">Eq</a> :D) (<a href="#coalton-classes-eq-class">Eq</a> :E) (<a href="#coalton-classes-eq-class">Eq</a> :F) (<a href="#coalton-classes-eq-class">Eq</a> :G) (<a href="#coalton-classes-eq-class">Eq</a> :H) &rArr; <a href="#coalton-classes-eq-class">Eq</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-hash-class">Hash</a> :A) (<a href="#coalton-classes-hash-class">Hash</a> :B) (<a href="#coalton-classes-hash-class">Hash</a> :C) (<a href="#coalton-classes-hash-class">Hash</a> :D) (<a href="#coalton-classes-hash-class">Hash</a> :E) (<a href="#coalton-classes-hash-class">Hash</a> :F) (<a href="#coalton-classes-hash-class">Hash</a> :G) (<a href="#coalton-classes-hash-class">Hash</a> :H) &rArr; <a href="#coalton-classes-hash-class">Hash</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-classes-ord-class">Ord</a> :A) (<a href="#coalton-classes-ord-class">Ord</a> :B) (<a href="#coalton-classes-ord-class">Ord</a> :C) (<a href="#coalton-classes-ord-class">Ord</a> :D) (<a href="#coalton-classes-ord-class">Ord</a> :E) (<a href="#coalton-classes-ord-class">Ord</a> :F) (<a href="#coalton-classes-ord-class">Ord</a> :G) (<a href="#coalton-classes-ord-class">Ord</a> :H) &rArr; <a href="#coalton-classes-ord-class">Ord</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :A) (<a href="#coalton-show-show-class">Show</a> :B) (<a href="#coalton-show-show-class">Show</a> :C) (<a href="#coalton-show-show-class">Show</a> :D) (<a href="#coalton-show-show-class">Show</a> :E) (<a href="#coalton-show-show-class">Show</a> :F) (<a href="#coalton-show-show-class">Show</a> :G) (<a href="#coalton-show-show-class">Show</a> :H) &rArr; <a href="#coalton-show-show-class">Show</a> #[:A :B :C :D :E :F :G :H]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5 :6 :7]</code>
 
 </details>
 
@@ -11397,8 +11492,8 @@ Offer the processor running the calling thread to other threads.
 
 ### Values
 
-#### <a href="#coalton-tuple-fst-value"><code>(FST (TUPLE A _))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L37-L39">src</a></sub></sup><a name="coalton-tuple-fst-value"></a>
-<code>&forall; :A :B. <a href="#coalton-classes-tuple-type">Tuple</a> :A :B &rarr; :A</code>
+#### <a href="#coalton-tuple-fst-value"><code>(FST #[A _])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L48-L50">src</a></sub></sup><a name="coalton-tuple-fst-value"></a>
+<code>&forall; :A :B. #[:A :B] &rarr; :A</code>
 
 Get the first element of a tuple.
 
@@ -11406,48 +11501,75 @@ Get the first element of a tuple.
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple-value"><code>(SEQUENCE-TUPLE (TUPLE A? B?))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L48-L54">src</a></sub></sup><a name="coalton-tuple-sequence-tuple-value"></a>
-<code>&forall; (:M (Type &rarr; Type)) :A :B. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; <a href="#coalton-classes-tuple-type">Tuple</a> (:M :A) (:M :B) &rarr; :M (<a href="#coalton-classes-tuple-type">Tuple</a> :A :B)</code>
+#### <a href="#coalton-tuple-sequence-tuple-value"><code>(SEQUENCE-TUPLE #[A? B?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L59-L65">src</a></sub></sup><a name="coalton-tuple-sequence-tuple-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B)] &rarr; :M #[:A :B]</code>
 
-Flatten a Tuple of wrapped-values. Particularly useful for types like
-(Tuple (Optional :a) (Optional :b)), etc.
-
-
-
-***
-
-#### <a href="#coalton-tuple-sequence-tuple3-value"><code>(SEQUENCE-TUPLE3 (TUPLE3 A? B? C?))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L65-L72">src</a></sub></sup><a name="coalton-tuple-sequence-tuple3-value"></a>
-<code>&forall; (:M (Type &rarr; Type)) :A :B :C. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; <a href="#coalton-tuple-tuple3-type">Tuple3</a> (:M :A) (:M :B) (:M :C) &rarr; :M (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :A :B :C)</code>
-
-Flatten a Tuple of wrapped-values. Particularly useful for types like
-(Tuple (Optional :a) (Optional :b)), etc.
+Flatten a tuple of wrapped values. Particularly useful for types like
+`#[(Optional :a) (Optional :b)]`, etc.
 
 
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple4-value"><code>(SEQUENCE-TUPLE4 (TUPLE4 A? B? C? D?))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L84-L92">src</a></sub></sup><a name="coalton-tuple-sequence-tuple4-value"></a>
-<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; <a href="#coalton-tuple-tuple4-type">Tuple4</a> (:M :A) (:M :B) (:M :C) (:M :D) &rarr; :M (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :A :B :C :D)</code>
+#### <a href="#coalton-tuple-sequence-tuple3-value"><code>(SEQUENCE-TUPLE3 #[A? B? C?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L76-L83">src</a></sub></sup><a name="coalton-tuple-sequence-tuple3-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B :C. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C)] &rarr; :M #[:A :B :C]</code>
 
-Flatten a Tuple of wrapped-values. Particularly useful for types like
-(Tuple (Optional :a) (Optional :b)), etc.
-
-
-
-***
-
-#### <a href="#coalton-tuple-sequence-tuple5-value"><code>(SEQUENCE-TUPLE5 (TUPLE5 A? B? C? D? E?))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L105-L114">src</a></sub></sup><a name="coalton-tuple-sequence-tuple5-value"></a>
-<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; <a href="#coalton-tuple-tuple5-type">Tuple5</a> (:M :A) (:M :B) (:M :C) (:M :D) (:M :E) &rarr; :M (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :A :B :C :D :E)</code>
-
-Flatten a Tuple of wrapped-values. Particularly useful for types like
-(Tuple (Optional :a) (Optional :b)), etc.
+Flatten a tuple of wrapped values. Particularly useful for types like
+`#[(Optional :a) (Optional :b) (Optional :c)]`, etc.
 
 
 
 ***
 
-#### <a href="#coalton-tuple-snd-value"><code>(SND (TUPLE _ B))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L43-L45">src</a></sub></sup><a name="coalton-tuple-snd-value"></a>
-<code>&forall; :A :B. <a href="#coalton-classes-tuple-type">Tuple</a> :A :B &rarr; :B</code>
+#### <a href="#coalton-tuple-sequence-tuple4-value"><code>(SEQUENCE-TUPLE4 #[A? B? C? D?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L95-L103">src</a></sub></sup><a name="coalton-tuple-sequence-tuple4-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D)] &rarr; :M #[:A :B :C :D]</code>
+
+Flatten a tuple of wrapped values. Particularly useful for types like
+`#[(Optional :a) (Optional :b) (Optional :c) (Optional :d)]`, etc.
+
+
+
+***
+
+#### <a href="#coalton-tuple-sequence-tuple5-value"><code>(SEQUENCE-TUPLE5 #[A? B? C? D? E?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L116-L125">src</a></sub></sup><a name="coalton-tuple-sequence-tuple5-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E)] &rarr; :M #[:A :B :C :D :E]</code>
+
+Flatten a tuple of wrapped values. Particularly useful for types like
+`#[(Optional :a) (Optional :b) (Optional :c) (Optional :d) (Optional :e)]`, etc.
+
+
+
+***
+
+#### <a href="#coalton-tuple-sequence-tuple6-value"><code>(SEQUENCE-TUPLE6 #[A? B? C? D? E? F?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L139-L148">src</a></sub></sup><a name="coalton-tuple-sequence-tuple6-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E :F. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E) (:M :F)] &rarr; :M #[:A :B :C :D :E :F]</code>
+
+Flatten a tuple of wrapped values.
+
+
+
+***
+
+#### <a href="#coalton-tuple-sequence-tuple7-value"><code>(SEQUENCE-TUPLE7 #[A? B? C? D? E? F? G?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L163-L173">src</a></sub></sup><a name="coalton-tuple-sequence-tuple7-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E :F :G. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E) (:M :F) (:M :G)] &rarr; :M #[:A :B :C :D :E :F :G]</code>
+
+Flatten a tuple of wrapped values.
+
+
+
+***
+
+#### <a href="#coalton-tuple-sequence-tuple8-value"><code>(SEQUENCE-TUPLE8 #[A? B? C? D? E? F? G? H?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L189-L200">src</a></sub></sup><a name="coalton-tuple-sequence-tuple8-value"></a>
+<code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E :F :G :H. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E) (:M :F) (:M :G) (:M :H)] &rarr; :M #[:A :B :C :D :E :F :G :H]</code>
+
+Flatten a tuple of wrapped values.
+
+
+
+***
+
+#### <a href="#coalton-tuple-snd-value"><code>(SND #[_ B])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L54-L56">src</a></sub></sup><a name="coalton-tuple-snd-value"></a>
+<code>&forall; :A :B. #[:A :B] &rarr; :B</code>
 
 Get the second element of a tuple.
 
@@ -11455,8 +11577,8 @@ Get the second element of a tuple.
 
 ***
 
-#### <a href="#coalton-tuple-swap-value"><code>(SWAP (TUPLE A B))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L137-L139">src</a></sub></sup><a name="coalton-tuple-swap-value"></a>
-<code>&forall; :A :B. <a href="#coalton-classes-tuple-type">Tuple</a> :A :B &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> :B :A</code>
+#### <a href="#coalton-tuple-swap-value"><code>(SWAP #[A B])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L223-L225">src</a></sub></sup><a name="coalton-tuple-swap-value"></a>
+<code>&forall; :A :B. #[:A :B] &rarr; #[:B :A]</code>
 
 Exchange the two elements of a tuple.
 
@@ -11587,14 +11709,17 @@ Methods:
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-vector-vector-type">Vector</a> :0)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-iterator-iterator-type">Iterator</a> :0)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-tuple-tuple5-type">Tuple5</a> :0 :1 :2 :3 :4)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-tuple-tuple4-type">Tuple4</a> :0 :1 :2 :3)</code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-tuple-tuple3-type">Tuple3</a> :0 :1 :2)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5 :6 :7]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5 :6]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3]</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2]</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-cell-cell-type">Cell</a> :0)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-math-complex-complex-type">Complex</a> :T)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-math-real-quantization-type">Quantization</a> :0)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-symbol-symbol-type">Symbol</a></code>
-- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :0 :1)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1]</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-classes-ordering-type">Ordering</a></code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-classes-hash-type">Hash</a></code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-classes-result-type">Result</a> :0 :1)</code>
@@ -11678,10 +11803,10 @@ Resizable mutable vectors with efficient indexed access and amortized end update
 - <code><a href="#coalton-classes-default-class">Default</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> :A &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-classes-foldable-class">Foldable</a> <a href="#coalton-vector-vector-type">Vector</a></code>
-- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromassociationcomprehension-class">FromAssociationComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-fromcollectioncomprehension-class">FromCollectionComprehension</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-classes-fromcollectioncomprehension-class">FromCollectionComprehension</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
-- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-seq-seq-type">Seq</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE)) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> (<a href="#coalton-classes-tuple-type">Tuple</a> :KEY :VALUE))</code>
+- <code><a href="#coalton-classes-fromitemizedassociation-class">FromItemizedAssociation</a> (<a href="#coalton-seq-seq-type">Seq</a> #[:KEY :VALUE]) :KEY :VALUE (<a href="#coalton-vector-vector-type">Vector</a> #[:KEY :VALUE])</code>
 - <code><a href="#coalton-classes-fromitemizedcollection-class">FromItemizedCollection</a> (<a href="#coalton-seq-seq-type">Seq</a> :A) :A (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-classes-fromitemizedcollection-class">FromItemizedCollection</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A</code>
@@ -13059,7 +13184,7 @@ unbounded refinement loop.
 ***
 
 #### <a href="#coalton-xmath-realalgebraic-isolating-interval-value"><code>(ISOLATING-INTERVAL X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/xmath/realalgebraic.ct#L1828-L1830">src</a></sub></sup><a name="coalton-xmath-realalgebraic-isolating-interval-value"></a>
-<code><a href="#coalton-xmath-realalgebraic-realalgebraic-type">RealAlgebraic</a> &rarr; <a href="#coalton-classes-tuple-type">Tuple</a> <a href="#coalton-fraction-type">Fraction</a> <a href="#coalton-fraction-type">Fraction</a></code>
+<code><a href="#coalton-xmath-realalgebraic-realalgebraic-type">RealAlgebraic</a> &rarr; #[<a href="#coalton-fraction-type">Fraction</a> <a href="#coalton-fraction-type">Fraction</a>]</code>
 
 Return the current rational isolating interval `(lo, hi)` for `x`.
 
