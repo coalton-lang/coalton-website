@@ -60,3 +60,8 @@ weight: 80
 - Coalton compiles type classes using dictionary passing: each class compiles to a struct/class holding its superclass dictionaries and method functions, and constrained functions receive the required dictionaries as hidden arguments.
 - See [`define-instance`](/manual/operators/define-instance/), [`derive`](/manual/operators/derive/), and [`overlap`](/manual/operators/overlap/).
 
+### Advanced details
+
+- If a GADT pattern proves that the inputs of two constraints with a functional dependency are equal, their outputs are also equal within that branch. This includes dependencies inherited from superclasses.
+- A method type can mention a superclass parameter that is not a class parameter, such as the `:y` of `A :x :y` in a method of `Child :x`. The method's full type then includes that superclass constraint, `(Child :x) (A :x :y) => :x -> :y`, so callers cannot choose an unrelated `:y`. Recompile the class's instances and callers when such constraints change.
+

@@ -41,7 +41,8 @@ weight: 160
   - Other recursive value cycles are rejected at compile time.
 - Each `(⟨var⟩ ⟨init-expr⟩)` must produce a single value; `Void` and multi-value results cannot be bound in a block `let` clause (use shorthand `(let (values ...) = ...)` instead).
 - Local [`declare`](/manual/operators/declare/) forms in the binding list constrain the named bindings.
-- Non-expansive bindings (functions, variables, literals, and constructor applications) are generalized to polymorphic types inside the body; expansive bindings follow the relaxed value restriction.
+- Non-expansive bindings (functions, ordinary variable references, literals, and constructors applied to non-expansive arguments) can be generalized inside the body. Expansive bindings, including a reference that calls a qualified value initializer, follow the relaxed value restriction.
+- A local function uses each captured variable at one type in all its calls, even if that type is fixed only later, for example by a field access or collection defaulting.
 - Use [`let*`](/manual/operators/let-star/) when you want strict top-to-bottom sequential evaluation without mutual visibility across bindings.
 
 ### Shorthand `let` in bodies

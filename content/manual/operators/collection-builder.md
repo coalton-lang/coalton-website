@@ -37,6 +37,7 @@ weight: 145
   - `:with ⟨var-or-_⟩ = ⟨expr⟩` binds `⟨var-or-_⟩` to `⟨expr⟩` for the remaining clauses and `⟨head-expr⟩`.
   - `:when ⟨boolean-expr⟩` filters iterations: subsequent clauses and `⟨head-expr⟩` run only when `⟨boolean-expr⟩` evaluates to `True`.
 - **Type defaulting**: If the surrounding context does not determine a specific collection type `:c`, Coalton defaults `:c` to `(Seq :e)` while still inferring the element type `:e` normally. Empty builders `[]` whose element type is also unconstrained often need [`the`](/manual/operators/the/) (e.g., `(the (Vector Integer) [])`).
+  - The default applies only if nothing else fixes the collection type. A declared or expected type, a struct field's type, a declared constraint, or a functional dependency involving another call takes precedence, and defaulting never specializes a type variable of the enclosing declaration. For example, if `(.items row)` has type `List Boolean`, then `[True]` in `(if b (.items row) [True])` builds a `List`, not a `Seq`, even when the type of `row` is known only later.
 
 ## Examples
 

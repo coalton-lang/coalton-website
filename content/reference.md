@@ -2075,8 +2075,8 @@ A bug detected at runtime, for example by `error`, `unwrap`, `unreachable`, or a
 ***
 
 #### <a href="#coalton-classes-result-type"><code>Result</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/classes.ct#L117-L123">src</a></sub></sup><a name="coalton-classes-result-type"></a>
-- <code>(Err :A)</code>
-- <code>(Ok :A)</code>
+- <code>(Err :BAD)</code>
+- <code>(Ok :GOOD)</code>
 
 Represents something that may have failed.
 
@@ -2150,7 +2150,7 @@ Types which are monoids on applicative functors.
 
 Methods:
 - <code>ALT :: :F :A * :F :A &rarr; :F :A</code>
-- <code>EMPTY :: :F :A</code>
+- <code>EMPTY :: :F :A1</code>
 <details>
 <summary>Instances</summary>
 
@@ -2172,7 +2172,7 @@ Types which are a functor which can embed pure expressions and sequence operatio
 
 Methods:
 - <code>PURE :: :A &rarr; :F :A</code>
-- <code>LIFTA2 :: (:A * :B &rarr; :C) * :F :A * :F :B &rarr; :F :C</code>
+- <code>LIFTA2 :: (:A1 * :B &rarr; :C) * :F :A1 * :F :B &rarr; :F :C</code>
 <details>
 <summary>Instances</summary>
 
@@ -2403,7 +2403,7 @@ Types which can be folded into a single element.
 
 Methods:
 - <code>FOLD :: (:ACCUM * :ELT &rarr; :ACCUM) * :ACCUM * :CONTAINER :ELT &rarr; :ACCUM</code><br/>A left tail-recursive fold.
-- <code>FOLDR :: (:ELT * :ACCUM &rarr; :ACCUM) * :ACCUM * :CONTAINER :ELT &rarr; :ACCUM</code><br/>A right non-tail-recursive fold.
+- <code>FOLDR :: (:ELT1 * :ACCUM1 &rarr; :ACCUM1) * :ACCUM1 * :CONTAINER :ELT1 &rarr; :ACCUM1</code><br/>A right non-tail-recursive fold.
 <details>
 <summary>Instances</summary>
 
@@ -4005,7 +4005,7 @@ Wraps BODY in a 'do' block. Returns Unit.
 ### Types
 
 #### <a href="#coalton-experimental-do-control-loops-adv-loopt-type"><code>LoopT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/experimental/do-control-loops-adv.ct#L81-L82">src</a></sub></sup><a name="coalton-experimental-do-control-loops-adv-loopt-type"></a>
-- <code>(LoopT :A (<a href="#coalton-experimental-do-control-loops-adv-step-type">Step</a> :B))</code>
+- <code>(LoopT :M (<a href="#coalton-experimental-do-control-loops-adv-step-type">Step</a> :A))</code>
 <details>
 <summary>Instances</summary>
 
@@ -5142,7 +5142,7 @@ Immutable hash array mapped trie maps from keys to values.
 ### Types
 
 #### <a href="#coalton-hashmap-hashmap-type"><code>HashMap</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L69-L71">src</a></sub></sup><a name="coalton-hashmap-hashmap-type"></a>
-- <code>(HashMap <a href="#coalton-hashmap-hmnode-type">HmNode</a> :A :B)</code>
+- <code>(HashMap <a href="#coalton-hashmap-hmnode-type">HmNode</a> :KEY :VALUE)</code>
 
 Immutable map (also known as a dictionary or dict) using hashes. Implemented as a hash array mapped trie data structure.
 
@@ -7874,7 +7874,7 @@ A monad capable of a function in a computation environment.
 Methods:
 - <code>ASK :: :M :ENV</code><br/>Retrieves the computation environment.
 - <code>LOCAL :: (:ENV &rarr; :ENV) * :M :A &rarr; :M :A</code><br/>Run a computation in a modified environment.
-- <code>ASKS :: (:ENV &rarr; :A) &rarr; :M :A</code><br/>Retrieve an aspect of the computation environment.
+- <code>ASKS :: (:ENV &rarr; :A1) &rarr; :M :A1</code><br/>Retrieve an aspect of the computation environment.
 <details>
 <summary>Instances</summary>
 
@@ -7922,7 +7922,7 @@ Methods:
 ### Types
 
 #### <a href="#coalton-monad-environment-env-type"><code>Env</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L47-L49">src</a></sub></sup><a name="coalton-monad-environment-env-type"></a>
-- <code>(Env :A &rarr; :B)</code>
+- <code>(Env :ENV &rarr; :VALUE)</code>
 
 A computation that runs inside an :env environment.
 
@@ -7942,7 +7942,7 @@ A computation that runs inside an :env environment.
 ***
 
 #### <a href="#coalton-monad-environment-envt-type"><code>EnvT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L118-L121">src</a></sub></sup><a name="coalton-monad-environment-envt-type"></a>
-- <code>(EnvT :A &rarr; :B :C)</code>
+- <code>(EnvT :ENV &rarr; :M :VALUE)</code>
 
 A monadic computation that runs inside an :env environment.
 Equivalent to Haskell's ReaderT monad https://hackage.haskell.org/package/transformers-0.6.1.2/docs/Control-Monad-Trans-Reader.html
@@ -8052,7 +8052,7 @@ Retrieve the computation environment.
 ### Types
 
 #### <a href="#coalton-monad-free-free-type"><code>Free</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/free.ct#L42-L47">src</a></sub></sup><a name="coalton-monad-free-free-type"></a>
-- <code>(Free :A (<a href="#coalton-monad-free-free-type">Free</a> :A :B))</code>
+- <code>(Free :F (<a href="#coalton-monad-free-free-type">Free</a> :F :A))</code>
 - <code>(Val :A)</code>
 
 `Free :f` gives you a Monad instance for any `Functor :f`.
@@ -8137,7 +8137,7 @@ References: [here](https://github.com/purescript/purescript-free/blob/v5.1.0/src
 ### Types
 
 #### <a href="#coalton-monad-freet-freef-type"><code>FreeF</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/freet.ct#L38-L40">src</a></sub></sup><a name="coalton-monad-freet-freef-type"></a>
-- <code>(FreeF :A :B)</code>
+- <code>(FreeF :F :B)</code>
 - <code>(Val :A)</code>
 <details>
 <summary>Instances</summary>
@@ -8154,7 +8154,7 @@ References: [here](https://github.com/purescript/purescript-free/blob/v5.1.0/src
 ***
 
 #### <a href="#coalton-monad-freet-freet-type"><code>FreeT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/freet.ct#L74-L76">src</a></sub></sup><a name="coalton-monad-freet-freet-type"></a>
-- <code>(FreeT :A (<a href="#coalton-monad-freet-freef-type">FreeF</a> :B :C (<a href="#coalton-monad-freet-freet-type">FreeT</a> :B :A :C)))</code>
+- <code>(FreeT :M (<a href="#coalton-monad-freet-freef-type">FreeF</a> :F :A (<a href="#coalton-monad-freet-freet-type">FreeT</a> :F :M :A)))</code>
 
 `Free :f :m :a` gives you a Monad Transformer instance for any `Functor :f` and `Monad :m`.
 
@@ -8240,7 +8240,7 @@ A bare computation. Not useful on its own, but is useful for running Monad trans
 ### Types
 
 #### <a href="#coalton-monad-optionalt-optionalt-type"><code>OptionalT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/optionalt.ct#L22-L24">src</a></sub></sup><a name="coalton-monad-optionalt-optionalt-type"></a>
-- <code>(OptionalT :A (<a href="#coalton-optional-type">Optional</a> :B))</code>
+- <code>(OptionalT :M (<a href="#coalton-optional-type">Optional</a> :A))</code>
 
 A monadic computation that returns an Optional.
 
@@ -8281,7 +8281,7 @@ A monadic computation that returns an Optional.
 ### Types
 
 #### <a href="#coalton-monad-resultt-resultt-type"><code>ResultT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/resultt.ct#L28-L30">src</a></sub></sup><a name="coalton-monad-resultt-resultt-type"></a>
-- <code>(ResultT :A (<a href="#coalton-classes-result-type">Result</a> :B :C))</code>
+- <code>(ResultT :M (<a href="#coalton-classes-result-type">Result</a> :ERR :OK))</code>
 
 A monadic computation that returns a Result.
 
@@ -8354,7 +8354,7 @@ Map FERR over the error value of a Result contained in M.
 ### Types
 
 #### <a href="#coalton-monad-state-st-type"><code>ST</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/state.ct#L38-L41">src</a></sub></sup><a name="coalton-monad-state-st-type"></a>
-- <code>(ST :A &rarr; #[:A :B])</code>
+- <code>(ST :STATE &rarr; #[:STATE :VALUE])</code>
 
 A computation of a value which may affect the state.
 Represented as a closure from initial state to updated state and value.
@@ -8444,7 +8444,7 @@ A StatefulComputation which returns the current state as the value.
 ### Types
 
 #### <a href="#coalton-monad-statet-statet-type"><code>StateT</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L39-L41">src</a></sub></sup><a name="coalton-monad-statet-statet-type"></a>
-- <code>(StateT :A &rarr; :B #[:A :C])</code>
+- <code>(StateT :S &rarr; :M #[:S :A])</code>
 
 A monadic computation that tracks state of type :s.
 
