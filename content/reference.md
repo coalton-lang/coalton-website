@@ -56,6 +56,7 @@ layout: two-pane
 - <a href="#coalton-ordmap-package"><code>COALTON/ORDMAP</code></a>
 - <a href="#coalton-ordtree-package"><code>COALTON/ORDTREE</code></a>
 - <a href="#coalton-queue-package"><code>COALTON/QUEUE</code></a>
+- <a href="#coalton-random-package"><code>COALTON/RANDOM</code></a>
 - <a href="#coalton-randomaccess-package"><code>COALTON/RANDOMACCESS</code></a>
 - <a href="#coalton-result-package"><code>COALTON/RESULT</code></a>
 - <a href="#coalton-seq-package"><code>COALTON/SEQ</code></a>
@@ -119,6 +120,8 @@ A single bit, equal to 0 or 1. Uses `cl:bit`.
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-bit-type">Bit</a>) <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-bit-type">Bit</a>) <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-format-intatruntime-class">IntAtRuntime</a> <a href="#coalton-bit-type">Bit</a></code>
@@ -157,6 +160,7 @@ A single bit, equal to 0 or 1. Uses `cl:bit`.
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u8-type">U8</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-bit-type">Bit</a></code>
 
 </details>
 
@@ -176,6 +180,8 @@ Either true or false, internally represented by `cl:t` and `cl:nil` respectively
 <summary>Instances</summary>
 
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-boolean-type">Boolean</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-boolean-type">Boolean</a>) <a href="#coalton-boolean-type">Boolean</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> <a href="#coalton-random-bernoulli-type">Bernoulli</a> <a href="#coalton-boolean-type">Boolean</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-boolean-type">Boolean</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-boolean-type">Boolean</a></code>
 - <code><a href="#coalton-classes-ord-class">Ord</a> <a href="#coalton-boolean-type">Boolean</a></code>
@@ -231,6 +237,10 @@ Single-precision floating point number (32 bits in size). Represented by a Commo
 
 - <code><a href="#coalton-math-complex-complexcomponent-class">ComplexComponent</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-arith-dividable-class">Dividable</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-elementary-elementary-class">Elementary</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-f32-type">F32</a></code>
@@ -250,6 +260,7 @@ Single-precision floating point number (32 bits in size). Represented by a Commo
 - <code><a href="#coalton-math-elementary-polar-class">Polar</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-real-quantizable-class">Quantizable</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-elementary-radical-class">Radical</a> <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-randomreal-class">RandomReal</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-real-rational-class">Rational</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-real-real-class">Real</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-math-arith-reciprocable-class">Reciprocable</a> <a href="#coalton-f32-type">F32</a></code>
@@ -267,6 +278,7 @@ Single-precision floating point number (32 bits in size). Represented by a Commo
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u32-type">U32</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-f32-type">F32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-f32-type">F32</a></code>
 
 </details>
 
@@ -283,6 +295,10 @@ Double-precision floating point number (64 bits in size). Represented by a Commo
 
 - <code><a href="#coalton-math-complex-complexcomponent-class">ComplexComponent</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-arith-dividable-class">Dividable</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-elementary-elementary-class">Elementary</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-f64-type">F64</a></code>
@@ -304,6 +320,7 @@ Double-precision floating point number (64 bits in size). Represented by a Commo
 - <code><a href="#coalton-math-elementary-polar-class">Polar</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-real-quantizable-class">Quantizable</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-elementary-radical-class">Radical</a> <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-randomreal-class">RandomReal</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-real-rational-class">Rational</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-real-real-class">Real</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-math-arith-reciprocable-class">Reciprocable</a> <a href="#coalton-f64-type">F64</a></code>
@@ -319,6 +336,7 @@ Double-precision floating point number (64 bits in size). Represented by a Commo
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-f64-type">F64</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-f64-type">F64</a></code>
 
 </details>
 
@@ -383,6 +401,8 @@ Signed 16-bit integer capable of storing values in `[-32768, 32767]`. Uses `(sig
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i16-type">I16</a>) <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i16-type">I16</a>) <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-i16-type">I16</a></code>
@@ -422,6 +442,7 @@ Signed 16-bit integer capable of storing values in `[-32768, 32767]`. Uses `(sig
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u32-type">U32</a> <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-i16-type">I16</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i16-type">I16</a></code>
 
 </details>
 
@@ -440,6 +461,8 @@ Signed 32-bit integer capable of storing values in `[-2147483648, 2147483647]`. 
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i32-type">I32</a>) <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i32-type">I32</a>) <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-i32-type">I32</a></code>
@@ -482,6 +505,7 @@ Signed 32-bit integer capable of storing values in `[-2147483648, 2147483647]`. 
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u32-type">U32</a> <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-i32-type">I32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i32-type">I32</a></code>
 
 </details>
 
@@ -500,6 +524,8 @@ Signed 64-bit integer capable of storing values in `[-9223372036854775808, 92233
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-i64-type">I64</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-i64-type">I64</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i64-type">I64</a>) <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i64-type">I64</a>) <a href="#coalton-i64-type">I64</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-i64-type">I64</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-i64-type">I64</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-i64-type">I64</a></code>
@@ -542,6 +568,7 @@ Signed 64-bit integer capable of storing values in `[-9223372036854775808, 92233
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-i64-type">I64</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-i64-type">I64</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i64-type">I64</a></code>
 
 </details>
 
@@ -560,6 +587,8 @@ Signed 8-bit integer capable of storing values in `[-128, 127]`. Uses `(signed-b
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i8-type">I8</a>) <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i8-type">I8</a>) <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-i8-type">I8</a></code>
@@ -602,6 +631,7 @@ Signed 8-bit integer capable of storing values in `[-128, 127]`. Uses `(signed-b
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u8-type">U8</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i8-type">I8</a></code>
 
 </details>
 
@@ -620,6 +650,8 @@ Non-allocating tagged integer; range is platform-dependent. Does not error on ov
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-ifix-type">IFix</a></code>
@@ -662,6 +694,7 @@ Non-allocating tagged integer; range is platform-dependent. Does not error on ov
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ifix-type">IFix</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-ifix-type">IFix</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-ifix-type">IFix</a></code>
 
 </details>
 
@@ -679,6 +712,7 @@ Integer of unbounded size. Represented by a Common Lisp `cl:integer`.
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-integer-type">Integer</a></code>
 - <code><a href="#coalton-math-complex-complexcomponent-class">ComplexComponent</a> <a href="#coalton-integer-type">Integer</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-integer-type">Integer</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-integer-type">Integer</a>) <a href="#coalton-integer-type">Integer</a></code>
 - <code><a href="#coalton-math-arith-dividable-class">Dividable</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-xmath-big-float-big-float-type">Big-Float</a></code>
 - <code><a href="#coalton-math-arith-dividable-class">Dividable</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-xmath-computable-reals-creal-type">CReal</a></code>
 - <code><a href="#coalton-math-arith-dividable-class">Dividable</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-f32-type">F32</a></code>
@@ -728,6 +762,7 @@ Integer of unbounded size. Represented by a Common Lisp `cl:integer`.
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-integer-type">Integer</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-string-type">String</a> <a href="#coalton-integer-type">Integer</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-integer-type">Integer</a></code>
 
 </details>
 
@@ -895,6 +930,8 @@ Unsigned 16-bit integer capable of storing values in `[0, 65535]`. Uses `(unsign
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u16-type">U16</a>) <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u16-type">U16</a>) <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-u16-type">U16</a></code>
@@ -935,6 +972,7 @@ Unsigned 16-bit integer capable of storing values in `[0, 65535]`. Uses `(unsign
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u32-type">U32</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u16-type">U16</a></code>
 
 </details>
 
@@ -953,6 +991,8 @@ Unsigned 32-bit integer capable of storing values in `[0, 4294967295]`. Uses `(u
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u32-type">U32</a>) <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u32-type">U32</a>) <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-u32-type">U32</a></code>
@@ -996,6 +1036,7 @@ Unsigned 32-bit integer capable of storing values in `[0, 4294967295]`. Uses `(u
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u32-type">U32</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u32-type">U32</a></code>
 
 </details>
 
@@ -1014,6 +1055,8 @@ Unsigned 64-bit integer capable of storing values in `[0, 18446744073709551615]`
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-u64-type">U64</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-u64-type">U64</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u64-type">U64</a>) <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u64-type">U64</a>) <a href="#coalton-u64-type">U64</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-u64-type">U64</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-u64-type">U64</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-u64-type">U64</a></code>
@@ -1057,6 +1100,7 @@ Unsigned 64-bit integer capable of storing values in `[0, 18446744073709551615]`
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u64-type">U64</a></code>
 
 </details>
 
@@ -1075,6 +1119,8 @@ Unsigned 8-bit integer capable of storing values in `[0, 255]`. Uses `(unsigned-
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u8-type">U8</a>) <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u8-type">U8</a>) <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-u8-type">U8</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-u8-type">U8</a></code>
@@ -1118,6 +1164,7 @@ Unsigned 8-bit integer capable of storing values in `[0, 255]`. Uses `(unsigned-
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u8-type">U8</a> <a href="#coalton-bit-type">Bit</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-u8-type">U8</a> <a href="#coalton-i8-type">I8</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u8-type">U8</a></code>
 
 </details>
 
@@ -1136,6 +1183,8 @@ Non-allocating tagged non-negative integer; range is platform-dependent. Uses `(
 - <code><a href="#coalton-bits-bits-class">Bits</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-math-bounded-bounded-class">Bounded</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-classes-default-class">Default</a> <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-ufix-type">UFix</a>) <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-ufix-type">UFix</a>) <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-file-file-class">File</a> <a href="#coalton-ufix-type">UFix</a></code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> <a href="#coalton-ufix-type">UFix</a></code>
@@ -1179,6 +1228,7 @@ Non-allocating tagged non-negative integer; range is platform-dependent. Uses `(
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-u16-type">U16</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-u32-type">U32</a></code>
 - <code><a href="#coalton-classes-tryinto-class">TryInto</a> <a href="#coalton-ufix-type">UFix</a> <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 </details>
 
@@ -4338,7 +4388,7 @@ trailing slash.
 
 ### Types
 
-#### <a href="#coalton-file-fileerror-type"><code>FileError</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L154-L159">src</a></sub></sup><a name="coalton-file-fileerror-type"></a>
+#### <a href="#coalton-file-fileerror-type"><code>FileError</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L155-L160">src</a></sub></sup><a name="coalton-file-fileerror-type"></a>
 - <code>EOF</code> 
 - <code>(FileError <a href="#coalton-string-type">String</a>)</code>
 - <code>(LispError <a href="#coalton-exception-lisperror-type">LispError</a>)</code>
@@ -4358,7 +4408,7 @@ File functions return these errors in `Err`. Use `coalton/result:ok-or-throw` to
 
 ***
 
-#### <a href="#coalton-file-filestream-type"><code>FileStream</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L356-L357">src</a></sub></sup><a name="coalton-file-filestream-type"></a>
+#### <a href="#coalton-file-filestream-type"><code>FileStream</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L357-L358">src</a></sub></sup><a name="coalton-file-filestream-type"></a>
 
 Represents a file stream, using `cl:file-stream`.
 
@@ -4384,7 +4434,7 @@ Represents a file stream, using `cl:file-stream`.
 
 ***
 
-#### <a href="#coalton-file-ifexists-type"><code>IfExists</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L360-L365">src</a></sub></sup><a name="coalton-file-ifexists-type"></a>
+#### <a href="#coalton-file-ifexists-type"><code>IfExists</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L361-L366">src</a></sub></sup><a name="coalton-file-ifexists-type"></a>
 - <code>Append</code> 
 - <code>EError</code> 
 - <code>Overwrite</code> 
@@ -4403,7 +4453,7 @@ Possible options for opening a stream when the file exists.
 
 ***
 
-#### <a href="#coalton-file-opendirection-type"><code>OpenDirection</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L368-L372">src</a></sub></sup><a name="coalton-file-opendirection-type"></a>
+#### <a href="#coalton-file-opendirection-type"><code>OpenDirection</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L369-L373">src</a></sub></sup><a name="coalton-file-opendirection-type"></a>
 - <code>Bidirectional</code> 
 - <code>Input</code> 
 - <code>Output</code> 
@@ -4421,7 +4471,7 @@ Possible directions for opening a stream.
 
 ***
 
-#### <a href="#coalton-file-pathname-type"><code>Pathname</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L125-L126">src</a></sub></sup><a name="coalton-file-pathname-type"></a>
+#### <a href="#coalton-file-pathname-type"><code>Pathname</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L126-L127">src</a></sub></sup><a name="coalton-file-pathname-type"></a>
 
 Pathname object. Equivalent to `cl:pathname`
 
@@ -4444,7 +4494,7 @@ Pathname object. Equivalent to `cl:pathname`
 
 ### Classes
 
-#### <a href="#coalton-file-file-class"><code>File</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L522-L532">src</a></sub></sup><a name="coalton-file-file-class"></a>
+#### <a href="#coalton-file-file-class"><code>File</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L523-L533">src</a></sub></sup><a name="coalton-file-file-class"></a>
 <code><a href="#coalton-file-file-class">File</a> :A</code>
 
 
@@ -4477,7 +4527,7 @@ Methods:
 
 ### Values
 
-#### <a href="#coalton-file-abort-value"><code>(ABORT STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L439-L442">src</a></sub></sup><a name="coalton-file-abort-value"></a>
+#### <a href="#coalton-file-abort-value"><code>(ABORT STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L440-L443">src</a></sub></sup><a name="coalton-file-abort-value"></a>
 <code>&forall; :A. <a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Closes a FileStream and aborts all operations..
@@ -4486,7 +4536,7 @@ Closes a FileStream and aborts all operations..
 
 ***
 
-#### <a href="#coalton-file-append-to-file!-value"><code>(APPEND-TO-FILE! PATH DATA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L762-L768">src</a></sub></sup><a name="coalton-file-append-to-file!-value"></a>
+#### <a href="#coalton-file-append-to-file!-value"><code>(APPEND-TO-FILE! PATH DATA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L777-L783">src</a></sub></sup><a name="coalton-file-append-to-file!-value"></a>
 <code>&forall; :P :A. (<a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :A) (<a href="#coalton-classes-into-class">Into</a> :P <a href="#coalton-file-pathname-type">Pathname</a>) (<a href="#coalton-file-file-class">File</a> :A) &rArr; :P * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Opens and appends a file with data of type :a.
@@ -4495,7 +4545,7 @@ Opens and appends a file with data of type :a.
 
 ***
 
-#### <a href="#coalton-file-close-value"><code>(CLOSE STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L433-L436">src</a></sub></sup><a name="coalton-file-close-value"></a>
+#### <a href="#coalton-file-close-value"><code>(CLOSE STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L434-L437">src</a></sub></sup><a name="coalton-file-close-value"></a>
 <code>&forall; :A. <a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Closes a FileStream.
@@ -4504,7 +4554,7 @@ Closes a FileStream.
 
 ***
 
-#### <a href="#coalton-file-copy!-value"><code>(COPY! INPUT OUTPUT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L331-L339">src</a></sub></sup><a name="coalton-file-copy!-value"></a>
+#### <a href="#coalton-file-copy!-value"><code>(COPY! INPUT OUTPUT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L332-L340">src</a></sub></sup><a name="coalton-file-copy!-value"></a>
 <code>&forall; :A :B. (<a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a>) (<a href="#coalton-classes-into-class">Into</a> :B <a href="#coalton-file-pathname-type">Pathname</a>) &rArr; :A * :B &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Copies a file to a new location.
@@ -4513,7 +4563,7 @@ Copies a file to a new location.
 
 ***
 
-#### <a href="#coalton-file-create-directory!-value"><code>(CREATE-DIRECTORY! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L265-L270">src</a></sub></sup><a name="coalton-file-create-directory!-value"></a>
+#### <a href="#coalton-file-create-directory!-value"><code>(CREATE-DIRECTORY! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L266-L271">src</a></sub></sup><a name="coalton-file-create-directory!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-file-pathname-type">Pathname</a></code>
 
 This is equivalent to `mkdir -p`. Creates a directory and its parents. The pathname must be a valid directory pathname.
@@ -4522,7 +4572,7 @@ This is equivalent to `mkdir -p`. Creates a directory and its parents. The pathn
 
 ***
 
-#### <a href="#coalton-file-create-temp-directory!-value"><code>(CREATE-TEMP-DIRECTORY!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L715-L717">src</a></sub></sup><a name="coalton-file-create-temp-directory!-value"></a>
+#### <a href="#coalton-file-create-temp-directory!-value"><code>(CREATE-TEMP-DIRECTORY!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L728-L732">src</a></sub></sup><a name="coalton-file-create-temp-directory!-value"></a>
 <code>Void &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-file-pathname-type">Pathname</a></code>
 
 This configures a default temporary directory for use.
@@ -4531,7 +4581,7 @@ This configures a default temporary directory for use.
 
 ***
 
-#### <a href="#coalton-file-create-temp-file!-value"><code>(CREATE-TEMP-FILE!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L720-L727">src</a></sub></sup><a name="coalton-file-create-temp-file!-value"></a>
+#### <a href="#coalton-file-create-temp-file!-value"><code>(CREATE-TEMP-FILE!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L735-L742">src</a></sub></sup><a name="coalton-file-create-temp-file!-value"></a>
 <code>&key (:extension <a href="#coalton-string-type">String</a>) &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-file-pathname-type">Pathname</a></code>
 
 Create a temporary file path, optionally ending in EXTENSION.
@@ -4540,7 +4590,7 @@ Create a temporary file path, optionally ending in EXTENSION.
 
 ***
 
-#### <a href="#coalton-file-delete-file!-value"><code>(DELETE-FILE! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L342-L347">src</a></sub></sup><a name="coalton-file-delete-file!-value"></a>
+#### <a href="#coalton-file-delete-file!-value"><code>(DELETE-FILE! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L343-L348">src</a></sub></sup><a name="coalton-file-delete-file!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Deletes a given file if the file exists.
@@ -4549,7 +4599,7 @@ Deletes a given file if the file exists.
 
 ***
 
-#### <a href="#coalton-file-directory-exists?-value"><code>(DIRECTORY-EXISTS? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L217-L223">src</a></sub></sup><a name="coalton-file-directory-exists?-value"></a>
+#### <a href="#coalton-file-directory-exists?-value"><code>(DIRECTORY-EXISTS? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L218-L224">src</a></sub></sup><a name="coalton-file-directory-exists?-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if a pathname names a directory that exists.
@@ -4558,7 +4608,7 @@ Returns True if a pathname names a directory that exists.
 
 ***
 
-#### <a href="#coalton-file-directory-files-value"><code>(DIRECTORY-FILES PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L275-L280">src</a></sub></sup><a name="coalton-file-directory-files-value"></a>
+#### <a href="#coalton-file-directory-files-value"><code>(DIRECTORY-FILES PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L276-L281">src</a></sub></sup><a name="coalton-file-directory-files-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> (<a href="#coalton-list-type">List</a> <a href="#coalton-file-pathname-type">Pathname</a>)</code>
 
 Returns all files within the directory. Returns an error if the pathname is not a directory pathname.
@@ -4567,7 +4617,7 @@ Returns all files within the directory. Returns an error if the pathname is not 
 
 ***
 
-#### <a href="#coalton-file-directory-pathname?-value"><code>(DIRECTORY-PATHNAME? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L184-L188">src</a></sub></sup><a name="coalton-file-directory-pathname?-value"></a>
+#### <a href="#coalton-file-directory-pathname?-value"><code>(DIRECTORY-PATHNAME? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L185-L189">src</a></sub></sup><a name="coalton-file-directory-pathname?-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if a pathname has no file component.
@@ -4576,7 +4626,7 @@ Returns True if a pathname has no file component.
 
 ***
 
-#### <a href="#coalton-file-empty?-value"><code>(EMPTY? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L295-L300">src</a></sub></sup><a name="coalton-file-empty?-value"></a>
+#### <a href="#coalton-file-empty?-value"><code>(EMPTY? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L296-L301">src</a></sub></sup><a name="coalton-file-empty?-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-boolean-type">Boolean</a></code>
 
 Checks whether a directory is empty.
@@ -4585,7 +4635,7 @@ Checks whether a directory is empty.
 
 ***
 
-#### <a href="#coalton-file-exists?-value"><code>(EXISTS? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L198-L202">src</a></sub></sup><a name="coalton-file-exists?-value"></a>
+#### <a href="#coalton-file-exists?-value"><code>(EXISTS? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L199-L203">src</a></sub></sup><a name="coalton-file-exists?-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns whether a file or directory exists.
@@ -4594,7 +4644,7 @@ Returns whether a file or directory exists.
 
 ***
 
-#### <a href="#coalton-file-file-exists?-value"><code>(FILE-EXISTS? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L226-L234">src</a></sub></sup><a name="coalton-file-file-exists?-value"></a>
+#### <a href="#coalton-file-file-exists?-value"><code>(FILE-EXISTS? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L227-L235">src</a></sub></sup><a name="coalton-file-file-exists?-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if a pathname names a file that exists.
@@ -4603,7 +4653,7 @@ Returns True if a pathname names a file that exists.
 
 ***
 
-#### <a href="#coalton-file-file-pathname?-value"><code>(FILE-PATHNAME? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L191-L195">src</a></sub></sup><a name="coalton-file-file-pathname?-value"></a>
+#### <a href="#coalton-file-file-pathname?-value"><code>(FILE-PATHNAME? PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L192-L196">src</a></sub></sup><a name="coalton-file-file-pathname?-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if a pathname has a file component.
@@ -4612,7 +4662,7 @@ Returns True if a pathname has a file component.
 
 ***
 
-#### <a href="#coalton-file-file-position-value"><code>(FILE-POSITION STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L490-L493">src</a></sub></sup><a name="coalton-file-file-position-value"></a>
+#### <a href="#coalton-file-file-position-value"><code>(FILE-POSITION STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L491-L494">src</a></sub></sup><a name="coalton-file-file-position-value"></a>
 <code>&forall; :A. <a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 Finds the file-position of a file stream.
@@ -4621,7 +4671,7 @@ Finds the file-position of a file stream.
 
 ***
 
-#### <a href="#coalton-file-flush-value"><code>(FLUSH STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L484-L487">src</a></sub></sup><a name="coalton-file-flush-value"></a>
+#### <a href="#coalton-file-flush-value"><code>(FLUSH STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L485-L488">src</a></sub></sup><a name="coalton-file-flush-value"></a>
 <code>&forall; :A. <a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Blocks until `stream` has been flushed. Calls `cl:finish-output`.
@@ -4630,7 +4680,7 @@ Blocks until `stream` has been flushed. Calls `cl:finish-output`.
 
 ***
 
-#### <a href="#coalton-file-merge-value"><code>(MERGE PATH1 PATH2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L243-L250">src</a></sub></sup><a name="coalton-file-merge-value"></a>
+#### <a href="#coalton-file-merge-value"><code>(MERGE PATH1 PATH2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L244-L251">src</a></sub></sup><a name="coalton-file-merge-value"></a>
 <code>&forall; :A :B. (<a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a>) (<a href="#coalton-classes-into-class">Into</a> :B <a href="#coalton-file-pathname-type">Pathname</a>) &rArr; :A * :B &rarr; <a href="#coalton-file-pathname-type">Pathname</a></code>
 
 Merges two pathnames together. The directory pathname should be the first argument.
@@ -4639,7 +4689,7 @@ Merges two pathnames together. The directory pathname should be the first argume
 
 ***
 
-#### <a href="#coalton-file-read-char-value"><code>(READ-CHAR STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L445-L450">src</a></sub></sup><a name="coalton-file-read-char-value"></a>
+#### <a href="#coalton-file-read-char-value"><code>(READ-CHAR STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L446-L451">src</a></sub></sup><a name="coalton-file-read-char-value"></a>
 <code><a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-char-type">Char</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-char-type">Char</a></code>
 
 Reads a character from an FileStream.
@@ -4648,7 +4698,7 @@ Reads a character from an FileStream.
 
 ***
 
-#### <a href="#coalton-file-read-file-lines-value"><code>(READ-FILE-LINES PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L794-L798">src</a></sub></sup><a name="coalton-file-read-file-lines-value"></a>
+#### <a href="#coalton-file-read-file-lines-value"><code>(READ-FILE-LINES PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L809-L813">src</a></sub></sup><a name="coalton-file-read-file-lines-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> (<a href="#coalton-list-type">List</a> <a href="#coalton-string-type">String</a>)</code>
 
 Reads a file into lines, given a pathname or string.
@@ -4657,7 +4707,7 @@ Reads a file into lines, given a pathname or string.
 
 ***
 
-#### <a href="#coalton-file-read-file-to-string-value"><code>(READ-FILE-TO-STRING PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L787-L791">src</a></sub></sup><a name="coalton-file-read-file-to-string-value"></a>
+#### <a href="#coalton-file-read-file-to-string-value"><code>(READ-FILE-TO-STRING PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L802-L806">src</a></sub></sup><a name="coalton-file-read-file-to-string-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-string-type">String</a></code>
 
 Reads a file into a string, given a pathname string.
@@ -4666,7 +4716,7 @@ Reads a file into a string, given a pathname string.
 
 ***
 
-#### <a href="#coalton-file-read-file-to-vector-value"><code>(READ-FILE-TO-VECTOR STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L640-L649">src</a></sub></sup><a name="coalton-file-read-file-to-vector-value"></a>
+#### <a href="#coalton-file-read-file-to-vector-value"><code>(READ-FILE-TO-VECTOR STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L641-L650">src</a></sub></sup><a name="coalton-file-read-file-to-vector-value"></a>
 <code>&forall; :A. <a href="#coalton-file-file-class">File</a> :A &rArr; <a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 
 Reads a file into a vector of type `:a`.
@@ -4675,7 +4725,7 @@ Reads a file into a vector of type `:a`.
 
 ***
 
-#### <a href="#coalton-file-read-line-value"><code>(READ-LINE STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L453-L458">src</a></sub></sup><a name="coalton-file-read-line-value"></a>
+#### <a href="#coalton-file-read-line-value"><code>(READ-LINE STREAM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L454-L459">src</a></sub></sup><a name="coalton-file-read-line-value"></a>
 <code><a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-char-type">Char</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-string-type">String</a></code>
 
 Reads a line of characters from a FileStream.
@@ -4684,7 +4734,7 @@ Reads a line of characters from a FileStream.
 
 ***
 
-#### <a href="#coalton-file-read-vector-value"><code>(READ-VECTOR STREAM CHUNK-SIZE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L626-L634">src</a></sub></sup><a name="coalton-file-read-vector-value"></a>
+#### <a href="#coalton-file-read-vector-value"><code>(READ-VECTOR STREAM CHUNK-SIZE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L627-L635">src</a></sub></sup><a name="coalton-file-read-vector-value"></a>
 <code>&forall; :A. <a href="#coalton-file-file-class">File</a> :A &rArr; <a href="#coalton-file-filestream-type">FileStream</a> :A * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 
 Reads a chunk of a file into a vector of type `:a`.
@@ -4693,7 +4743,7 @@ Reads a chunk of a file into a vector of type `:a`.
 
 ***
 
-#### <a href="#coalton-file-remove-directory!-value"><code>(REMOVE-DIRECTORY! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L303-L307">src</a></sub></sup><a name="coalton-file-remove-directory!-value"></a>
+#### <a href="#coalton-file-remove-directory!-value"><code>(REMOVE-DIRECTORY! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L304-L308">src</a></sub></sup><a name="coalton-file-remove-directory!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Deletes an empty directory.
@@ -4702,7 +4752,7 @@ Deletes an empty directory.
 
 ***
 
-#### <a href="#coalton-file-remove-directory-recursive!-value"><code>(REMOVE-DIRECTORY-RECURSIVE! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L310-L315">src</a></sub></sup><a name="coalton-file-remove-directory-recursive!-value"></a>
+#### <a href="#coalton-file-remove-directory-recursive!-value"><code>(REMOVE-DIRECTORY-RECURSIVE! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L311-L316">src</a></sub></sup><a name="coalton-file-remove-directory-recursive!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Deletes a target directory recursively. Equivalent to `rm -r`. Errors if the path is not a directory.
@@ -4711,7 +4761,7 @@ Deletes a target directory recursively. Equivalent to `rm -r`. Errors if the pat
 
 ***
 
-#### <a href="#coalton-file-set-file-position-value"><code>(SET-FILE-POSITION STREAM I)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L496-L503">src</a></sub></sup><a name="coalton-file-set-file-position-value"></a>
+#### <a href="#coalton-file-set-file-position-value"><code>(SET-FILE-POSITION STREAM I)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L497-L504">src</a></sub></sup><a name="coalton-file-set-file-position-value"></a>
 <code>&forall; :A. <a href="#coalton-file-filestream-type">FileStream</a> :A * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Sets the file position of a file stream.
@@ -4720,7 +4770,7 @@ Sets the file position of a file stream.
 
 ***
 
-#### <a href="#coalton-file-subdirectories-value"><code>(SUBDIRECTORIES PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L283-L288">src</a></sub></sup><a name="coalton-file-subdirectories-value"></a>
+#### <a href="#coalton-file-subdirectories-value"><code>(SUBDIRECTORIES PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L284-L289">src</a></sub></sup><a name="coalton-file-subdirectories-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-file-pathname-type">Pathname</a> &rArr; :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> (<a href="#coalton-list-type">List</a> <a href="#coalton-file-pathname-type">Pathname</a>)</code>
 
 Returns all subdirectories within the directory. Returns an error if the pathname is not a directory pathname.
@@ -4729,7 +4779,7 @@ Returns all subdirectories within the directory. Returns an error if the pathnam
 
 ***
 
-#### <a href="#coalton-file-system-relative-pathname-value"><code>(SYSTEM-RELATIVE-PATHNAME SYSTEM-NAME NAME)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L318-L322">src</a></sub></sup><a name="coalton-file-system-relative-pathname-value"></a>
+#### <a href="#coalton-file-system-relative-pathname-value"><code>(SYSTEM-RELATIVE-PATHNAME SYSTEM-NAME NAME)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L319-L323">src</a></sub></sup><a name="coalton-file-system-relative-pathname-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-into-class">Into</a> :A <a href="#coalton-string-type">String</a> &rArr; :A * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-file-pathname-type">Pathname</a></code>
 
 Generates a system-relative-pathname for a given filename or path. This is a wrapper for `asdf:system-relative-pathname`. `Name` will likely be an empty string unless a subdirectory or filename is specified.
@@ -4738,7 +4788,7 @@ Generates a system-relative-pathname for a given filename or path. This is a wra
 
 ***
 
-#### <a href="#coalton-file-with-open-file-value"><code>(WITH-OPEN-FILE PATH THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L605-L619">src</a></sub></sup><a name="coalton-file-with-open-file-value"></a>
+#### <a href="#coalton-file-with-open-file-value"><code>(WITH-OPEN-FILE PATH THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L606-L620">src</a></sub></sup><a name="coalton-file-with-open-file-value"></a>
 <code>&forall; :PATH :A :B. (<a href="#coalton-file-file-class">File</a> :A) (<a href="#coalton-classes-into-class">Into</a> :PATH <a href="#coalton-file-pathname-type">Pathname</a>) &rArr; :PATH * (<a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> :B) &key (:direction <a href="#coalton-file-opendirection-type">OpenDirection</a>) (:if-exists <a href="#coalton-file-ifexists-type">IfExists</a>) &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> :B</code>
 
 Open PATH, run THUNK on the stream, and then close it.
@@ -4749,7 +4799,7 @@ If THUNK returns `Ok` but closing the stream fails, return the error from closin
 
 ***
 
-#### <a href="#coalton-file-with-temp-directory-value"><code>(WITH-TEMP-DIRECTORY THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L743-L748">src</a></sub></sup><a name="coalton-file-with-temp-directory-value"></a>
+#### <a href="#coalton-file-with-temp-directory-value"><code>(WITH-TEMP-DIRECTORY THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L758-L763">src</a></sub></sup><a name="coalton-file-with-temp-directory-value"></a>
 <code>&forall; :A. (<a href="#coalton-file-pathname-type">Pathname</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> :A) &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> :A</code>
 
 Performs an operation `thunk` inside a temporary directory, which is removed with its contents afterwards.
@@ -4758,7 +4808,7 @@ Performs an operation `thunk` inside a temporary directory, which is removed wit
 
 ***
 
-#### <a href="#coalton-file-with-temp-file-value"><code>(WITH-TEMP-FILE THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L735-L740">src</a></sub></sup><a name="coalton-file-with-temp-file-value"></a>
+#### <a href="#coalton-file-with-temp-file-value"><code>(WITH-TEMP-FILE THUNK)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L750-L755">src</a></sub></sup><a name="coalton-file-with-temp-file-value"></a>
 <code>&forall; :A :B. <a href="#coalton-file-file-class">File</a> :A &rArr; (<a href="#coalton-file-filestream-type">FileStream</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> :B) &key (:extension <a href="#coalton-string-type">String</a>) &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> :B</code>
 
 Perform THUNK on a stream for a temporary file, optionally ending in EXTENSION. The stream is closed and the file deleted afterwards.
@@ -4767,7 +4817,7 @@ Perform THUNK on a stream for a temporary file, optionally ending in EXTENSION. 
 
 ***
 
-#### <a href="#coalton-file-write-char-value"><code>(WRITE-CHAR STREAM DATA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L461-L464">src</a></sub></sup><a name="coalton-file-write-char-value"></a>
+#### <a href="#coalton-file-write-char-value"><code>(WRITE-CHAR STREAM DATA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L462-L465">src</a></sub></sup><a name="coalton-file-write-char-value"></a>
 <code><a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-char-type">Char</a> * <a href="#coalton-char-type">Char</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Writes a `Char` to the stream.
@@ -4776,7 +4826,7 @@ Writes a `Char` to the stream.
 
 ***
 
-#### <a href="#coalton-file-write-line-value"><code>(WRITE-LINE STREAM S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L667-L671">src</a></sub></sup><a name="coalton-file-write-line-value"></a>
+#### <a href="#coalton-file-write-line-value"><code>(WRITE-LINE STREAM S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L668-L672">src</a></sub></sup><a name="coalton-file-write-line-value"></a>
 <code><a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-char-type">Char</a> * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Writes a string with an appended newline to a filestream of type Char.
@@ -4785,7 +4835,7 @@ Writes a string with an appended newline to a filestream of type Char.
 
 ***
 
-#### <a href="#coalton-file-write-string-value"><code>(WRITE-STRING FS S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L662-L664">src</a></sub></sup><a name="coalton-file-write-string-value"></a>
+#### <a href="#coalton-file-write-string-value"><code>(WRITE-STRING FS S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L663-L665">src</a></sub></sup><a name="coalton-file-write-string-value"></a>
 <code><a href="#coalton-file-filestream-type">FileStream</a> <a href="#coalton-char-type">Char</a> * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Writes a `string` to a FileStream of type Char.
@@ -4794,7 +4844,7 @@ Writes a `string` to a FileStream of type Char.
 
 ***
 
-#### <a href="#coalton-file-write-to-file!-value"><code>(WRITE-TO-FILE! PATH DATA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L778-L784">src</a></sub></sup><a name="coalton-file-write-to-file!-value"></a>
+#### <a href="#coalton-file-write-to-file!-value"><code>(WRITE-TO-FILE! PATH DATA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L793-L799">src</a></sub></sup><a name="coalton-file-write-to-file!-value"></a>
 <code>&forall; :P :A. (<a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :A) (<a href="#coalton-classes-into-class">Into</a> :P <a href="#coalton-file-pathname-type">Pathname</a>) (<a href="#coalton-file-file-class">File</a> :A) &rArr; :P * <a href="#coalton-vector-vector-type">Vector</a> :A &key (:if-exists <a href="#coalton-file-ifexists-type">IfExists</a>) &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Open PATH and write DATA using the requested IF-EXISTS policy.
@@ -4803,7 +4853,7 @@ Open PATH and write DATA using the requested IF-EXISTS policy.
 
 ***
 
-#### <a href="#coalton-file-write-vector-value"><code>(WRITE-VECTOR STREAM V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L655-L659">src</a></sub></sup><a name="coalton-file-write-vector-value"></a>
+#### <a href="#coalton-file-write-vector-value"><code>(WRITE-VECTOR STREAM V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/file.ct#L656-L660">src</a></sub></sup><a name="coalton-file-write-vector-value"></a>
 <code>&forall; :A. (<a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :A) (<a href="#coalton-file-file-class">File</a> :A) &rArr; <a href="#coalton-file-filestream-type">FileStream</a> :A * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-classes-result-type">Result</a> <a href="#coalton-file-fileerror-type">FileError</a> <a href="#coalton-unit-type">Unit</a></code>
 
 Writes elements of an vector of type `:a` to a stream of type `:a`.
@@ -9201,6 +9251,762 @@ Push `item` onto the end of `q`.
 
 ***
 
+# Package `COALTON/RANDOM`<a name="coalton-random-package"></a>
+
+
+Random number generation: sources of random bits, and probability distributions that turn those bits into values such as integers, floats, and Booleans.
+
+## Getting started
+
+The examples here are written in the package `coalton-user`, where this package is available as `rand`.
+
+To draw random values, make a *generator* and *draw* from *distributions* with it:
+
+```
+(let ((gen (rand:make-default-generator)))
+  (rand:draw! gen (rand:uniform-inclusive 1 6))     ; a die roll
+  (rand:draw! gen (rand:normal 0d0 1d0))           ; a standard normal F64
+  (rand:draw! gen (rand:bernoulli 0.25d0))         ; True one time in four
+  (the F64 (rand:draw! gen rand:standard)))        ; an F64 uniform on [0, 1)
+```
+
+`make-default-generator` makes a fast generator seeded unpredictably by the operating system. `uniform-inclusive`, `normal`, `bernoulli`, and `standard` make distributions, which are ordinary values that describe a probability law. `draw!` draws one value from a distribution, using bits from the generator. The `!` is a reminder that drawing changes the generator: drawing again gives another value.
+
+The type of a drawn value usually follows from how it is used, and determines the type of the distribution's parameters. In this function, the dice are `UFix` values because the function returns their sum as a `UFix`:
+
+```
+(declare roll-dice (rand:DefaultGenerator * UFix -> UFix))
+(define (roll-dice gen n)
+  "The sum of `n` six-sided dice."
+  (let die = (rand:uniform-inclusive 1 6))
+  (for ((i 0 (+ i 1))
+        (total 0 (+ total (rand:draw! gen die))))
+    :returns total
+    :until (== i n)))
+```
+
+A distribution can be made once and drawn from any number of times, as `die` is here, or made in the call to `draw!`. In release mode the two are equally fast.
+
+To get the same values every time a program runs, for example in a simulation or a test, seed a generator with a number instead:
+
+```
+(let ((gen (the rand:Xoshiro256 (rand:seed-from-u64 2026))))
+  (rand:draw! gen (rand:uniform 0 100)))      ; the same value on every run
+```
+
+Which source to use:
+
+- For simulations, games, randomized algorithms, and tests, use a generator: `make-default-generator`, or `Xoshiro256` seeded with `seed-from-u64` to reproduce results.
+- For keys, passwords, tokens, and other secrets, use `make-os-entropy`, never a generator.
+
+## Terminology
+
+- A *random source*, or *source*, is an object that produces random 64-bit integers, called *words*, which are independent and uniformly distributed. It is a value of a type with a `RandomSource` instance.
+- A *generator*, or pseudo-random number generator, is a source that computes its words deterministically from its *state*, a small amount of memory that changes with each word. A generator's words look random but are a function of its initial state. Generators are the sources with a `SeedableSource` instance.
+- A *seed* is a value from which a generator's initial state is made, such as the 64-bit integer given to `seed-from-u64`. The same seed always gives the same words.
+- A generator's *stream* is the sequence of words it produces from a given state. Its *period* is the length of the stream before it repeats.
+- *Entropy* is unpredictability gathered from physical events by the operating system. `OsEntropy` is a source of words derived from it. It has no state that a program can see, so its words cannot be reproduced or predicted.
+- A *cryptographically secure* source is one whose future words cannot be predicted even from all of its past words. Only such a source is suitable for secrets. These are the sources with a `CryptoSource` instance.
+- A *distribution* is an immutable description of a probability law over the values of a type, such as the normal distribution with a given mean and standard deviation. It is a value of a type with a `Distribution` instance.
+- To *draw* a value from a distribution is to compute a value with that law from words drawn from a source, with `draw!`.
+
+## The object model
+
+There are two kinds of objects: sources, which are mutable, and distributions, which are not. `draw!` combines them.
+
+**Sources are mutable objects.** A source is like a `Vector` or a `Cell`: it has identity, and drawing from it changes it in place. Passing a source to a function passes the object itself, so words drawn in the function are not drawn again by the caller. There is no global source: every function that consumes randomness takes a source as an argument, conventionally its first, and its name ends in `!`. To duplicate a generator rather than share it, use `copy`; to save and restore a `Xoshiro256`, use `xoshiro256-state` and `xoshiro256-from-state`. A source does no locking, so it must not be used by more than one thread at a time.
+
+**Distributions are immutable values.** A distribution is like a number or a string: it has no identity and never changes, so it can be stored, shared between threads, and used with any number of sources. Each distribution is made by a function that checks its parameters, so an invalid parameter is reported where the distribution is made, not where it is used. Their types are named for the laws they describe, such as `Normal` or `(Uniform I32)`, and their constructors are not exported.
+
+**Drawing connects the two.** `(rand:draw! src dist)` takes as many words from `src` as `dist` needs, usually one, and returns one value.
+
+These are the classes, from the bottom up:
+
+- `RandomSource :src`, with `draw-u64!` and `fill-bytes!`: the types of sources. `SplitMix64`, `Xoshiro256`, `DefaultGenerator`, and `OsEntropy` are instances.
+- `SeedableSource :src`, a subclass of `RandomSource`, with `seed-from-u64`, `seed-from-source!`, and `copy`: the types of generators, which can be made from seeds and copied. `SplitMix64`, `Xoshiro256`, and `DefaultGenerator` are instances. Its methods return new generators, so the type to make is usually given with `the` or a declaration.
+- `CryptoSource :src`, a subclass of `RandomSource` with no methods: the types of cryptographically secure sources. `OsEntropy` is the only instance.
+- `Distribution :dist :value`, with `draw!`: the types of distributions. All values drawn from a distribution of type `:dist` have type `:value`. `(Standard :t)`, `(Uniform :t)`, `Bernoulli`, `(Normal :t)`, and `(Exponential :t)` are instances.
+- `UniformRange :t`, with `uniform` and `uniform-inclusive`: the types `:t` with uniform distributions on intervals, which are the integer types, `Integer`, `F32`, and `F64`.
+- `RandomReal :t`, with `normal` and `exponential`: the float types `F32` and `F64`, which have normal and exponential distributions.
+
+Users can define new sources and new distributions with instances of `RandomSource`, `SeedableSource`, and `Distribution`, as in the examples below. `UniformRange` and `RandomReal` are only for constraints: their distributions' types have no public constructors, so their instances are those of this package.
+
+The type of a distribution determines the type of the values drawn from it: a `Normal` gives an `F64`. For the distributions that are generic in a type `:t`, such as `standard`, `(Uniform :t)`, and `(Normal :t)`, it also works the other way: the type of the drawn value determines `:t`. This is why `(the F64 (rand:draw! gen rand:standard))` draws an `F64`, why the literals in `(rand:draw! gen (rand:uniform-inclusive 1 6))` take the type of the value that the context requires, and why `(rand:normal 0 1)` can make a distribution of `F32` or `F64` values. When nothing determines the type, give it with `the`, as in `(rand:uniform (the I8 -3) 3)`.
+
+Most code should name a concrete type of source, such as `DefaultGenerator`, both for clarity and because drawing from a source of known type is much faster. Code that must work with sources of different types, for example with both a generator and `OsEntropy`, can be generic in the source with a `RandomSource :src` constraint. Code that produces secrets can require `CryptoSource :src`, so that passing it a generator is a type error.
+
+## Examples
+
+A reproducible Monte Carlo estimate of $\pi$, from the fraction of random points in a square that fall within its inscribed circle. With the same seed, it gives the same estimate on every run:
+
+```
+(declare estimate-pi (rand:Xoshiro256 * UFix -> F64))
+(define (estimate-pi gen n)
+  (let square = (rand:uniform -1d0 1d0))
+  (let inside = (for ((i 0 (+ i 1))
+                      (count 0d0 (let* ((x (rand:draw! gen square))
+                                        (y (rand:draw! gen square)))
+                                   (if (<= (+ (* x x) (* y y)) 1)
+                                       (+ count 1)
+                                       count))))
+                  :returns count
+                  :until (== i n)))
+  (* 4 (math:/ inside (math:integral->num n))))
+
+(estimate-pi (rand:seed-from-u64 2026) 1000000)    ; about 3.14, always the same
+```
+
+`let*` makes `x` drawn before `y`. In a block `let`, bindings that do not depend on each other may be evaluated in any order, which would make the values depend on the compiler.
+
+Shuffling a deck of cards and dealing one:
+
+```
+(let ((gen (rand:make-default-generator))
+      (deck (the (Vector UFix) [card :for card :below 52])))
+  (rand:shuffle! gen deck)
+  (rand:draw-element! gen deck))      ; Some card
+```
+
+A secret key. The constraint makes `(make-key (rand:make-default-generator))` a type error:
+
+```
+(declare make-key (rand:CryptoSource :src => :src -> coalton/lisparray:LispArray U8))
+(define (make-key src)
+  (let key = (coalton/lisparray:make 32 0))
+  (rand:fill-bytes! src key)
+  key)
+
+(make-key (rand:make-os-entropy))
+```
+
+A function that works with any source:
+
+```
+(declare random-point (rand:RandomSource :src => :src -> Tuple F64 F64))
+(define (random-point src)
+  (let* ((x (rand:draw! src rand:standard))
+         (y (rand:draw! src rand:standard)))
+    (Tuple x y)))
+```
+
+Independent streams for two threads from a `Xoshiro256` named `gen`, which can each draw $2^{128}$ words without overlapping:
+
+```
+(let ((stream1 (rand:copy gen)))
+  (rand:xoshiro256-jump! gen)
+  (let ((stream2 (rand:copy gen)))
+    (rand:xoshiro256-jump! gen)
+    ...))
+```
+
+Saving the state of a `Xoshiro256`, for example to resume a long simulation later. The state is four words:
+
+```
+(let ((saved (rand:xoshiro256-state gen)))
+  ...
+  (match (rand:xoshiro256-from-state saved)
+    ((Some restored) ...)        ; draws the same words that gen drew after saving
+    ((None) ...)))
+```
+
+A new distribution: the sum of a number of dice, each with a given number of sides. It is drawn from with `draw!` like any other distribution, and works with any source:
+
+```
+(define-type Dice (Dice UFix UFix))    ; the number of dice and their sides
+
+(define-instance (rand:Distribution Dice UFix)
+  (define (rand:draw! src dice)
+    (match dice
+      ((Dice count sides)
+       (let die = (rand:uniform-inclusive 1 sides))
+       (for ((i 0 (+ i 1))
+             (total 0 (+ total (rand:draw! src die))))
+         :returns total
+         :until (== i count))))))
+
+(rand:draw! gen (Dice 3 6))
+```
+
+A new source, which cycles through fixed words, for example to test code that consumes randomness. `fill-bytes-from-words!` implements `fill-bytes!` with `draw-u64!`:
+
+```
+(define-type Replay (Replay (Vector U64) (Cell UFix)))   ; nonempty words, and the next index
+
+(define-instance (rand:RandomSource Replay)
+  (define (rand:draw-u64! src)
+    (match src
+      ((Replay words position)
+       (let i = (cell:read position))
+       (cell:write! position (math:mod (+ i 1) (vector:length words)))
+       (vector:index-unsafe i words))))
+  (define (rand:fill-bytes! src octets)
+    (rand:fill-bytes-from-words! src octets)))
+```
+
+## Sources
+
+- `Xoshiro256` is the xoshiro256++ generator of Blackman and Vigna. It is fast (about a nanosecond per word), has 256 bits of state and a period of $2^{256}-1$, and passes all common statistical tests. Use it for simulations, randomized algorithms, testing, and games. It is not cryptographically secure: its outputs can be predicted from a few of its earlier outputs.
+- `SplitMix64` is a minimal generator with 64 bits of state, mainly used to expand a 64-bit seed into the state of a larger generator.
+- `OsEntropy` is the operating system's cryptographically secure generator: `getentropy` on Unix and `BCryptGenRandom` on Windows, or `/dev/urandom` on Lisps other than SBCL. Each draw is a system call, so it is much slower than the others.
+- `DefaultGenerator` is the recommended general-purpose generator, currently xoshiro256++, and `make-default-generator` makes one seeded from `OsEntropy`. It is a distinct type from `Xoshiro256`, so that its algorithm can change in a future release without breaking programs. It has only the operations of `SeedableSource`; to jump ahead or to save and restore a state, use `Xoshiro256`.
+
+`seed-from-u64` seeds a generator from a 64-bit integer, `seed-from-source!` seeds one with words drawn from another source, `seed-from-entropy` seeds one from `OsEntropy`, `copy` copies one, and `split!` derives a new generator from an existing one without a guarantee that their streams differ.
+
+## Distributions
+
+- `standard` is the natural distribution of a type, a value of type `Standard`: every value of a fixed-width integer type equally likely, `True` and `False` equally likely, or a float uniform on $[0, 1)$.
+- `uniform` and `uniform-inclusive` make uniform distributions on the intervals $[\mathtt{lo}, \mathtt{hi})$ and $[\mathtt{lo}, \mathtt{hi}]$ of an integer or float type. Integer intervals are sampled with no bias. Intervals of up to $2^{64}$ values use the method of Lemire, which usually takes one word and no division; larger `Integer` intervals draw random bits as long as the number of values and reject values outside the interval, which takes a few words per draw. A float interval gives evenly spaced values, $2^{24}$ or $2^{53}$ of them for `F32` or `F64`, scaled to the interval and rounded; see `UniformRange`.
+- `bernoulli` makes the distribution of a `Boolean` that is `True` with a given probability, which is exact for every `F64`.
+- `normal` and `exponential` make normal and exponential distributions of `F32` or `F64` values, sampled with the 256-layer ziggurat method of Marsaglia and Tsang, which usually takes one word and no transcendental functions.
+
+`shuffle!` permutes a sequence uniformly in place, and `draw-element!` draws a uniform element of it. Both work on any `RandomAccess` sequence, such as a `Vector` or a `LispArray`.
+
+## Performance
+
+`draw!`, the distribution constructors, and the source methods are inlined. When the types of the source and the distribution are known at compile time, for example because the source is declared as a `DefaultGenerator` or a `Xoshiro256`, drawing compiles to straight-line code that allocates nothing. In release mode, with a `Xoshiro256` or `DefaultGenerator`, a word, a standard value, or a value from an interval of a fixed-width integer or float type then takes one or two nanoseconds, and a Bernoulli, normal, or exponential value a few nanoseconds, whether the distribution is stored in a variable or made in the call to `draw!`, as in `(rand:draw! gen (rand:uniform 0 n))`. Development mode, which favors redefinition over speed, reads the parameters of a distribution stored in a variable through function calls, which makes drawing from it several times slower.
+
+Code that is generic in the type of its source or distribution calls their methods through their dictionaries, which is also several times slower.
+
+## Threads
+
+Drawing changes a source's state, and sources do no locking, so a source must not be used by more than one thread at a time. Give each thread its own. To make non-overlapping streams from one generator, copy it and jump the original ahead by $2^{128}$ draws with `xoshiro256-jump!`, once for each stream, as in the example above. Each stream can produce $2^{128}$ words before reaching the next. `xoshiro256-long-jump!` jumps $2^{192}$ draws, to divide the period into up to $2^{64}$ parts, each of which can be divided further with `xoshiro256-jump!`. `split!` also derives generators, but without a guarantee that their streams differ. `OsEntropy` is the exception to all of this: it is safe to use from several threads at once.
+
+Distributions are immutable, so they can be shared freely.
+
+## Reproducibility
+
+A `Xoshiro256` or `SplitMix64` seeded with `seed-from-u64`, or a `Xoshiro256` made with `xoshiro256-from-state` from a given state, always produces the same words. `xoshiro256-state` returns the state of a `Xoshiro256` so that a long computation can be saved and resumed. A seeded `DefaultGenerator` produces the same words within a release, but its algorithm may change in a future one, so programs that must reproduce their results across releases should name `Xoshiro256`:
+
+```
+(let ((gen (the rand:Xoshiro256 (rand:seed-from-u64 2026))))
+  ...)
+```
+
+The values drawn from a distribution depend only on the words drawn from the source, so a seeded generator produces the same values on every platform and Lisp implementation, with two exceptions:
+
+- `normal` and `exponential` distributions occasionally call `exp` or `log`, whose results may differ in the last bit between platforms. Such a difference can change the value drawn, and also whether a candidate value is rejected and so how many words are drawn, which changes every later value drawn from the same source.
+- The `standard` distributions of `UFix` and `IFix` cover the whole range of the type, which depends on the Lisp implementation's fixnum size. Their `uniform` distributions are portable.
+
+A change to the values drawn from a seeded generator is treated as an incompatible change.
+
+Different distributions draw different numbers of words, and some draw a variable number. Giving each independent purpose its own source keeps a change in one part of a program from changing the values drawn in another.
+
+## Security
+
+Only `OsEntropy` is suitable for secrets, and it is the only source in this package with a `CryptoSource` instance, so that functions which produce secrets can require one. The integer distributions are exactly uniform, so, for example, `(rand:draw! (rand:make-os-entropy) (rand:uniform 0 n))` is a secure way to choose among $n$ possibilities, and `fill-bytes!` makes a secure random key. The floating-point distributions are not designed for use with secrets.
+
+### Types
+
+#### <a href="#coalton-random-bernoulli-type"><code>Bernoulli</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L316-L319">src</a></sub></sup><a name="coalton-random-bernoulli-type"></a>
+
+The distribution of a `Boolean` that is `True` with a given probability, made by `bernoulli`.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-distribution-class">Distribution</a> <a href="#coalton-random-bernoulli-type">Bernoulli</a> <a href="#coalton-boolean-type">Boolean</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-bernoulli-type">Bernoulli</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-defaultgenerator-type"><code>DefaultGenerator</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L617-L621">src</a></sub></sup><a name="coalton-random-defaultgenerator-type"></a>
+
+The recommended general-purpose generator, which is currently xoshiro256++, like `Xoshiro256`. It is a distinct type, so that it can change to another algorithm in a future release without breaking programs that use it; only the words it produces will change.
+
+To reproduce a stream of words across releases, use a specific generator such as `Xoshiro256` instead.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+- <code><a href="#coalton-random-seedablesource-class">SeedableSource</a> <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-exponential-type"><code>Exponential</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/ziggurat.ct#L109-L112">src</a></sub></sup><a name="coalton-random-exponential-type"></a>
+
+An exponential distribution of values of the float type `:t`, made by `exponential`.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-exponential-type">Exponential</a> :0)</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-normal-type"><code>Normal</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/ziggurat.ct#L104-L107">src</a></sub></sup><a name="coalton-random-normal-type"></a>
+
+A normal (Gaussian) distribution of values of the float type `:t`, made by `normal`.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-normal-type">Normal</a> :0)</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-osentropy-type"><code>OsEntropy</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L566-L570">src</a></sub></sup><a name="coalton-random-osentropy-type"></a>
+
+The operating system's cryptographically secure random number generator: `getentropy` on Unix and `BCryptGenRandom` on Windows, or `/dev/urandom` on Lisps other than SBCL. The operating system seeds it from hardware sources of entropy, so its output is unpredictable and cannot be reproduced.
+
+Use it for secrets such as keys and tokens, and to seed other generators. Each draw is a system call, so it is much slower than `Xoshiro256`. Unlike the other sources, it may be used by several threads at once.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-cryptosource-class">CryptoSource</a> <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-splitmix64-type"><code>SplitMix64</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L405-L411">src</a></sub></sup><a name="coalton-random-splitmix64-type"></a>
+
+The SplitMix64 generator of Steele, Lea, and Flood, in the version published by Vigna. It has 64 bits of state, passes common statistical tests, and is mainly used to expand a 64-bit seed into the state of a larger generator. Prefer `Xoshiro256` for general use.
+
+`(seed-from-u64 seed)` makes a generator whose state is `seed`.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-splitmix64-type">SplitMix64</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-splitmix64-type">SplitMix64</a></code>
+- <code><a href="#coalton-random-seedablesource-class">SeedableSource</a> <a href="#coalton-random-splitmix64-type">SplitMix64</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-standard-type"><code>Standard</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L22-L30">src</a></sub></sup><a name="coalton-random-standard-type"></a>
+
+The natural distribution of the type `:t`:
+
+- For integer types other than `Integer`, every value of the type is equally likely.
+- For `Boolean` and `Bit`, both values are equally likely.
+- For `F32` and `F64`, values are uniform on $[0, 1)$: a draw is a random multiple of $2^{-24}$ or $2^{-53}$, respectively.
+
+`Integer` has no standard distribution; use `uniform`. The value `standard` is the standard distribution of each type.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-bit-type">Bit</a>) <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-boolean-type">Boolean</a>) <a href="#coalton-boolean-type">Boolean</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i16-type">I16</a>) <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i32-type">I32</a>) <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i64-type">I64</a>) <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i8-type">I8</a>) <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u16-type">U16</a>) <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u32-type">U32</a>) <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u64-type">U64</a>) <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u8-type">U8</a>) <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-ufix-type">UFix</a>) <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-standard-type">Standard</a> :0)</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-uniform-type"><code>Uniform</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L38-L42">src</a></sub></sup><a name="coalton-random-uniform-type"></a>
+
+A uniform distribution on an interval of an integer or float type `:t`, made by `uniform` or `uniform-inclusive`.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-bit-type">Bit</a>) <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i16-type">I16</a>) <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i32-type">I32</a>) <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i64-type">I64</a>) <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i8-type">I8</a>) <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-integer-type">Integer</a>) <a href="#coalton-integer-type">Integer</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u16-type">U16</a>) <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u32-type">U32</a>) <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u64-type">U64</a>) <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u8-type">U8</a>) <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-ufix-type">UFix</a>) <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-uniform-type">Uniform</a> :0)</code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-xoshiro256-type"><code>Xoshiro256</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L445-L450">src</a></sub></sup><a name="coalton-random-xoshiro256-type"></a>
+
+The xoshiro256++ generator of Blackman and Vigna. It has 256 bits of state and a period of $2^{256}-1$, passes all common statistical tests, and is very fast. It is not cryptographically secure: its future and past outputs can be computed from a few of its outputs.
+
+`(seed-from-u64 seed)` makes a generator whose state is the first four words drawn from a `SplitMix64` generator seeded with `seed`, as the authors of xoshiro256++ recommend. `xoshiro256-jump!` and `xoshiro256-long-jump!` divide its period into non-overlapping streams for parallel computations.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+- <code><a href="#coalton-random-seedablesource-class">SeedableSource</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+
+</details>
+
+
+
+***
+
+### Classes
+
+#### <a href="#coalton-random-cryptosource-class"><code>CryptoSource</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L381-L382">src</a></sub></sup><a name="coalton-random-cryptosource-class"></a>
+<code><a href="#coalton-random-randomsource-class">RandomSource</a> :SRC &rArr; <a href="#coalton-random-cryptosource-class">CryptoSource</a> :SRC</code>
+
+
+Sources whose output is unpredictable even to an adversary who has seen any amount of earlier output, so that they are suitable for keys, tokens, and other secrets. Functions that produce secrets can require this class.
+
+Methods:
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-cryptosource-class">CryptoSource</a> <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-distribution-class"><code>Distribution</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L12-L20">src</a></sub></sup><a name="coalton-random-distribution-class"></a>
+<code><a href="#coalton-random-distribution-class">Distribution</a> :DIST :VALUE</code>
+
+
+Probability distributions of values of type `:value`, from which `draw!` draws values.
+
+A distribution is an immutable description of a probability law, made by a constructor such as `uniform` or `normal` that checks its parameters. It can be made once and used to draw any number of values from any source.
+
+To define a distribution, define a type for its parameters and an instance of this class whose `draw!` computes a value from words drawn from the source, usually by drawing from other distributions.
+
+Methods:
+- <code>DRAW! :: <a href="#coalton-random-randomsource-class">RandomSource</a> :SRC &rArr; :SRC * :DIST &rarr; :VALUE</code><br/>Draw a value from the distribution `dist`, using as many words from `src` as it needs.
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> <a href="#coalton-random-bernoulli-type">Bernoulli</a> <a href="#coalton-boolean-type">Boolean</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-f64-type">F64</a>) <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-f32-type">F32</a>) <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-integer-type">Integer</a>) <a href="#coalton-integer-type">Integer</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-boolean-type">Boolean</a>) <a href="#coalton-boolean-type">Boolean</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-bit-type">Bit</a>) <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-bit-type">Bit</a>) <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-ifix-type">IFix</a>) <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-ufix-type">UFix</a>) <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-ufix-type">UFix</a>) <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i64-type">I64</a>) <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i64-type">I64</a>) <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i32-type">I32</a>) <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i32-type">I32</a>) <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i16-type">I16</a>) <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i16-type">I16</a>) <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-i8-type">I8</a>) <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-i8-type">I8</a>) <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u64-type">U64</a>) <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u64-type">U64</a>) <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u32-type">U32</a>) <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u32-type">U32</a>) <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u16-type">U16</a>) <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u16-type">U16</a>) <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> <a href="#coalton-u8-type">U8</a>) <a href="#coalton-u8-type">U8</a></code>
+- <code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> <a href="#coalton-u8-type">U8</a>) <a href="#coalton-u8-type">U8</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-randomreal-class"><code>RandomReal</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/ziggurat.ct#L114-L123">src</a></sub></sup><a name="coalton-random-randomreal-class"></a>
+<code>(<a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-normal-type">Normal</a> :T) :T) (<a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-exponential-type">Exponential</a> :T) :T) &rArr; <a href="#coalton-random-randomreal-class">RandomReal</a> :T</code>
+
+
+Float types with normal and exponential distributions: `F32` and `F64`.
+
+Values are computed in `F64` and, for `F32`, rounded. The superclasses let the type of a drawn value determine the type of the parameters, as for `UniformRange`.
+
+Methods:
+- <code>NORMAL :: :T * :T &rarr; <a href="#coalton-random-normal-type">Normal</a> :T</code><br/>The normal (Gaussian) distribution with mean `mean` and standard deviation `standard-deviation`. Signal an error unless both are finite and `standard-deviation` is non-negative.
+- <code>EXPONENTIAL :: :T &rarr; <a href="#coalton-random-exponential-type">Exponential</a> :T</code><br/>The exponential distribution with rate `rate`, whose mean is $1/\mathtt{rate}$. Signal an error unless `rate` is positive and finite.
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-randomreal-class">RandomReal</a> <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-randomreal-class">RandomReal</a> <a href="#coalton-f32-type">F32</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-randomsource-class"><code>RandomSource</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L356-L367">src</a></sub></sup><a name="coalton-random-randomsource-class"></a>
+<code><a href="#coalton-random-randomsource-class">RandomSource</a> :SRC</code>
+
+
+A mutable source of independent, uniformly distributed 64-bit words.
+
+Drawing from a source changes its state, so a source must not be used by more than one thread at a time unless its documentation says otherwise.
+
+Methods:
+- <code>DRAW-U64! :: :SRC &rarr; <a href="#coalton-u64-type">U64</a></code><br/>Draw a uniformly distributed 64-bit word from `src`.
+- <code>FILL-BYTES! :: :SRC * <a href="#coalton-lisparray-lisparray-type">LispArray</a> <a href="#coalton-u8-type">U8</a> &rarr; Void</code><br/>Fill `octets` with uniformly distributed bytes drawn from `src`.&#xA;&#xA;The generators in this package fill the array with the bytes of successive words from `draw-u64!`, least significant byte first, so the result is reproducible.
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+- <code><a href="#coalton-random-randomsource-class">RandomSource</a> <a href="#coalton-random-splitmix64-type">SplitMix64</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-seedablesource-class"><code>SeedableSource</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L369-L379">src</a></sub></sup><a name="coalton-random-seedablesource-class"></a>
+<code><a href="#coalton-random-randomsource-class">RandomSource</a> :SRC &rArr; <a href="#coalton-random-seedablesource-class">SeedableSource</a> :SRC</code>
+
+
+Deterministic sources, or *generators*, whose output is a function of their state, which is made from a seed. Each method returns a new generator.
+
+Methods:
+- <code>SEED-FROM-U64 :: <a href="#coalton-u64-type">U64</a> &rarr; :SRC</code><br/>Make a generator seeded with `seed`. Different seeds give unrelated streams, and the stream for a given seed never changes.
+- <code>SEED-FROM-SOURCE! :: <a href="#coalton-random-randomsource-class">RandomSource</a> :OTHER &rArr; :OTHER &rarr; :SRC</code><br/>Make a generator whose whole state is drawn from `source`, advancing `source`. This seeds a generator with more than 64 bits of state completely, for example from `OsEntropy`.
+- <code>COPY :: :SRC &rarr; :SRC</code><br/>Return a new generator with the state of `src`. The two then produce the same words independently.
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-seedablesource-class">SeedableSource</a> <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+- <code><a href="#coalton-random-seedablesource-class">SeedableSource</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+- <code><a href="#coalton-random-seedablesource-class">SeedableSource</a> <a href="#coalton-random-splitmix64-type">SplitMix64</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-random-uniformrange-class"><code>UniformRange</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L44-L57">src</a></sub></sup><a name="coalton-random-uniformrange-class"></a>
+<code><a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-uniform-type">Uniform</a> :T) :T &rArr; <a href="#coalton-random-uniformrange-class">UniformRange</a> :T</code>
+
+
+Types with uniform distributions on intervals: the integer types, `Integer`, `F32`, and `F64`.
+
+For integer types, every value in the interval is equally likely, with no bias.
+
+For `F32` and `F64`, the values are evenly spaced. A value is computed as $\mathtt{lo} + u(\mathtt{hi} - \mathtt{lo})$, rounded to the float type, from a $u$ drawn uniformly from the $2^{p}$ multiples of $2^{-p}$ in $[0, 1)$ for `uniform`, or from the $2^{p}+1$ multiples of $2^{-p}$ in $[0, 1]$ for `uniform-inclusive`, where $p$ is 24 for `F32` and 53 for `F64`. A value that rounds up to `hi` is drawn again for `uniform`. So values are no closer together than $2^{-p}$ times the width of the interval: for example, `(uniform 0d0 1d0)` draws no positive value below $2^{-53}$.
+
+The superclass lets the type of a drawn value determine the type of its interval, so that, for example, the literals in `(draw! src (uniform 1 7))` take the type of the value that the context requires. The instances are those of this package; types cannot add their own, because `Uniform` has no public constructor.
+
+Methods:
+- <code>UNIFORM :: :T * :T &rarr; <a href="#coalton-random-uniform-type">Uniform</a> :T</code><br/>The uniform distribution on $[\mathtt{lo}, \mathtt{hi})$, the interval that includes `lo` but not `hi`. Signal an error unless $\mathtt{lo} &lt; \mathtt{hi}$, or if the width of the interval is not finite.
+- <code>UNIFORM-INCLUSIVE :: :T * :T &rarr; <a href="#coalton-random-uniform-type">Uniform</a> :T</code><br/>The uniform distribution on $[\mathtt{lo}, \mathtt{hi}]$, the interval that includes both `lo` and `hi`. Signal an error unless $\mathtt{lo} \le \mathtt{hi}$, or if the width of the interval is not finite.
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-f64-type">F64</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-f32-type">F32</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-integer-type">Integer</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-bit-type">Bit</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-ifix-type">IFix</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-ufix-type">UFix</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i64-type">I64</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i32-type">I32</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i16-type">I16</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-i8-type">I8</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u64-type">U64</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u32-type">U32</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u16-type">U16</a></code>
+- <code><a href="#coalton-random-uniformrange-class">UniformRange</a> <a href="#coalton-u8-type">U8</a></code>
+
+</details>
+
+
+
+***
+
+### Values
+
+#### <a href="#coalton-random-bernoulli-value"><code>(BERNOULLI P)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L346-L352">src</a></sub></sup><a name="coalton-random-bernoulli-value"></a>
+<code><a href="#coalton-f64-type">F64</a> &rarr; <a href="#coalton-random-bernoulli-type">Bernoulli</a></code>
+
+The distribution of a `Boolean` that is `True` with probability `p` and `False` otherwise. Signal an error unless $0 \le p \le 1$.
+
+The probability is exactly `p`, however small. A draw takes one word, except with probability $2^{-53}$.
+
+
+
+***
+
+#### <a href="#coalton-random-draw-element!-value"><code>(DRAW-ELEMENT! SRC SEQ)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/sequence.ct#L25-L32">src</a></sub></sup><a name="coalton-random-draw-element!-value"></a>
+<code>&forall; :SRC :SEQ :T. (<a href="#coalton-random-randomsource-class">RandomSource</a> :SRC) (<a href="#coalton-randomaccess-randomaccess-class">RandomAccess</a> :SEQ :T) &rArr; :SRC * :SEQ &rarr; <a href="#coalton-optional-type">Optional</a> :T</code>
+
+Draw an element of `seq` uniformly, or return `None` if `seq` is empty. Signal an error if `seq` is not readable.
+
+
+
+***
+
+#### <a href="#coalton-random-fill-bytes-from-words!-value"><code>(FILL-BYTES-FROM-WORDS! SRC OCTETS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L386-L397">src</a></sub></sup><a name="coalton-random-fill-bytes-from-words!-value"></a>
+<code>&forall; :SRC. <a href="#coalton-random-randomsource-class">RandomSource</a> :SRC &rArr; :SRC * <a href="#coalton-lisparray-lisparray-type">LispArray</a> <a href="#coalton-u8-type">U8</a> &rarr; Void</code>
+
+Fill `octets` with the bytes of successive words from `src`, least significant byte first. If the length of `octets` is not a multiple of 8, the last word's low bytes are used and the rest of it is discarded.
+
+This is how the generators in this package implement `fill-bytes!`, and it is a correct implementation of `fill-bytes!` for any source whose `draw-u64!` is.
+
+
+
+***
+
+#### <a href="#coalton-random-make-default-generator-value"><code>(MAKE-DEFAULT-GENERATOR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L645-L647">src</a></sub></sup><a name="coalton-random-make-default-generator-value"></a>
+<code>Void &rarr; <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+
+Make a `DefaultGenerator` seeded from `OsEntropy`, so that each call starts an unpredictable, unrelated stream.
+
+
+
+***
+
+#### <a href="#coalton-random-make-os-entropy-value"><code>(MAKE-OS-ENTROPY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L574-L576">src</a></sub></sup><a name="coalton-random-make-os-entropy-value"></a>
+<code>Void &rarr; <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+
+Return a source of operating-system entropy.
+
+
+
+***
+
+#### <a href="#coalton-random-seed-from-entropy-value"><code>(SEED-FROM-ENTROPY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L605-L607">src</a></sub></sup><a name="coalton-random-seed-from-entropy-value"></a>
+<code>&forall; :SRC. <a href="#coalton-random-seedablesource-class">SeedableSource</a> :SRC &rArr; Void &rarr; :SRC</code>
+
+Make a generator seeded from `OsEntropy`, so that each call starts an unpredictable, unrelated stream.
+
+
+
+***
+
+#### <a href="#coalton-random-shuffle!-value"><code>(SHUFFLE! SRC SEQ)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/sequence.ct#L13-L21">src</a></sub></sup><a name="coalton-random-shuffle!-value"></a>
+<code>&forall; :T :SRC :SEQ. (<a href="#coalton-random-randomsource-class">RandomSource</a> :SRC) (<a href="#coalton-randomaccess-randomaccess-class">RandomAccess</a> :SEQ :T) &rArr; :SRC * :SEQ &rarr; Void</code>
+
+Permute the elements of `seq` randomly in place, with every permutation equally likely. This is the Fisher--Yates shuffle. Signal an error if `seq` is not readable and writable.
+
+
+
+***
+
+#### <a href="#coalton-random-split!-value"><code>(SPLIT! SRC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L610-L614">src</a></sub></sup><a name="coalton-random-split!-value"></a>
+<code>&forall; :SRC. <a href="#coalton-random-seedablesource-class">SeedableSource</a> :SRC &rArr; :SRC &rarr; :SRC</code>
+
+Advance `src` and return a new generator seeded with words drawn from it.
+
+This is a convenient way to derive generators, but nothing guarantees that the new generator's stream differs from the rest of `src`'s: for some states it overlaps with it, and for a few it is the same. For example, a `SplitMix64` seeded with `#x61C8864680B583EB` advances to the state 0, draws 0, and so seeds the new generator with its own state. To divide a `Xoshiro256` into streams that are guaranteed not to overlap, use `xoshiro256-jump!`.
+
+
+
+***
+
+#### <a href="#coalton-random-xoshiro256-from-state-value"><code>(XOSHIRO256-FROM-STATE WORDS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L460-L464">src</a></sub></sup><a name="coalton-random-xoshiro256-from-state-value"></a>
+<code>#[<a href="#coalton-u64-type">U64</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u64-type">U64</a>] &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+
+Make a `Xoshiro256` generator with the exact state `words`, as returned by `xoshiro256-state`. Return `None` if the four words are all zero, which is not a valid state.
+
+
+
+***
+
+#### <a href="#coalton-random-xoshiro256-jump!-value"><code>(XOSHIRO256-JUMP! SRC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L540-L553">src</a></sub></sup><a name="coalton-random-xoshiro256-jump!-value"></a>
+<code><a href="#coalton-random-xoshiro256-type">Xoshiro256</a> &rarr; Void</code>
+
+Advance `src` by $2^{128}$ steps, as if by that many calls to `draw-u64!`.
+
+To make non-overlapping streams of $2^{128}$ words, for example one for each thread, repeatedly copy a generator and jump the original. The period of $2^{256}-1$ words has room for $2^{128}-1$ such streams.
+
+```
+(let ((stream1 (copy gen)))
+  (xoshiro256-jump! gen)
+  (let ((stream2 (copy gen)))
+    (xoshiro256-jump! gen)
+    ...))
+```
+
+
+
+***
+
+#### <a href="#coalton-random-xoshiro256-long-jump!-value"><code>(XOSHIRO256-LONG-JUMP! SRC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L556-L559">src</a></sub></sup><a name="coalton-random-xoshiro256-long-jump!-value"></a>
+<code><a href="#coalton-random-xoshiro256-type">Xoshiro256</a> &rarr; Void</code>
+
+Advance `src` by $2^{192}$ steps, as if by that many calls to `draw-u64!`. This divides the period into $2^{64}$ parts (the last one word short), each of which can be divided further with `xoshiro256-jump!`.
+
+
+
+***
+
+#### <a href="#coalton-random-xoshiro256-state-value"><code>(XOSHIRO256-STATE SRC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/source.ct#L467-L472">src</a></sub></sup><a name="coalton-random-xoshiro256-state-value"></a>
+<code><a href="#coalton-random-xoshiro256-type">Xoshiro256</a> &rarr; #[<a href="#coalton-u64-type">U64</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u64-type">U64</a> <a href="#coalton-u64-type">U64</a>]</code>
+
+Return the state of `src` as four words, from which `xoshiro256-from-state` makes a generator that produces the same words, for example to save and resume a computation.
+
+
+
+***
+
+#### <a href="#coalton-random-standard-value"><code>STANDARD</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/random/distribution.ct#L34-L36">src</a></sub></sup><a name="coalton-random-standard-value"></a>
+<code>&forall; :T. <a href="#coalton-random-distribution-class">Distribution</a> (<a href="#coalton-random-standard-type">Standard</a> :T) :T &rArr; <a href="#coalton-random-standard-type">Standard</a> :T</code>
+
+The natural distribution of a type, as described for `Standard`: for example, `(the F64 (draw! src standard))` is uniform on $[0, 1)$. The constraint lets the type of the drawn value determine which standard distribution this is.
+
+
+
+***
+
 # Package `COALTON/RANDOMACCESS`<a name="coalton-randomaccess-package"></a>
 
 ### Classes
@@ -11707,6 +12513,15 @@ Methods:
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :0 :1)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-slice-slice-type">Slice</a> :0)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-vector-vector-type">Vector</a> :0)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-exponential-type">Exponential</a> :0)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-normal-type">Normal</a> :0)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-bernoulli-type">Bernoulli</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-uniform-type">Uniform</a> :0)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-random-standard-type">Standard</a> :0)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-defaultgenerator-type">DefaultGenerator</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-osentropy-type">OsEntropy</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-xoshiro256-type">Xoshiro256</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-random-splitmix64-type">SplitMix64</a></code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-iterator-iterator-type">Iterator</a> :0)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> #[:0 :1 :2 :3 :4 :5 :6 :7]</code>
