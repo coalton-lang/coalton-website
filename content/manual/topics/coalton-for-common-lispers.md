@@ -1,11 +1,12 @@
 ---
 title: "Coalton for Common Lispers"
+description: "Why Coalton matters to Common Lisp programmers and how to think about programming in Coalton."
 hideMeta: true
 math: true
 weight: 15
 ---
 
-If you already use Common Lisp, you may wonder what another language, even if it is in Lisp, buys you. You already have macros, `defstruct`, CLOS, conditions and restarts, type declarations, and an interactive compiler.
+If you already use Common Lisp, you may wonder what another language in the same image buys you. You already have macros, `defstruct`, CLOS, conditions and restarts, type declarations, and an interactive compiler.
 
 Coalton builds on that environment. It is a statically typed language embedded in Common Lisp that compiles to ordinary Lisp functions and data structures. Its type checker can connect the types of a container, a callback, and a function's result; check that a pattern match covers the possible cases; and provide the type information needed to specialize a generic numerical algorithm. You still develop in the Lisp image and use Common Lisp where its flexibility is useful.
 
@@ -398,6 +399,8 @@ When you recompile a Common Lisp function after changing its parameters or retur
 Coalton type-checks each `coalton-toplevel` form before emitting code. It rejects type mismatches and warns about non-exhaustive `match` expressions. When you interactively redefine a function with an incompatible type signature, it uses tracked dependencies to report the old and new types and the affected callers, including their source locations.
 
 You can still work incrementally at the REPL. Common Lisp restarts let you choose `Continue anyway` or `Abort redefinition`, and `:auto-continue-redefinition` controls whether Coalton continues automatically with a warning. You can install the new definition and work through the callers one by one, with the diagnostics as your checklist.
+
+Redefining a GADT in development mode is checked the same way: Coalton reports incompatible changes to its constructors or representation, even when it knows of no callers. Continuing anyway does not migrate existing values or recompile old matches, so recompile dependent code in a fresh image before relying on the new definition.
 
 ## Familiar syntax, different rules
 
