@@ -12,7 +12,7 @@ draft: false
 
 <p align="center"><b>New!</b> <a href="/mine/">Mine 0.2.0</a></p>
 
-<p align="center"><b>March 2026:</b> <a href="https://coalton-lang.github.io/manual/">Coalton language manual.</a></p>
+<p align="center">March 2026: <a href="https://coalton-lang.github.io/manual/">Coalton language manual.</a></p>
 
 <p align="center">May 2025: <a href="https://www.youtube.com/watch?v=of92m4XNgrM">Robert Smith's talk at ELS 2025.</a></p>
 </div>
