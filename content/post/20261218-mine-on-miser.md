@@ -75,7 +75,7 @@ The process is very annoying, but Lisp and SBCL make it nearly unbearable. SBCL 
 
 This is nothing short of a brilliant hack. It allows us to have native executables without committing to each operating system's specific asks, formats, C ABIs, etc.
 
-But go back to step 4. When we code sign, we append a signature to our executable. Where should the C program find the offset now? The hack doesnt work anymore.
+But go back to step 4. When we code sign, we append a signature to our executable. Where should the C program find the offset now? The core concatenation hack doesnt work anymore.
 
 I made a special patch to SBCL to make it easier to emit signable executables. It was itself a hack, and was never merged, but we used it on the build farm to sign and distribute Mine.
 
