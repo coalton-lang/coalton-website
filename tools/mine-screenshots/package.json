@@ -1,0 +1,7 @@
+{
+  "name": "mine-screenshots",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
