@@ -71,15 +71,13 @@ The process is very annoying, but Lisp and SBCL make it nearly unbearable. SBCL 
 1. Produce a valid, bona fide executable by compiling a small C runtime. This executable will fit the standard expectations of the operating system.
 2. Compile all the Lisp code into a blob called the "core".
 3. Append this core to the executable, and write an offset at the end of the core to say where the core starts.
-4. When we start our C program, the first thing it does is read the end of itself to find the core offset, then it indexes into the executable to the core start location, then it transfers control to the native code in the core.
+4. When we start our C program, the first thing it does is read the end of itself to find the core offset, then it indexes into the executable to the core start location, then it transfers control to the native Lisp code in the core.
 
 This is nothing short of a brilliant hack. It allows us to have native executables without committing to each operating system's specific asks, formats, C ABIs, etc.
 
-But go back to step 4. Suppose the last thing a code signing program does is append a signature to our executable. Where's the offset now?
+But go back to step 4. When we code sign, we append a signature to our executable. Where should the C program find the offset now? The hack doesnt work anymore.
 
-Exactly where we left it! The trouble is that the *end of the file* isn't where we left it. When SBCL goes looking for the offset, it finds the tail end of a signature instead. We haven't clobbered a single byte of the core, and our program won't start.
-
-I made a special patch to SBCL to make it easier to emit signable executables. It was itself a hack, and was never merged, but we used it on the Mine build farm to sign and distribute Mine.
+I made a special patch to SBCL to make it easier to emit signable executables. It was itself a hack, and was never merged, but we used it on the build farm to sign and distribute Mine.
 
 ### Entitlements
 
