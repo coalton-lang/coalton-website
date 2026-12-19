@@ -1,0 +1,12 @@
+{{- $src := .Get "src" -}}
+{{- with (site.GetPage "/mine").Resources.Get $src -}}
+<figure>
+    <a href="{{ .RelPermalink }}">
+        <img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}" loading="lazy"
+             width="{{ .Width }}" height="{{ .Height }}"
+             style="width: min(100%, 800px); height: auto; margin-inline: auto;">
+    </a>
+</figure>
+{{- else -}}
+    {{- errorf "Missing Mine screenshot %q at %s" $src $.Position -}}
+{{- end -}}
