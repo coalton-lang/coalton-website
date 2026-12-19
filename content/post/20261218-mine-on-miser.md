@@ -93,7 +93,7 @@ On macOS, with the hardened runtime enabled, I had to ask for a special exceptio
 
 It was just another hoop to jump through. And if you wanted to sign a program you'd built with Mine, I hadn't made your life any easier.
 
-## Miser
+## From SBCL to Miser
 
 Miser is a Common Lisp implementation.
 
