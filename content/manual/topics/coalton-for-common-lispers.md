@@ -1,12 +1,11 @@
 ---
 title: "Coalton for Common Lispers"
-description: "Why Coalton matters to Common Lisp programmers and how to think about programming in Coalton."
 hideMeta: true
 math: true
 weight: 15
 ---
 
-If you already use Common Lisp, you may wonder what another language in the same image buys you. You already have macros, `defstruct`, CLOS, conditions and restarts, type declarations, and an interactive compiler.
+If you already use Common Lisp, you may wonder what another language, even if it is in Lisp, buys you. You already have macros, `defstruct`, CLOS, conditions and restarts, type declarations, and an interactive compiler.
 
 Coalton builds on that environment. It is a statically typed language embedded in Common Lisp that compiles to ordinary Lisp functions and data structures. Its type checker can connect the types of a container, a callback, and a function's result; check that a pattern match covers the possible cases; and provide the type information needed to specialize a generic numerical algorithm. You still develop in the Lisp image and use Common Lisp where its flexibility is useful.
 
