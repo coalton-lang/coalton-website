@@ -1261,7 +1261,7 @@ The "unit" type whose only member is the value `Unit`.
 
 ***
 
-#### <a href="#coalton-inline-value"><code>(INLINE APPLICATION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/&lt;macroexpansion&gt;#L1-L2">src</a></sub></sup><a name="coalton-inline-value"></a>
+#### <a href="#coalton-inline-value"><code>(INLINE APPLICATION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/intrinsic-applications.ct#L9-L12">src</a></sub></sup><a name="coalton-inline-value"></a>
 <code>&forall; :A. :A &rarr; :A</code>
 
 Try to inline `application`. It will only attempt to inline
@@ -1271,7 +1271,7 @@ Try to inline `application`. It will only attempt to inline
 
 ***
 
-#### <a href="#coalton-likely-value"><code>(LIKELY PREDICATE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/&lt;macroexpansion&gt;#L3-L3">src</a></sub></sup><a name="coalton-likely-value"></a>
+#### <a href="#coalton-likely-value"><code>(LIKELY PREDICATE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/intrinsic-applications.ct#L21-L23">src</a></sub></sup><a name="coalton-likely-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Hint to the compiler that `predicate` is likely `True`.
@@ -1280,7 +1280,7 @@ Hint to the compiler that `predicate` is likely `True`.
 
 ***
 
-#### <a href="#coalton-noinline-value"><code>(NOINLINE APPLICATION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/&lt;macroexpansion&gt;#L2-L3">src</a></sub></sup><a name="coalton-noinline-value"></a>
+#### <a href="#coalton-noinline-value"><code>(NOINLINE APPLICATION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/intrinsic-applications.ct#L15-L18">src</a></sub></sup><a name="coalton-noinline-value"></a>
 <code>&forall; :A. :A &rarr; :A</code>
 
 Prevent `application` from being inlined. It will prevent
@@ -1308,7 +1308,7 @@ matching, as in the following example.
 
 ***
 
-#### <a href="#coalton-unlikely-value"><code>(UNLIKELY PREDICATE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/&lt;macroexpansion&gt;#L3-L3">src</a></sub></sup><a name="coalton-unlikely-value"></a>
+#### <a href="#coalton-unlikely-value"><code>(UNLIKELY PREDICATE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/intrinsic-applications.ct#L26-L28">src</a></sub></sup><a name="coalton-unlikely-value"></a>
 <code><a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Hint to the compiler that `predicate` is likely `False`.
