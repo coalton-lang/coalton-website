@@ -11,7 +11,7 @@ By [Robert Smith](https://twitter.com/stylewarning)
 
 {{< mine-screenshot src="mine-repl.png" alt="Mine showing the Coalton source for a Mandelbrot viewer and its output in the REPL." >}}
 
-*Update (18 December 2026): This post describes `mine` v0.1.0, which used SBCL's native compiler. The screenshot above shows v0.2.0, which uses Miser's bytecode compiler and still [builds standalone executables](/mine/#standalone-executables).*
+*Update (18 December 2026): This post describes `mine` v0.1.0, which used SBCL's native compiler. The screenshot above shows a newer version. Starting with v0.2.0, `mine` uses Miser's bytecode compiler and still [builds standalone executables](/mine/#standalone-executables).*
 
 `mine` is a complete, single-download application that comes with everything needed to experience the interactive and incremental development programming workflow, including hot-reloading and on-the-fly debugging, that Lisp programmers often refer to as *the* differentiating feature of the ecosystem. After installing, one can immediately open a file, program some Coalton or Lisp, and beam code to the REPL. On the same token, it has many of the advanced features you'd expect in a professional IDE:
 

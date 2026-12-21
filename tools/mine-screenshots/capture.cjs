@@ -13,7 +13,7 @@ const [core, dist, home] = process.argv.slice(2).map(p => path.resolve(p));
 const temp = path.join(home, 'Temp');
 const output = path.join(home, 'screenshots');
 const project = path.join(home, 'mandelbrot');
-const columns = 90;
+const columns = 100;
 const options = {
   cwd: home,
   windowsHide: true,
@@ -208,7 +208,7 @@ async function main() {
       await wait('escape-time ::');
     });
 
-    await capture(browser, 'build', 40, async ({ key, click, wait, submit, beamFile, page }) => {
+    await capture(browser, 'build', 43, async ({ key, click, wait, submit, beamFile, page }) => {
       await key('F5');
       await wait('New Project');
       await key('Enter');
@@ -238,7 +238,8 @@ async function main() {
         await key('ArrowDown');
         await page.waitForFunction(text => window.lines()[window.term.buffer.active.cursorY].includes(text), label);
       }
-      await key('ArrowDown');
+      // Move past the Coalton mode selector to the Build button.
+      await key('ArrowDown', 2);
       await page.waitForFunction(() => {
         const lines = window.lines();
         const row = lines.findIndex(line => /Build\s+Cancel/.test(line));

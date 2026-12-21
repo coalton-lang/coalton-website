@@ -6,7 +6,7 @@ math: false
 
 *By Robert Smith*
 
-We've just released the next version of our Coalton/Common Lisp IDE: [Mine v0.2.0](https://github.com/coalton-lang/coalton/releases/tag/mine-v0.2.0). Aside from innumerable bug fixes, it completely replaces SBCL with [Miser](https://www.stylewarning.com/posts/miser/), a new implementation of Common Lisp. Let's talk about why.
+We've just released the next version of our Coalton/Common Lisp IDE: [Mine v0.3.0](https://github.com/coalton-lang/coalton/releases/tag/mine-v0.3.0). Since v0.2.0, Mine has run on [Miser](https://www.stylewarning.com/posts/miser/), a new implementation of Common Lisp, instead of SBCL. Let's talk about why.
 
 {{< toc >}}
 
@@ -109,7 +109,7 @@ Would a program like Mine benefit in light of these cons? I think the answer is 
 
 The pros actually only scratch the surface. After porting to Miser, we get the following:
 
-- A `mine.exe` executable that's 1/2 the size. In 50 MiB, we get a full compiler, editor, debugger, and multithreaded interactive programming system.
+- A smaller `mine.exe`. It takes up less space than the SBCL version, even with Coalton's development and release modes now built in. We couldn't reasonably have afforded to ship both modes before.
 - Much smaller executables. On Windows x64, "Hello World" now weighs in at about 1.5 MiB, down from 100 MiB with SBCL. For little apps and utilities, this is completely in the realm of reasonableness.
 - No heap limits. When you use Mine, Mine itself can use as much memory as it needs, but more importantly, your own programs aren't limited.
 - Code signing is trivial. No hacks. Just works. Executables built with Miser are truly formatted in the way the operating system expects, not just in a manner that merely works.
