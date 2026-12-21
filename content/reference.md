@@ -5191,7 +5191,7 @@ Immutable hash array mapped trie maps from keys to values.
 
 ### Types
 
-#### <a href="#coalton-hashmap-hashmap-type"><code>HashMap</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L69-L71">src</a></sub></sup><a name="coalton-hashmap-hashmap-type"></a>
+#### <a href="#coalton-hashmap-hashmap-type"><code>HashMap</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L80-L82">src</a></sub></sup><a name="coalton-hashmap-hashmap-type"></a>
 - <code>(HashMap <a href="#coalton-hashmap-hmnode-type">HmNode</a> :KEY :VALUE)</code>
 
 Immutable map (also known as a dictionary or dict) using hashes. Implemented as a hash array mapped trie data structure.
@@ -5201,7 +5201,7 @@ Immutable map (also known as a dictionary or dict) using hashes. Implemented as 
 
 - <code>(<a href="#coalton-classes-eq-class">Eq</a> :K) (<a href="#coalton-classes-eq-class">Eq</a> :V) (<a href="#coalton-classes-hash-class">Hash</a> :K) &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code>(<a href="#coalton-classes-hash-class">Hash</a> :K) (<a href="#coalton-classes-hash-class">Hash</a> :V) &rArr; <a href="#coalton-classes-hash-class">Hash</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :K) (<a href="#coalton-show-show-class">Show</a> :K) (<a href="#coalton-show-show-class">Show</a> :V) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :K) (<a href="#coalton-show-show-class">Show</a> :V) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code><a href="#coalton-classes-functor-class">Functor</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :KEY)</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V) #[:K :V]</code>
 - <code><a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-classes-monoid-class">Monoid</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
@@ -5219,26 +5219,25 @@ Immutable map (also known as a dictionary or dict) using hashes. Implemented as 
 
 ### Values
 
-#### <a href="#coalton-hashmap-adjoin-value"><code>(ADJOIN HM KEY VAL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L481-L484">src</a></sub></sup><a name="coalton-hashmap-adjoin-value"></a>
+#### <a href="#coalton-hashmap-adjoin-value"><code>(ADJOIN HM KEY VAL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L498-L500">src</a></sub></sup><a name="coalton-hashmap-adjoin-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K * :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
-Returns a hashmap that has a new entry of (`key`, `val`) added to `hm`.
-If `hm` alreay contains an entry with `key`, however, `hm` is returned as is.
+Add `key` with value `val` to `hm` only if `key` is not already present.
 
 
 
 ***
 
-#### <a href="#coalton-hashmap-count-value"><code>(COUNT HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L341-L350">src</a></sub></sup><a name="coalton-hashmap-count-value"></a>
+#### <a href="#coalton-hashmap-count-value"><code>(COUNT HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L362-L364">src</a></sub></sup><a name="coalton-hashmap-count-value"></a>
 <code>&forall; :K :V. <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
-Returns the number of entries in HM.
+Return the number of entries in `hm` in constant time.
 
 
 
 ***
 
-#### <a href="#coalton-hashmap-difference-value"><code>(DIFFERENCE A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L792-L794">src</a></sub></sup><a name="coalton-hashmap-difference-value"></a>
+#### <a href="#coalton-hashmap-difference-value"><code>(DIFFERENCE A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L789-L791">src</a></sub></sup><a name="coalton-hashmap-difference-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Returns a HashMap that contains mappings in `a` but not in `b`.
@@ -5247,7 +5246,7 @@ Returns a HashMap that contains mappings in `a` but not in `b`.
 
 ***
 
-#### <a href="#coalton-hashmap-empty?-value"><code>(EMPTY? HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L331-L335">src</a></sub></sup><a name="coalton-hashmap-empty?-value"></a>
+#### <a href="#coalton-hashmap-empty?-value"><code>(EMPTY? HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L353-L357">src</a></sub></sup><a name="coalton-hashmap-empty?-value"></a>
 <code>&forall; :K :V. <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if a hashmap HM is empty, False if not.
@@ -5256,8 +5255,8 @@ Returns True if a hashmap HM is empty, False if not.
 
 ***
 
-#### <a href="#coalton-hashmap-entries-value"><code>(ENTRIES HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L708-L710">src</a></sub></sup><a name="coalton-hashmap-entries-value"></a>
-<code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:K :V]</code>
+#### <a href="#coalton-hashmap-entries-value"><code>(ENTRIES HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L703-L705">src</a></sub></sup><a name="coalton-hashmap-entries-value"></a>
+<code>&forall; :K :V. <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:K :V]</code>
 
 Returns an iterator over all entries in hashmap hm.
 
@@ -5265,7 +5264,7 @@ Returns an iterator over all entries in hashmap hm.
 
 ***
 
-#### <a href="#coalton-hashmap-insert-value"><code>(INSERT HM KEY VAL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L473-L476">src</a></sub></sup><a name="coalton-hashmap-insert-value"></a>
+#### <a href="#coalton-hashmap-insert-value"><code>(INSERT HM KEY VAL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L490-L493">src</a></sub></sup><a name="coalton-hashmap-insert-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K * :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Returns a hashmap that has a new entry of (KEY, VAL) added to HM.  If HM
@@ -5275,7 +5274,7 @@ contains an entry with KEY, the new hashmap replaces it for the new entry.
 
 ***
 
-#### <a href="#coalton-hashmap-intersection-value"><code>(INTERSECTION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L779-L789">src</a></sub></sup><a name="coalton-hashmap-intersection-value"></a>
+#### <a href="#coalton-hashmap-intersection-value"><code>(INTERSECTION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L776-L786">src</a></sub></sup><a name="coalton-hashmap-intersection-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Construct a HashMap containing all the mappings whose key is in both A and B.
@@ -5286,8 +5285,8 @@ The entries from A remains in the result.
 
 ***
 
-#### <a href="#coalton-hashmap-keys-value"><code>(KEYS HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L696-L698">src</a></sub></sup><a name="coalton-hashmap-keys-value"></a>
-<code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :K</code>
+#### <a href="#coalton-hashmap-keys-value"><code>(KEYS HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L691-L693">src</a></sub></sup><a name="coalton-hashmap-keys-value"></a>
+<code>&forall; :K :V. <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :K</code>
 
 Returns an iterator over all the keys in a hashmap hm.
 
@@ -5295,7 +5294,7 @@ Returns an iterator over all the keys in a hashmap hm.
 
 ***
 
-#### <a href="#coalton-hashmap-lookup-value"><code>(LOOKUP HM KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L354-L375">src</a></sub></sup><a name="coalton-hashmap-lookup-value"></a>
+#### <a href="#coalton-hashmap-lookup-value"><code>(LOOKUP HM KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L368-L389">src</a></sub></sup><a name="coalton-hashmap-lookup-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K &rarr; <a href="#coalton-optional-type">Optional</a> :V</code>
 
 Returns a value associated with KEY in the hashmap HM.
@@ -5304,7 +5303,7 @@ Returns a value associated with KEY in the hashmap HM.
 
 ***
 
-#### <a href="#coalton-hashmap-modify-value"><code>(MODIFY HM KEY F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L624-L627">src</a></sub></sup><a name="coalton-hashmap-modify-value"></a>
+#### <a href="#coalton-hashmap-modify-value"><code>(MODIFY HM KEY F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L620-L623">src</a></sub></sup><a name="coalton-hashmap-modify-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K * (:V &rarr; :V) &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Modify the value at KEY with F. Returns the modified `HashMap`.
@@ -5313,7 +5312,7 @@ Modify the value at KEY with F. Returns the modified `HashMap`.
 
 ***
 
-#### <a href="#coalton-hashmap-modify-get-value"><code>(MODIFY-GET HM KEY F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L611-L620">src</a></sub></sup><a name="coalton-hashmap-modify-get-value"></a>
+#### <a href="#coalton-hashmap-modify-get-value"><code>(MODIFY-GET HM KEY F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L607-L616">src</a></sub></sup><a name="coalton-hashmap-modify-get-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K * (:V &rarr; :V) &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * <a href="#coalton-optional-type">Optional</a> :V</code>
 
 Modify the value at KEY with F. Returns the modified `HashMap` and the
@@ -5323,7 +5322,7 @@ new value, if the key was found.
 
 ***
 
-#### <a href="#coalton-hashmap-remove-value"><code>(REMOVE HM KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L498-L508">src</a></sub></sup><a name="coalton-hashmap-remove-value"></a>
+#### <a href="#coalton-hashmap-remove-value"><code>(REMOVE HM KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L514-L519">src</a></sub></sup><a name="coalton-hashmap-remove-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Returns a hashmap that is identical to HM except the entry with KEY is
@@ -5333,7 +5332,7 @@ removed.  If HM does not contain an entry with KEY, HM is returned as is.
 
 ***
 
-#### <a href="#coalton-hashmap-replace-value"><code>(REPLACE HM KEY VAL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L489-L493">src</a></sub></sup><a name="coalton-hashmap-replace-value"></a>
+#### <a href="#coalton-hashmap-replace-value"><code>(REPLACE HM KEY VAL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L505-L509">src</a></sub></sup><a name="coalton-hashmap-replace-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K * :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Returns a hashmap where the value associated with `key` is replaced
@@ -5344,7 +5343,7 @@ with `val`.  If `hm` does not contain an entry with `key`, `hm` is
 
 ***
 
-#### <a href="#coalton-hashmap-union-value"><code>(UNION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L770-L776">src</a></sub></sup><a name="coalton-hashmap-union-value"></a>
+#### <a href="#coalton-hashmap-union-value"><code>(UNION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L767-L773">src</a></sub></sup><a name="coalton-hashmap-union-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Construct a HashMap containing all the mappings from A and B.
@@ -5357,22 +5356,20 @@ The operation is associative, but not commutative.
 
 ***
 
-#### <a href="#coalton-hashmap-update-value"><code>(UPDATE HM KEY F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L515-L607">src</a></sub></sup><a name="coalton-hashmap-update-value"></a>
+#### <a href="#coalton-hashmap-update-value"><code>(UPDATE HM KEY F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L526-L603">src</a></sub></sup><a name="coalton-hashmap-update-value"></a>
 <code>&forall; :K :V :A. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :K * (<a href="#coalton-optional-type">Optional</a> :V &rarr; <a href="#coalton-optional-type">Optional</a> :V * :A) &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * :A</code>
 
-Generic update/filter function. Takes a KEY and a F. F is passed
-NONE if KEY is not found, (Some KEY) if it is found. F returns two values:
-an `(Optional :v)` replacement value and an auxiliary result `:a`. If the
-first return value is NONE, then the KEY entry is cleared from the hashmap.
-If it is (SOME v), then the KEY entry is updated to V. The second return
-value, `:a`, is returned from `update` along with the modified `HashMap`.
+Call `f` with the current value of `key` wrapped in `Some`, or `None`
+if `key` is absent. `f` returns an optional replacement and an auxiliary
+result. A replacement of `None` removes the entry; `Some` inserts or
+replaces it. Return the updated map and the auxiliary result as two values.
 
 
 
 ***
 
-#### <a href="#coalton-hashmap-values-iter-value"><code>(VALUES-ITER HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L702-L704">src</a></sub></sup><a name="coalton-hashmap-values-iter-value"></a>
-<code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :V</code>
+#### <a href="#coalton-hashmap-values-iter-value"><code>(VALUES-ITER HM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L697-L699">src</a></sub></sup><a name="coalton-hashmap-values-iter-value"></a>
+<code>&forall; :K :V. <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :V</code>
 
 Returns an iterator over all the values in a hashmap hm.
 
@@ -5380,7 +5377,7 @@ Returns an iterator over all the values in a hashmap hm.
 
 ***
 
-#### <a href="#coalton-hashmap-xor-value"><code>(XOR A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L797-L809">src</a></sub></sup><a name="coalton-hashmap-xor-value"></a>
+#### <a href="#coalton-hashmap-xor-value"><code>(XOR A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L794-L806">src</a></sub></sup><a name="coalton-hashmap-xor-value"></a>
 <code>&forall; :K :V. <a href="#coalton-classes-hash-class">Hash</a> :K &rArr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V * <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V &rarr; <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 Returns a HashMap that contains mappings either in `a` or in `b`,
@@ -5390,7 +5387,7 @@ but not in both.
 
 ***
 
-#### <a href="#coalton-hashmap-empty-value"><code>EMPTY</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L325-L327">src</a></sub></sup><a name="coalton-hashmap-empty-value"></a>
+#### <a href="#coalton-hashmap-empty-value"><code>EMPTY</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashmap.ct#L340-L342">src</a></sub></sup><a name="coalton-hashmap-empty-value"></a>
 <code>&forall; :K :V. <a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V</code>
 
 An empty HashMap
@@ -5406,7 +5403,7 @@ Mutable hash tables keyed by Coalton `Hash` and `Eq` instances.
 
 ### Types
 
-#### <a href="#coalton-hashtable-hashtable-type"><code>HashTable</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L39-L40">src</a></sub></sup><a name="coalton-hashtable-hashtable-type"></a>
+#### <a href="#coalton-hashtable-hashtable-type"><code>HashTable</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L38-L39">src</a></sub></sup><a name="coalton-hashtable-hashtable-type"></a>
 
 A mutable hash table.
 
@@ -5431,7 +5428,7 @@ A mutable hash table.
 
 ### Values
 
-#### <a href="#coalton-hashtable-count-value"><code>(COUNT TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L97-L100">src</a></sub></sup><a name="coalton-hashtable-count-value"></a>
+#### <a href="#coalton-hashtable-count-value"><code>(COUNT TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L96-L99">src</a></sub></sup><a name="coalton-hashtable-count-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Returns the number of entries in TABLE
@@ -5440,16 +5437,16 @@ Returns the number of entries in TABLE
 
 ***
 
-#### <a href="#coalton-hashtable-entries-value"><code>(ENTRIES TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L103-L113">src</a></sub></sup><a name="coalton-hashtable-entries-value"></a>
+#### <a href="#coalton-hashtable-entries-value"><code>(ENTRIES TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L102-L112">src</a></sub></sup><a name="coalton-hashtable-entries-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE]</code>
 
-Returns the key-values pairs as a list.
+Return an iterator over the key-value pairs in `table`.
 
 
 
 ***
 
-#### <a href="#coalton-hashtable-extend!-value"><code>(EXTEND! TABLE ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L145-L152">src</a></sub></sup><a name="coalton-hashtable-extend!-value"></a>
+#### <a href="#coalton-hashtable-extend!-value"><code>(EXTEND! TABLE ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L144-L151">src</a></sub></sup><a name="coalton-hashtable-extend!-value"></a>
 <code>&forall; :KEY :VALUE :CONTAINER. (<a href="#coalton-classes-hash-class">Hash</a> :KEY) (<a href="#coalton-iterator-intoiterator-class">IntoIterator</a> :CONTAINER #[:KEY :VALUE]) &rArr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE * :CONTAINER &rarr; Void</code>
 
 Insert all of the key value pairs from ITER into TABLE, overwriting duplicate keys.
@@ -5458,7 +5455,7 @@ Insert all of the key value pairs from ITER into TABLE, overwriting duplicate ke
 
 ***
 
-#### <a href="#coalton-hashtable-get-value"><code>(GET TABLE KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L71-L78">src</a></sub></sup><a name="coalton-hashtable-get-value"></a>
+#### <a href="#coalton-hashtable-get-value"><code>(GET TABLE KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L70-L77">src</a></sub></sup><a name="coalton-hashtable-get-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE * :KEY &rarr; <a href="#coalton-optional-type">Optional</a> :VALUE</code>
 
 Lookup KEY in TABLE
@@ -5467,16 +5464,16 @@ Lookup KEY in TABLE
 
 ***
 
-#### <a href="#coalton-hashtable-keys-value"><code>(KEYS TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L116-L127">src</a></sub></sup><a name="coalton-hashtable-keys-value"></a>
+#### <a href="#coalton-hashtable-keys-value"><code>(KEYS TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L115-L126">src</a></sub></sup><a name="coalton-hashtable-keys-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :KEY</code>
 
-Returns the keys in TABLE as a list
+Return an iterator over the keys in `table`.
 
 
 
 ***
 
-#### <a href="#coalton-hashtable-new-value"><code>(NEW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L65-L68">src</a></sub></sup><a name="coalton-hashtable-new-value"></a>
+#### <a href="#coalton-hashtable-new-value"><code>(NEW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L64-L67">src</a></sub></sup><a name="coalton-hashtable-new-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; Void &rarr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE</code>
 
 Create a new empty hashtable
@@ -5485,7 +5482,7 @@ Create a new empty hashtable
 
 ***
 
-#### <a href="#coalton-hashtable-remove!-value"><code>(REMOVE! TABLE KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L89-L94">src</a></sub></sup><a name="coalton-hashtable-remove!-value"></a>
+#### <a href="#coalton-hashtable-remove!-value"><code>(REMOVE! TABLE KEY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L88-L93">src</a></sub></sup><a name="coalton-hashtable-remove!-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE * :KEY &rarr; Void</code>
 
 Remove the entry at KEY from TABLE
@@ -5494,7 +5491,7 @@ Remove the entry at KEY from TABLE
 
 ***
 
-#### <a href="#coalton-hashtable-set!-value"><code>(SET! TABLE KEY VALUE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L81-L86">src</a></sub></sup><a name="coalton-hashtable-set!-value"></a>
+#### <a href="#coalton-hashtable-set!-value"><code>(SET! TABLE KEY VALUE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L80-L85">src</a></sub></sup><a name="coalton-hashtable-set!-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE * :KEY * :VALUE &rarr; Void</code>
 
 Set KEY to VALUE in TABLE
@@ -5503,16 +5500,16 @@ Set KEY to VALUE in TABLE
 
 ***
 
-#### <a href="#coalton-hashtable-values-iter-value"><code>(VALUES-ITER TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L130-L141">src</a></sub></sup><a name="coalton-hashtable-values-iter-value"></a>
+#### <a href="#coalton-hashtable-values-iter-value"><code>(VALUES-ITER TABLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L129-L140">src</a></sub></sup><a name="coalton-hashtable-values-iter-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :VALUE</code>
 
-Returns the values in TABLE as a list
+Return an iterator over the values in `table`.
 
 
 
 ***
 
-#### <a href="#coalton-hashtable-with-capacity-value"><code>(WITH-CAPACITY CAPACITY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L52-L62">src</a></sub></sup><a name="coalton-hashtable-with-capacity-value"></a>
+#### <a href="#coalton-hashtable-with-capacity-value"><code>(WITH-CAPACITY CAPACITY)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/hashtable.ct#L51-L61">src</a></sub></sup><a name="coalton-hashtable-with-capacity-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-hash-class">Hash</a> :KEY &rArr; <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE</code>
 
 Create a new empty hashtable with a given capacity
@@ -5525,7 +5522,7 @@ Create a new empty hashtable with a given capacity
 
 ### Types
 
-#### <a href="#coalton-iterator-iterator-type"><code>Iterator</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L83-L85">src</a></sub></sup><a name="coalton-iterator-iterator-type"></a>
+#### <a href="#coalton-iterator-iterator-type"><code>Iterator</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L82-L84">src</a></sub></sup><a name="coalton-iterator-iterator-type"></a>
 
 A forward-moving pointer into an ordered sequence of :ELTs
 
@@ -5544,7 +5541,7 @@ A forward-moving pointer into an ordered sequence of :ELTs
 
 ### Classes
 
-#### <a href="#coalton-iterator-fromiterator-class"><code>FromIterator</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L679-L680">src</a></sub></sup><a name="coalton-iterator-fromiterator-class"></a>
+#### <a href="#coalton-iterator-fromiterator-class"><code>FromIterator</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L678-L679">src</a></sub></sup><a name="coalton-iterator-fromiterator-class"></a>
 <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> :CONTAINER :ELT</code>
 
 Methods:
@@ -5562,6 +5559,7 @@ Methods:
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> <a href="#coalton-string-type">String</a> <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-list-type">List</a> :ELT) :ELT</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) :T</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> :CONTAINER :ELT &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-classes-result-type">Result</a> :ERR :CONTAINER) (<a href="#coalton-classes-result-type">Result</a> :ERR :ELT)</code>
 - <code><a href="#coalton-iterator-fromiterator-class">FromIterator</a> :CONTAINER :ELT &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-optional-type">Optional</a> :CONTAINER) (<a href="#coalton-optional-type">Optional</a> :ELT)</code>
 
@@ -5571,7 +5569,7 @@ Methods:
 
 ***
 
-#### <a href="#coalton-iterator-intoiterator-class"><code>IntoIterator</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L139-L143">src</a></sub></sup><a name="coalton-iterator-intoiterator-class"></a>
+#### <a href="#coalton-iterator-intoiterator-class"><code>IntoIterator</code></a> <sup><sub>[CLASS] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L138-L142">src</a></sub></sup><a name="coalton-iterator-intoiterator-class"></a>
 <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> :CONTAINER :ELT</code>
 
 
@@ -5605,6 +5603,7 @@ Methods:
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> <a href="#coalton-string-type">String</a> <a href="#coalton-char-type">Char</a></code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-vector-vector-type">Vector</a> :A) :A</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-list-type">List</a> :ELT) :ELT</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) :T</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-classes-result-type">Result</a> :ERR :ELT) :ELT</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-optional-type">Optional</a> :A) :A</code>
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-iterator-iterator-type">Iterator</a> :ELT) :ELT</code>
@@ -5617,7 +5616,7 @@ Methods:
 
 ### Values
 
-#### <a href="#coalton-iterator-and!-value"><code>(AND! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L501-L512">src</a></sub></sup><a name="coalton-iterator-and!-value"></a>
+#### <a href="#coalton-iterator-and!-value"><code>(AND! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L500-L511">src</a></sub></sup><a name="coalton-iterator-and!-value"></a>
 <code><a href="#coalton-iterator-iterator-type">Iterator</a> <a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if all iterator elements are True. May not consume the entire iterator. Returns True on an empty iterator.
@@ -5626,7 +5625,7 @@ Returns True if all iterator elements are True. May not consume the entire itera
 
 ***
 
-#### <a href="#coalton-iterator-any!-value"><code>(ANY! GOOD? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L635-L641">src</a></sub></sup><a name="coalton-iterator-any!-value"></a>
+#### <a href="#coalton-iterator-any!-value"><code>(ANY! GOOD? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L634-L640">src</a></sub></sup><a name="coalton-iterator-any!-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Return `True` as soon as any element of ITER is GOOD?, or `False` if none of them are.
@@ -5637,7 +5636,7 @@ Returns `False` if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-chain!-value"><code>(CHAIN! ITER1 ITER2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L440-L451">src</a></sub></sup><a name="coalton-iterator-chain!-value"></a>
+#### <a href="#coalton-iterator-chain!-value"><code>(CHAIN! ITER1 ITER2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L439-L450">src</a></sub></sup><a name="coalton-iterator-chain!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 Yield all the elements of ITER1 followed by all the elements from ITER2.
@@ -5646,7 +5645,7 @@ Yield all the elements of ITER1 followed by all the elements from ITER2.
 
 ***
 
-#### <a href="#coalton-iterator-count!-value"><code>(COUNT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L533-L537">src</a></sub></sup><a name="coalton-iterator-count!-value"></a>
+#### <a href="#coalton-iterator-count!-value"><code>(COUNT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L532-L536">src</a></sub></sup><a name="coalton-iterator-count!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Return the number of elements in ITER.
@@ -5657,7 +5656,7 @@ afterwards, ITER will be exhausted.
 
 ***
 
-#### <a href="#coalton-iterator-count-forever-value"><code>(COUNT-FOREVER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L248-L252">src</a></sub></sup><a name="coalton-iterator-count-forever-value"></a>
+#### <a href="#coalton-iterator-count-forever-value"><code>(COUNT-FOREVER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L247-L251">src</a></sub></sup><a name="coalton-iterator-count-forever-value"></a>
 <code>&forall; :NUM. (<a href="#coalton-classes-num-class">Num</a> :NUM) (<a href="#coalton-classes-ord-class">Ord</a> :NUM) &rArr; Void &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM</code>
 
 An infinite iterator which starts at 0 and counts upwards by 1.
@@ -5666,7 +5665,7 @@ An infinite iterator which starts at 0 and counts upwards by 1.
 
 ***
 
-#### <a href="#coalton-iterator-down-from-value"><code>(DOWN-FROM LIMIT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L243-L245">src</a></sub></sup><a name="coalton-iterator-down-from-value"></a>
+#### <a href="#coalton-iterator-down-from-value"><code>(DOWN-FROM LIMIT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L242-L244">src</a></sub></sup><a name="coalton-iterator-down-from-value"></a>
 <code>&forall; :NUM. (<a href="#coalton-classes-num-class">Num</a> :NUM) (<a href="#coalton-classes-ord-class">Ord</a> :NUM) &rArr; :NUM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM</code>
 
 An iterator which begins below the provided limit and counts down through and including zero.
@@ -5675,7 +5674,7 @@ An iterator which begins below the provided limit and counts down through and in
 
 ***
 
-#### <a href="#coalton-iterator-elementwise-hash!-value"><code>(ELEMENTWISE-HASH! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L664-L673">src</a></sub></sup><a name="coalton-iterator-elementwise-hash!-value"></a>
+#### <a href="#coalton-iterator-elementwise-hash!-value"><code>(ELEMENTWISE-HASH! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L663-L672">src</a></sub></sup><a name="coalton-iterator-elementwise-hash!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-hash-class">Hash</a> :ELT &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-classes-hash-type">Hash</a></code>
 
 Hash an iterator by combining the hashes of all its elements.
@@ -5686,7 +5685,7 @@ The empty iterator will hash as 0.
 
 ***
 
-#### <a href="#coalton-iterator-elementwise-match!-value"><code>(ELEMENTWISE-MATCH! SAME? LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L644-L653">src</a></sub></sup><a name="coalton-iterator-elementwise-match!-value"></a>
+#### <a href="#coalton-iterator-elementwise-match!-value"><code>(ELEMENTWISE-MATCH! SAME? LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L643-L652">src</a></sub></sup><a name="coalton-iterator-elementwise-match!-value"></a>
 <code>&forall; :ELT. (:ELT * :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Are LEFT and RIGHT elementwise-identical under SAME?
@@ -5698,7 +5697,7 @@ same length.
 
 ***
 
-#### <a href="#coalton-iterator-elementwise==!-value"><code>(ELEMENTWISE==! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L656-L661">src</a></sub></sup><a name="coalton-iterator-elementwise==!-value"></a>
+#### <a href="#coalton-iterator-elementwise==!-value"><code>(ELEMENTWISE==! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L655-L660">src</a></sub></sup><a name="coalton-iterator-elementwise==!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-eq-class">Eq</a> :ELT &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is every element of the first iterator `==' to the corresponding element of the second?
@@ -5710,7 +5709,7 @@ the Nth element of the second iterator.
 
 ***
 
-#### <a href="#coalton-iterator-enumerate!-value"><code>(ENUMERATE! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L355-L357">src</a></sub></sup><a name="coalton-iterator-enumerate!-value"></a>
+#### <a href="#coalton-iterator-enumerate!-value"><code>(ENUMERATE! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L354-L356">src</a></sub></sup><a name="coalton-iterator-enumerate!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[<a href="#coalton-ufix-type">UFix</a> :ELT]</code>
 
 Pair successive zero-based incides with elements from ITER
@@ -5719,7 +5718,7 @@ Pair successive zero-based incides with elements from ITER
 
 ***
 
-#### <a href="#coalton-iterator-every!-value"><code>(EVERY! GOOD? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L626-L632">src</a></sub></sup><a name="coalton-iterator-every!-value"></a>
+#### <a href="#coalton-iterator-every!-value"><code>(EVERY! GOOD? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L625-L631">src</a></sub></sup><a name="coalton-iterator-every!-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Return `True` if every element of ITER is GOOD?, or `False` as soon as any element is not GOOD?.
@@ -5730,7 +5729,7 @@ Returns `True` if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-filter!-value"><code>(FILTER! KEEP? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L360-L368">src</a></sub></sup><a name="coalton-iterator-filter!-value"></a>
+#### <a href="#coalton-iterator-filter!-value"><code>(FILTER! KEEP? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L359-L367">src</a></sub></sup><a name="coalton-iterator-filter!-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 Return an iterator over the elements from ITER for which KEEP? returns true.
@@ -5739,7 +5738,7 @@ Return an iterator over the elements from ITER for which KEEP? returns true.
 
 ***
 
-#### <a href="#coalton-iterator-filter-map!-value"><code>(FILTER-MAP! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L371-L384">src</a></sub></sup><a name="coalton-iterator-filter-map!-value"></a>
+#### <a href="#coalton-iterator-filter-map!-value"><code>(FILTER-MAP! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L370-L383">src</a></sub></sup><a name="coalton-iterator-filter-map!-value"></a>
 <code>&forall; :A :B. (:A &rarr; <a href="#coalton-optional-type">Optional</a> :B) * <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :B</code>
 
 Map an iterator, retaining only the elements where F returns SOME.
@@ -5748,7 +5747,7 @@ Map an iterator, retaining only the elements where F returns SOME.
 
 ***
 
-#### <a href="#coalton-iterator-find!-value"><code>(FIND! THIS? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L552-L558">src</a></sub></sup><a name="coalton-iterator-find!-value"></a>
+#### <a href="#coalton-iterator-find!-value"><code>(FIND! THIS? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L551-L557">src</a></sub></sup><a name="coalton-iterator-find!-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 Return the first element of ITER for which THIS? returns `True`, or `None` if no element matches.
@@ -5757,7 +5756,7 @@ Return the first element of ITER for which THIS? returns `True`, or `None` if no
 
 ***
 
-#### <a href="#coalton-iterator-find-map!-value"><code>(FIND-MAP! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L561-L563">src</a></sub></sup><a name="coalton-iterator-find-map!-value"></a>
+#### <a href="#coalton-iterator-find-map!-value"><code>(FIND-MAP! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L560-L562">src</a></sub></sup><a name="coalton-iterator-find-map!-value"></a>
 <code>&forall; :A :B. (:A &rarr; <a href="#coalton-optional-type">Optional</a> :B) * <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :B</code>
 
 Return the first element of (map F ITER) for which F returns `Some`.
@@ -5766,7 +5765,7 @@ Return the first element of (map F ITER) for which F returns `Some`.
 
 ***
 
-#### <a href="#coalton-iterator-flat-map!-value"><code>(FLAT-MAP! FUNC ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L471-L473">src</a></sub></sup><a name="coalton-iterator-flat-map!-value"></a>
+#### <a href="#coalton-iterator-flat-map!-value"><code>(FLAT-MAP! FUNC ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L470-L472">src</a></sub></sup><a name="coalton-iterator-flat-map!-value"></a>
 <code>&forall; :A :B. (:A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :B) * <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :B</code>
 
 Flatten! wrapped around map.
@@ -5775,7 +5774,7 @@ Flatten! wrapped around map.
 
 ***
 
-#### <a href="#coalton-iterator-flatten!-value"><code>(FLATTEN! ITERS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L454-L468">src</a></sub></sup><a name="coalton-iterator-flatten!-value"></a>
+#### <a href="#coalton-iterator-flatten!-value"><code>(FLATTEN! ITERS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L453-L467">src</a></sub></sup><a name="coalton-iterator-flatten!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-iterator-iterator-type">Iterator</a> :ELT) &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 Yield all the elements from each of the ITERS in order.
@@ -5784,7 +5783,7 @@ Yield all the elements from each of the ITERS in order.
 
 ***
 
-#### <a href="#coalton-iterator-fold!-value"><code>(FOLD! FUNC INIT ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L111-L121">src</a></sub></sup><a name="coalton-iterator-fold!-value"></a>
+#### <a href="#coalton-iterator-fold!-value"><code>(FOLD! FUNC INIT ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L110-L120">src</a></sub></sup><a name="coalton-iterator-fold!-value"></a>
 <code>&forall; :STATE :ELT. (:STATE * :ELT &rarr; :STATE) * :STATE * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; :STATE</code>
 
 Tail recursive in-order fold. Common Lisp calls this operation `reduce`.
@@ -5796,7 +5795,7 @@ STATE, using INIT as the first STATE.
 
 ***
 
-#### <a href="#coalton-iterator-for-each!-value"><code>(FOR-EACH! THUNK ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L541-L549">src</a></sub></sup><a name="coalton-iterator-for-each!-value"></a>
+#### <a href="#coalton-iterator-for-each!-value"><code>(FOR-EACH! THUNK ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L540-L548">src</a></sub></sup><a name="coalton-iterator-for-each!-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; Void) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; Void</code>
 
 Call THUNK on each element of ITER in order for side effects.
@@ -5806,7 +5805,7 @@ Discard values returned by THUNK.
 
 ***
 
-#### <a href="#coalton-iterator-index-of!-value"><code>(INDEX-OF! THIS? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L566-L572">src</a></sub></sup><a name="coalton-iterator-index-of!-value"></a>
+#### <a href="#coalton-iterator-index-of!-value"><code>(INDEX-OF! THIS? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L565-L571">src</a></sub></sup><a name="coalton-iterator-index-of!-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 Return the zero-based index of the first element of ITER for which THIS? is `True`, or `None` if no element matches.
@@ -5815,7 +5814,7 @@ Return the zero-based index of the first element of ITER for which THIS? is `Tru
 
 ***
 
-#### <a href="#coalton-iterator-interleave!-value"><code>(INTERLEAVE! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L314-L333">src</a></sub></sup><a name="coalton-iterator-interleave!-value"></a>
+#### <a href="#coalton-iterator-interleave!-value"><code>(INTERLEAVE! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L313-L332">src</a></sub></sup><a name="coalton-iterator-interleave!-value"></a>
 <code>&forall; :A. <a href="#coalton-iterator-iterator-type">Iterator</a> :A * <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :A</code>
 
 Return an iterator of interleaved elements from LEFT and RIGHT which terminates as soon as both LEFT and RIGHT do.
@@ -5827,7 +5826,7 @@ interleaving. (interleave empty ITER) is equivalent to (id ITER).
 
 ***
 
-#### <a href="#coalton-iterator-last!-value"><code>(LAST! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L496-L498">src</a></sub></sup><a name="coalton-iterator-last!-value"></a>
+#### <a href="#coalton-iterator-last!-value"><code>(LAST! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L495-L497">src</a></sub></sup><a name="coalton-iterator-last!-value"></a>
 <code>&forall; :A. <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Yields the last element of ITER, completely consuming it.
@@ -5836,7 +5835,7 @@ Yields the last element of ITER, completely consuming it.
 
 ***
 
-#### <a href="#coalton-iterator-map-while!-value"><code>(MAP-WHILE! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L387-L407">src</a></sub></sup><a name="coalton-iterator-map-while!-value"></a>
+#### <a href="#coalton-iterator-map-while!-value"><code>(MAP-WHILE! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L386-L406">src</a></sub></sup><a name="coalton-iterator-map-while!-value"></a>
 <code>&forall; :A :B. (:A &rarr; <a href="#coalton-optional-type">Optional</a> :B) * <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :B</code>
 
 Map an iterator, stopping early if F returns NONE.
@@ -5845,7 +5844,7 @@ Map an iterator, stopping early if F returns NONE.
 
 ***
 
-#### <a href="#coalton-iterator-max!-value"><code>(MAX! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L589-L591">src</a></sub></sup><a name="coalton-iterator-max!-value"></a>
+#### <a href="#coalton-iterator-max!-value"><code>(MAX! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L588-L590">src</a></sub></sup><a name="coalton-iterator-max!-value"></a>
 <code>&forall; :NUM. <a href="#coalton-classes-ord-class">Ord</a> :NUM &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM &rarr; <a href="#coalton-optional-type">Optional</a> :NUM</code>
 
 Return the most-positive element of ITER, or `None` if ITER is empty.
@@ -5854,7 +5853,7 @@ Return the most-positive element of ITER, or `None` if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-maximize-by!-value"><code>(MAXIMIZE-BY! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L612-L616">src</a></sub></sup><a name="coalton-iterator-maximize-by!-value"></a>
+#### <a href="#coalton-iterator-maximize-by!-value"><code>(MAXIMIZE-BY! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L611-L615">src</a></sub></sup><a name="coalton-iterator-maximize-by!-value"></a>
 <code>&forall; :ELT :A. <a href="#coalton-classes-ord-class">Ord</a> :A &rArr; (:ELT &rarr; :A) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 For a function F, which maps the iterator, return the element of ITER where (F ELT) is the most-positive.
@@ -5865,7 +5864,7 @@ Return `None' if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-mconcat!-value"><code>(MCONCAT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L476-L478">src</a></sub></sup><a name="coalton-iterator-mconcat!-value"></a>
+#### <a href="#coalton-iterator-mconcat!-value"><code>(MCONCAT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L475-L477">src</a></sub></sup><a name="coalton-iterator-mconcat!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-monoid-class">Monoid</a> :A &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; :A</code>
 
 Fold an iterator of monoids into a single element.
@@ -5874,7 +5873,7 @@ Fold an iterator of monoids into a single element.
 
 ***
 
-#### <a href="#coalton-iterator-mconcatmap!-value"><code>(MCONCATMAP! FUNC ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L481-L483">src</a></sub></sup><a name="coalton-iterator-mconcatmap!-value"></a>
+#### <a href="#coalton-iterator-mconcatmap!-value"><code>(MCONCATMAP! FUNC ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L480-L482">src</a></sub></sup><a name="coalton-iterator-mconcatmap!-value"></a>
 <code>&forall; :B :A. <a href="#coalton-classes-monoid-class">Monoid</a> :A &rArr; (:B &rarr; :A) * <a href="#coalton-iterator-iterator-type">Iterator</a> :B &rarr; :A</code>
 
 Map an iterator to an iterator of monoids, and then fold that iterator into a single element.
@@ -5883,7 +5882,7 @@ Map an iterator to an iterator of monoids, and then fold that iterator into a si
 
 ***
 
-#### <a href="#coalton-iterator-min!-value"><code>(MIN! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L594-L596">src</a></sub></sup><a name="coalton-iterator-min!-value"></a>
+#### <a href="#coalton-iterator-min!-value"><code>(MIN! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L593-L595">src</a></sub></sup><a name="coalton-iterator-min!-value"></a>
 <code>&forall; :NUM. <a href="#coalton-classes-ord-class">Ord</a> :NUM &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM &rarr; <a href="#coalton-optional-type">Optional</a> :NUM</code>
 
 Return the most-negative element of ITER, or `None` if ITER is empty.
@@ -5892,7 +5891,7 @@ Return the most-negative element of ITER, or `None` if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-minimize-by!-value"><code>(MINIMIZE-BY! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L619-L623">src</a></sub></sup><a name="coalton-iterator-minimize-by!-value"></a>
+#### <a href="#coalton-iterator-minimize-by!-value"><code>(MINIMIZE-BY! F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L618-L622">src</a></sub></sup><a name="coalton-iterator-minimize-by!-value"></a>
 <code>&forall; :ELT :A. <a href="#coalton-classes-ord-class">Ord</a> :A &rArr; (:ELT &rarr; :A) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 For a function F, which maps the iterator, return the element of ITER where (F ELT) is the most-negative.
@@ -5903,7 +5902,7 @@ Return `None' if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-new-value"><code>(NEW F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L88-L90">src</a></sub></sup><a name="coalton-iterator-new-value"></a>
+#### <a href="#coalton-iterator-new-value"><code>(NEW F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L87-L89">src</a></sub></sup><a name="coalton-iterator-new-value"></a>
 <code>&forall; :ELT. (Void &rarr; <a href="#coalton-optional-type">Optional</a> :ELT) &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 Create a new iterator from a function that yields elements.
@@ -5912,7 +5911,7 @@ Create a new iterator from a function that yields elements.
 
 ***
 
-#### <a href="#coalton-iterator-next!-value"><code>(NEXT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L102-L108">src</a></sub></sup><a name="coalton-iterator-next!-value"></a>
+#### <a href="#coalton-iterator-next!-value"><code>(NEXT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L101-L107">src</a></sub></sup><a name="coalton-iterator-next!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 Advance ITER, returning its next yielded value, or `None` if the iterator is exhausted.
@@ -5924,7 +5923,7 @@ most of the operators defined on iterators call `next!` internally, or create ne
 
 ***
 
-#### <a href="#coalton-iterator-once-value"><code>(ONCE ITEM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L276-L285">src</a></sub></sup><a name="coalton-iterator-once-value"></a>
+#### <a href="#coalton-iterator-once-value"><code>(ONCE ITEM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L275-L284">src</a></sub></sup><a name="coalton-iterator-once-value"></a>
 <code>&forall; :ITEM. :ITEM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ITEM</code>
 
 Yield `item` once.
@@ -5933,7 +5932,7 @@ Yield `item` once.
 
 ***
 
-#### <a href="#coalton-iterator-optimize!-value"><code>(OPTIMIZE! BETTER? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L575-L586">src</a></sub></sup><a name="coalton-iterator-optimize!-value"></a>
+#### <a href="#coalton-iterator-optimize!-value"><code>(OPTIMIZE! BETTER? ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L574-L585">src</a></sub></sup><a name="coalton-iterator-optimize!-value"></a>
 <code>&forall; :ELT. (:ELT * :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 For an order BETTER? which returns `True` if its first argument is better than its second argument, return the best element of ITER.
@@ -5944,7 +5943,7 @@ Return `None` if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-optimize-by!-value"><code>(OPTIMIZE-BY! BETTER? F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L602-L609">src</a></sub></sup><a name="coalton-iterator-optimize-by!-value"></a>
+#### <a href="#coalton-iterator-optimize-by!-value"><code>(OPTIMIZE-BY! BETTER? F ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L601-L608">src</a></sub></sup><a name="coalton-iterator-optimize-by!-value"></a>
 <code>&forall; :B :A. (:B * :B &rarr; <a href="#coalton-boolean-type">Boolean</a>) * (:A &rarr; :B) * <a href="#coalton-iterator-iterator-type">Iterator</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 For an order BETTER? which returns `True` if its first argument is better than its second argument, return the element of ITER where (F ELT) is the best.
@@ -5955,7 +5954,7 @@ Return `None` if ITER is empty.
 
 ***
 
-#### <a href="#coalton-iterator-or!-value"><code>(OR! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L515-L525">src</a></sub></sup><a name="coalton-iterator-or!-value"></a>
+#### <a href="#coalton-iterator-or!-value"><code>(OR! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L514-L524">src</a></sub></sup><a name="coalton-iterator-or!-value"></a>
 <code><a href="#coalton-iterator-iterator-type">Iterator</a> <a href="#coalton-boolean-type">Boolean</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True if any iterator elements are True. May not consume the entire iterator. Returns False on an empty iterator.
@@ -5964,7 +5963,7 @@ Returns True if any iterator elements are True. May not consume the entire itera
 
 ***
 
-#### <a href="#coalton-iterator-pair-with!-value"><code>(PAIR-WITH! FUNC KEYS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L486-L489">src</a></sub></sup><a name="coalton-iterator-pair-with!-value"></a>
+#### <a href="#coalton-iterator-pair-with!-value"><code>(PAIR-WITH! FUNC KEYS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L485-L488">src</a></sub></sup><a name="coalton-iterator-pair-with!-value"></a>
 <code>&forall; :KEY :VALUE. (:KEY &rarr; :VALUE) * <a href="#coalton-iterator-iterator-type">Iterator</a> :KEY &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE]</code>
 
 Returns an iterator over tuples whose FSTs are elements from KEYS, and whose SNDs are the results of applying FUNC to those KEYS.
@@ -5973,7 +5972,7 @@ Returns an iterator over tuples whose FSTs are elements from KEYS, and whose SND
 
 ***
 
-#### <a href="#coalton-iterator-range-decreasing-value"><code>(RANGE-DECREASING STEP START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L206-L240">src</a></sub></sup><a name="coalton-iterator-range-decreasing-value"></a>
+#### <a href="#coalton-iterator-range-decreasing-value"><code>(RANGE-DECREASING STEP START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L205-L239">src</a></sub></sup><a name="coalton-iterator-range-decreasing-value"></a>
 <code>&forall; :NUM. (<a href="#coalton-classes-num-class">Num</a> :NUM) (<a href="#coalton-classes-ord-class">Ord</a> :NUM) &rArr; :NUM * :NUM * :NUM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM</code>
 
 A range which begins below START and counts down through and including END by STEP.
@@ -5984,7 +5983,7 @@ Equivalent to reversing `range-increasing`
 
 ***
 
-#### <a href="#coalton-iterator-range-increasing-value"><code>(RANGE-INCREASING STEP START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L168-L178">src</a></sub></sup><a name="coalton-iterator-range-increasing-value"></a>
+#### <a href="#coalton-iterator-range-increasing-value"><code>(RANGE-INCREASING STEP START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L167-L177">src</a></sub></sup><a name="coalton-iterator-range-increasing-value"></a>
 <code>&forall; :NUM. (<a href="#coalton-classes-num-class">Num</a> :NUM) (<a href="#coalton-classes-ord-class">Ord</a> :NUM) &rArr; :NUM * :NUM * :NUM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM</code>
 
 An iterator which begins at START and yields successive elements spaced by STEP, stopping before END.
@@ -5993,7 +5992,7 @@ An iterator which begins at START and yields successive elements spaced by STEP,
 
 ***
 
-#### <a href="#coalton-iterator-recursive-iter-value"><code>(RECURSIVE-ITER SUCC DONE? START)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L149-L161">src</a></sub></sup><a name="coalton-iterator-recursive-iter-value"></a>
+#### <a href="#coalton-iterator-recursive-iter-value"><code>(RECURSIVE-ITER SUCC DONE? START)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L148-L160">src</a></sub></sup><a name="coalton-iterator-recursive-iter-value"></a>
 <code>&forall; :ELT. (:ELT &rarr; :ELT) * (:ELT &rarr; <a href="#coalton-boolean-type">Boolean</a>) * :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 An iterator which yields first START, then (SUCC START), then (SUCC (SUCC START)), and so on, stopping as soon as such a value is `done?`.
@@ -6014,7 +6013,7 @@ Yield unique elements from ITER in order of first appearance.
 
 ***
 
-#### <a href="#coalton-iterator-repeat-value"><code>(REPEAT ITEM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L255-L260">src</a></sub></sup><a name="coalton-iterator-repeat-value"></a>
+#### <a href="#coalton-iterator-repeat-value"><code>(REPEAT ITEM)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L254-L259">src</a></sub></sup><a name="coalton-iterator-repeat-value"></a>
 <code>&forall; :ITEM. :ITEM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ITEM</code>
 
 Yield ITEM over and over, infinitely.
@@ -6023,7 +6022,7 @@ Yield ITEM over and over, infinitely.
 
 ***
 
-#### <a href="#coalton-iterator-repeat-for-value"><code>(REPEAT-FOR ITEM COUNT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L263-L273">src</a></sub></sup><a name="coalton-iterator-repeat-for-value"></a>
+#### <a href="#coalton-iterator-repeat-for-value"><code>(REPEAT-FOR ITEM COUNT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L262-L272">src</a></sub></sup><a name="coalton-iterator-repeat-for-value"></a>
 <code>&forall; :ITEM. :ITEM * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ITEM</code>
 
 Yield ITEM COUNT times, then stop.
@@ -6032,13 +6031,13 @@ Yield ITEM COUNT times, then stop.
 
 ***
 
-#### <a href="#coalton-iterator-size-hint-value"><code>(SIZE-HINT ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L97-L99">src</a></sub></sup><a name="coalton-iterator-size-hint-value"></a>
+#### <a href="#coalton-iterator-size-hint-value"><code>(SIZE-HINT ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L96-L98">src</a></sub></sup><a name="coalton-iterator-size-hint-value"></a>
 <code>&forall; :ELT. <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 
 ***
 
-#### <a href="#coalton-iterator-sum!-value"><code>(SUM! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L528-L530">src</a></sub></sup><a name="coalton-iterator-sum!-value"></a>
+#### <a href="#coalton-iterator-sum!-value"><code>(SUM! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L527-L529">src</a></sub></sup><a name="coalton-iterator-sum!-value"></a>
 <code>&forall; :NUM. <a href="#coalton-classes-num-class">Num</a> :NUM &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM &rarr; :NUM</code>
 
 Add together all the elements of ITER.
@@ -6047,7 +6046,7 @@ Add together all the elements of ITER.
 
 ***
 
-#### <a href="#coalton-iterator-take!-value"><code>(TAKE! COUNT ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L421-L437">src</a></sub></sup><a name="coalton-iterator-take!-value"></a>
+#### <a href="#coalton-iterator-take!-value"><code>(TAKE! COUNT ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L420-L436">src</a></sub></sup><a name="coalton-iterator-take!-value"></a>
 <code>&forall; :ELT. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 An `Iterator` which yields at most COUNT elements from ITER.
@@ -6056,13 +6055,13 @@ An `Iterator` which yields at most COUNT elements from ITER.
 
 ***
 
-#### <a href="#coalton-iterator-unwrapped!-value"><code>(UNWRAPPED! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L410-L418">src</a></sub></sup><a name="coalton-iterator-unwrapped!-value"></a>
+#### <a href="#coalton-iterator-unwrapped!-value"><code>(UNWRAPPED! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L409-L417">src</a></sub></sup><a name="coalton-iterator-unwrapped!-value"></a>
 <code>&forall; (:WRAPPER (Type &rarr; Type)) :ELT. <a href="#coalton-classes-unwrappable-class">Unwrappable</a> :WRAPPER &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> (:WRAPPER :ELT) &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 
 ***
 
-#### <a href="#coalton-iterator-up-through-value"><code>(UP-THROUGH LIMIT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L186-L188">src</a></sub></sup><a name="coalton-iterator-up-through-value"></a>
+#### <a href="#coalton-iterator-up-through-value"><code>(UP-THROUGH LIMIT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L185-L187">src</a></sub></sup><a name="coalton-iterator-up-through-value"></a>
 <code>&forall; :NUM. (<a href="#coalton-classes-num-class">Num</a> :NUM) (<a href="#coalton-classes-ord-class">Ord</a> :NUM) &rArr; :NUM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM</code>
 
 An iterator which begins at zero and counts up through and including LIMIT.
@@ -6071,7 +6070,7 @@ An iterator which begins at zero and counts up through and including LIMIT.
 
 ***
 
-#### <a href="#coalton-iterator-up-to-value"><code>(UP-TO LIMIT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L181-L183">src</a></sub></sup><a name="coalton-iterator-up-to-value"></a>
+#### <a href="#coalton-iterator-up-to-value"><code>(UP-TO LIMIT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L180-L182">src</a></sub></sup><a name="coalton-iterator-up-to-value"></a>
 <code>&forall; :NUM. (<a href="#coalton-classes-num-class">Num</a> :NUM) (<a href="#coalton-classes-ord-class">Ord</a> :NUM) &rArr; :NUM &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :NUM</code>
 
 An iterator which begins at zero and counts up to, but not including, LIMIT.
@@ -6080,13 +6079,13 @@ An iterator which begins at zero and counts up to, but not including, LIMIT.
 
 ***
 
-#### <a href="#coalton-iterator-with-size-value"><code>(WITH-SIZE F SIZE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L93-L94">src</a></sub></sup><a name="coalton-iterator-with-size-value"></a>
+#### <a href="#coalton-iterator-with-size-value"><code>(WITH-SIZE F SIZE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L92-L93">src</a></sub></sup><a name="coalton-iterator-with-size-value"></a>
 <code>&forall; :ELT. (Void &rarr; <a href="#coalton-optional-type">Optional</a> :ELT) * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 
 ***
 
-#### <a href="#coalton-iterator-zip!-value"><code>(ZIP! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L350-L352">src</a></sub></sup><a name="coalton-iterator-zip!-value"></a>
+#### <a href="#coalton-iterator-zip!-value"><code>(ZIP! LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L349-L351">src</a></sub></sup><a name="coalton-iterator-zip!-value"></a>
 <code>&forall; :LEFT :RIGHT. <a href="#coalton-iterator-iterator-type">Iterator</a> :LEFT * <a href="#coalton-iterator-iterator-type">Iterator</a> :RIGHT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:LEFT :RIGHT]</code>
 
 Return an iterator of tuples contining elements from two iterators.
@@ -6095,7 +6094,7 @@ Return an iterator of tuples contining elements from two iterators.
 
 ***
 
-#### <a href="#coalton-iterator-zip-with!-value"><code>(ZIP-WITH! F LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L336-L347">src</a></sub></sup><a name="coalton-iterator-zip-with!-value"></a>
+#### <a href="#coalton-iterator-zip-with!-value"><code>(ZIP-WITH! F LEFT RIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L335-L346">src</a></sub></sup><a name="coalton-iterator-zip-with!-value"></a>
 <code>&forall; :LEFT :RIGHT :OUT. (:LEFT * :RIGHT &rarr; :OUT) * <a href="#coalton-iterator-iterator-type">Iterator</a> :LEFT * <a href="#coalton-iterator-iterator-type">Iterator</a> :RIGHT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :OUT</code>
 
 Return an iterator of elements from LEFT and RIGHT which terminates as soon as either LEFT or RIGHT does.
@@ -6104,7 +6103,7 @@ Return an iterator of elements from LEFT and RIGHT which terminates as soon as e
 
 ***
 
-#### <a href="#coalton-iterator-empty-value"><code>EMPTY</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L135-L137">src</a></sub></sup><a name="coalton-iterator-empty-value"></a>
+#### <a href="#coalton-iterator-empty-value"><code>EMPTY</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/iterator.ct#L134-L136">src</a></sub></sup><a name="coalton-iterator-empty-value"></a>
 <code>&forall; :ANY. <a href="#coalton-iterator-iterator-type">Iterator</a> :ANY</code>
 
 Yields nothing; stops immediately
@@ -6120,11 +6119,13 @@ Fixed-size one-dimensional Common Lisp arrays for interop and efficient storage.
 
 ### Types
 
-#### <a href="#coalton-lisparray-lisparray-type"><code>LispArray</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L33-L38">src</a></sub></sup><a name="coalton-lisparray-lisparray-type"></a>
+#### <a href="#coalton-lisparray-lisparray-type"><code>LispArray</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L35-L42">src</a></sub></sup><a name="coalton-lisparray-lisparray-type"></a>
 
 A one-dimensional, non-resizable array of elements.
 
 These arrays are represented as possibly specialized `(cl:simple-array <type> (cl:*))` and are meant to be used as a tool either to interface with Lisp code or to implement efficient data structures. One should consult `Vector` or `Seq` for more general sequential data structure needs.
+
+`into-iter` reads elements in index order as they are requested. `collect!` builds a fresh array and requires a `RuntimeRepr` instance for the element type.
 
 Whether or not the arrays are specialized depends on the underlying Lisp implementation. Consult `cl:upgraded-array-element-type` to determine whether `LispArray` may get specialized.
 
@@ -6134,7 +6135,9 @@ Whether or not the arrays are specialized depends on the underlying Lisp impleme
 - <code><a href="#coalton-classes-eq-class">Eq</a> :T &rArr; <a href="#coalton-classes-eq-class">Eq</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T)</code>
 - <code><a href="#coalton-classes-foldable-class">Foldable</a> <a href="#coalton-lisparray-lisparray-type">LispArray</a></code>
 - <code><a href="#coalton-classes-into-class">Into</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) (<a href="#coalton-list-type">List</a> :T)</code>
+- <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) :T</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-classes-fromitemizedcollection-class">FromItemizedCollection</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) :T (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T)</code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-iterator-fromiterator-class">FromIterator</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) :T</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-classes-into-class">Into</a> (<a href="#coalton-list-type">List</a> :T) (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-classes-iso-class">Iso</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) (<a href="#coalton-list-type">List</a> :T)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-randomaccess-randomaccess-class">RandomAccess</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :T) :T</code>
@@ -6149,7 +6152,7 @@ Whether or not the arrays are specialized depends on the underlying Lisp impleme
 
 ### Values
 
-#### <a href="#coalton-lisparray-aref-value"><code>(AREF V I)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L79-L82">src</a></sub></sup><a name="coalton-lisparray-aref-value"></a>
+#### <a href="#coalton-lisparray-aref-value"><code>(AREF V I)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L83-L86">src</a></sub></sup><a name="coalton-lisparray-aref-value"></a>
 <code>&forall; :T. <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T * <a href="#coalton-ufix-type">UFix</a> &rarr; :T</code>
 
 Read the `i`th value of the `LispArray` `v`.
@@ -6158,7 +6161,7 @@ Read the `i`th value of the `LispArray` `v`.
 
 ***
 
-#### <a href="#coalton-lisparray-copy-value"><code>(COPY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L95-L98">src</a></sub></sup><a name="coalton-lisparray-copy-value"></a>
+#### <a href="#coalton-lisparray-copy-value"><code>(COPY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L99-L102">src</a></sub></sup><a name="coalton-lisparray-copy-value"></a>
 <code>&forall; :T. <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T &rarr; <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T</code>
 
 Make a deep copy of the `LispArray` `v`.
@@ -6167,7 +6170,7 @@ Make a deep copy of the `LispArray` `v`.
 
 ***
 
-#### <a href="#coalton-lisparray-length-value"><code>(LENGTH V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L72-L75">src</a></sub></sup><a name="coalton-lisparray-length-value"></a>
+#### <a href="#coalton-lisparray-length-value"><code>(LENGTH V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L76-L79">src</a></sub></sup><a name="coalton-lisparray-length-value"></a>
 <code>&forall; :T. <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Return the length of the `LispArray` `v`.
@@ -6176,7 +6179,7 @@ Return the length of the `LispArray` `v`.
 
 ***
 
-#### <a href="#coalton-lisparray-make-value"><code>(MAKE N X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L49-L56">src</a></sub></sup><a name="coalton-lisparray-make-value"></a>
+#### <a href="#coalton-lisparray-make-value"><code>(MAKE N X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L53-L60">src</a></sub></sup><a name="coalton-lisparray-make-value"></a>
 <code>&forall; :T. <a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-ufix-type">UFix</a> * :T &rarr; <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T</code>
 
 Make a new `LispArray` of length `n` initialized to `x`.
@@ -6187,7 +6190,7 @@ If the type of `x` represents a specialized array
 
 ***
 
-#### <a href="#coalton-lisparray-make-uninitialized-value"><code>(MAKE-UNINITIALIZED N)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L61-L68">src</a></sub></sup><a name="coalton-lisparray-make-uninitialized-value"></a>
+#### <a href="#coalton-lisparray-make-uninitialized-value"><code>(MAKE-UNINITIALIZED N)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L65-L72">src</a></sub></sup><a name="coalton-lisparray-make-uninitialized-value"></a>
 <code>&forall; :T. <a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> :T &rArr; <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T</code>
 
 Make a new LispArray of length `n` that can store elements of type `:t`.
@@ -6199,7 +6202,7 @@ WARNING: The consequences are undefined if an uninitialized element is read befo
 
 ***
 
-#### <a href="#coalton-lisparray-set!-value"><code>(SET! V I X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L86-L91">src</a></sub></sup><a name="coalton-lisparray-set!-value"></a>
+#### <a href="#coalton-lisparray-set!-value"><code>(SET! V I X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/lisparray.ct#L90-L95">src</a></sub></sup><a name="coalton-lisparray-set!-value"></a>
 <code>&forall; :T. <a href="#coalton-lisparray-lisparray-type">LispArray</a> :T * <a href="#coalton-ufix-type">UFix</a> * :T &rarr; Void</code>
 
 Set the `i`th value of the `LispArray` `v` to `x`.
@@ -6233,10 +6236,10 @@ Returns `True` if at least one element in `xs` matches `f?`.
 
 ***
 
-#### <a href="#coalton-list-append-value"><code>(APPEND XS YS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L340-L342">src</a></sub></sup><a name="coalton-list-append-value"></a>
+#### <a href="#coalton-list-append-value"><code>(APPEND XS YS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L339-L342">src</a></sub></sup><a name="coalton-list-append-value"></a>
 <code>&forall; :A. <a href="#coalton-list-type">List</a> :A * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-list-type">List</a> :A</code>
 
-Appends two lists together and returns a new list.
+Append `ys` to `xs`, copying the spine of `xs` and sharing `ys`.
 
 
 
@@ -6338,7 +6341,7 @@ Returns a list with the first N elements removed.
 
 ***
 
-#### <a href="#coalton-list-elemindex-value"><code>(ELEMINDEX X XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L300-L301">src</a></sub></sup><a name="coalton-list-elemindex-value"></a>
+#### <a href="#coalton-list-elemindex-value"><code>(ELEMINDEX X XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L299-L300">src</a></sub></sup><a name="coalton-list-elemindex-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-eq-class">Eq</a> :A &rArr; :A * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 
@@ -6359,7 +6362,7 @@ Break a list into a list of equivalence classes according to an equivalence rela
 
 ***
 
-#### <a href="#coalton-list-filter-value"><code>(FILTER F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L253-L262">src</a></sub></sup><a name="coalton-list-filter-value"></a>
+#### <a href="#coalton-list-filter-value"><code>(FILTER F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L252-L261">src</a></sub></sup><a name="coalton-list-filter-value"></a>
 <code>&forall; :A. (:A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-list-type">List</a> :A</code>
 
 Returns a new list containing every element of XS that matches the predicate function F in the same order.
@@ -6368,7 +6371,7 @@ Returns a new list containing every element of XS that matches the predicate fun
 
 ***
 
-#### <a href="#coalton-list-find-value"><code>(FIND F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L243-L250">src</a></sub></sup><a name="coalton-list-find-value"></a>
+#### <a href="#coalton-list-find-value"><code>(FIND F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L243-L249">src</a></sub></sup><a name="coalton-list-find-value"></a>
 <code>&forall; :A. (:A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Returns the first element in a list matching the predicate function F.
@@ -6377,7 +6380,7 @@ Returns the first element in a list matching the predicate function F.
 
 ***
 
-#### <a href="#coalton-list-findindex-value"><code>(FINDINDEX F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L304-L313">src</a></sub></sup><a name="coalton-list-findindex-value"></a>
+#### <a href="#coalton-list-findindex-value"><code>(FINDINDEX F XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L303-L312">src</a></sub></sup><a name="coalton-list-findindex-value"></a>
 <code>&forall; :A. (:A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 Returns the index of the first element matching the predicate function F.
@@ -6395,7 +6398,7 @@ Returns the first element of a list.
 
 ***
 
-#### <a href="#coalton-list-index-value"><code>(INDEX I XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L273-L280">src</a></sub></sup><a name="coalton-list-index-value"></a>
+#### <a href="#coalton-list-index-value"><code>(INDEX I XS)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L272-L279">src</a></sub></sup><a name="coalton-list-index-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Returns the Ith element of a list.
@@ -6480,7 +6483,7 @@ Returns the last element of a list.
 
 ***
 
-#### <a href="#coalton-list-length-value"><code>(LENGTH L)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L265-L270">src</a></sub></sup><a name="coalton-list-length-value"></a>
+#### <a href="#coalton-list-length-value"><code>(LENGTH L)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L264-L269">src</a></sub></sup><a name="coalton-list-length-value"></a>
 <code>&forall; :A. <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Returns the length of a list.
@@ -6525,7 +6528,7 @@ Returns a least element of a list, or `None`.
 
 ***
 
-#### <a href="#coalton-list-nth-value"><code>(NTH N L)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L284-L286">src</a></sub></sup><a name="coalton-list-nth-value"></a>
+#### <a href="#coalton-list-nth-value"><code>(NTH N L)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L283-L285">src</a></sub></sup><a name="coalton-list-nth-value"></a>
 <code>&forall; :T. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :T &rarr; :T</code>
 
 Like INDEX, but errors if the index is not found.
@@ -6534,7 +6537,7 @@ Like INDEX, but errors if the index is not found.
 
 ***
 
-#### <a href="#coalton-list-nth-cdr-value"><code>(NTH-CDR N L)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L289-L296">src</a></sub></sup><a name="coalton-list-nth-cdr-value"></a>
+#### <a href="#coalton-list-nth-cdr-value"><code>(NTH-CDR N L)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L288-L295">src</a></sub></sup><a name="coalton-list-nth-cdr-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-list-type">List</a> :A &rarr; <a href="#coalton-list-type">List</a> :A</code>
 
 Returns the nth-cdr of a list.
@@ -6588,7 +6591,7 @@ Returns the product of `xs`.
 
 ***
 
-#### <a href="#coalton-list-range-value"><code>(RANGE START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L316-L331">src</a></sub></sup><a name="coalton-list-range-value"></a>
+#### <a href="#coalton-list-range-value"><code>(RANGE START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/list.ct#L315-L330">src</a></sub></sup><a name="coalton-list-range-value"></a>
 <code>&forall; :INT. (<a href="#coalton-classes-num-class">Num</a> :INT) (<a href="#coalton-classes-ord-class">Ord</a> :INT) &rArr; :INT * :INT &rarr; <a href="#coalton-list-type">List</a> :INT</code>
 
 Returns a list containing the numbers from START to END inclusive, counting by 1.
@@ -8624,7 +8627,7 @@ Immutable maps ordered by key comparison and iterated in ascending key order.
 
 ### Types
 
-#### <a href="#coalton-ordmap-ordmap-type"><code>OrdMap</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L67-L69">src</a></sub></sup><a name="coalton-ordmap-ordmap-type"></a>
+#### <a href="#coalton-ordmap-ordmap-type"><code>OrdMap</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L68-L70">src</a></sub></sup><a name="coalton-ordmap-ordmap-type"></a>
 
 A binary tree which associates each :KEY with a :VALUE, sorted by `<=>' on the keys and unique by `==' on the keys.
 
@@ -8651,7 +8654,7 @@ A binary tree which associates each :KEY with a :VALUE, sorted by `<=>' on the k
 
 ### Values
 
-#### <a href="#coalton-ordmap-adjoin-value"><code>(ADJOIN MP K V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L126-L131">src</a></sub></sup><a name="coalton-ordmap-adjoin-value"></a>
+#### <a href="#coalton-ordmap-adjoin-value"><code>(ADJOIN MP K V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L133-L138">src</a></sub></sup><a name="coalton-ordmap-adjoin-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY * :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Returns an OrdMap in which the key `k` is associated with `v` added
@@ -8662,7 +8665,7 @@ If `mp` already contains an association with `k`, `mp` is returned as is.
 
 ***
 
-#### <a href="#coalton-ordmap-collect-value"><code>(COLLECT COLL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L201-L210">src</a></sub></sup><a name="coalton-ordmap-collect-value"></a>
+#### <a href="#coalton-ordmap-collect-value"><code>(COLLECT COLL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L208-L217">src</a></sub></sup><a name="coalton-ordmap-collect-value"></a>
 <code>&forall; (:COLLECTION (Type &rarr; Type)) :KEY :VALUE. (<a href="#coalton-classes-ord-class">Ord</a> :KEY) (<a href="#coalton-classes-foldable-class">Foldable</a> :COLLECTION) &rArr; :COLLECTION #[:KEY :VALUE] &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Construct a `OrdMap` containing all the `#[key value]` pairs in `coll`.
@@ -8673,7 +8676,7 @@ If `coll` contains duplicate keys, later values will overwrite earlier values.
 
 ***
 
-#### <a href="#coalton-ordmap-collect!-value"><code>(COLLECT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L189-L198">src</a></sub></sup><a name="coalton-ordmap-collect!-value"></a>
+#### <a href="#coalton-ordmap-collect!-value"><code>(COLLECT! ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L196-L205">src</a></sub></sup><a name="coalton-ordmap-collect!-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE] &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Construct a `OrdMap` containing all the `#[key value]` pairs in `iter`.
@@ -8684,7 +8687,16 @@ If `iter` contains duplicate keys, later values will overwrite earlier values.
 
 ***
 
-#### <a href="#coalton-ordmap-difference-value"><code>(DIFFERENCE A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L293-L297">src</a></sub></sup><a name="coalton-ordmap-difference-value"></a>
+#### <a href="#coalton-ordmap-count-value"><code>(COUNT (%MAP TREE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L86-L88">src</a></sub></sup><a name="coalton-ordmap-count-value"></a>
+<code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-integer-type">Integer</a></code>
+
+Return the number of keys in the map in constant time.
+
+
+
+***
+
+#### <a href="#coalton-ordmap-difference-value"><code>(DIFFERENCE A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L300-L304">src</a></sub></sup><a name="coalton-ordmap-difference-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Returns an OrdMap that contains mappings in `a` but not in `b`.
@@ -8693,7 +8705,7 @@ Returns an OrdMap that contains mappings in `a` but not in `b`.
 
 ***
 
-#### <a href="#coalton-ordmap-empty?-value"><code>(EMPTY? M)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L78-L81">src</a></sub></sup><a name="coalton-ordmap-empty?-value"></a>
+#### <a href="#coalton-ordmap-empty?-value"><code>(EMPTY? M)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L79-L82">src</a></sub></sup><a name="coalton-ordmap-empty?-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Returns True iff the given OrdMap is empty.
@@ -8702,7 +8714,7 @@ Returns True iff the given OrdMap is empty.
 
 ***
 
-#### <a href="#coalton-ordmap-entries-value"><code>(ENTRIES MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L151-L154">src</a></sub></sup><a name="coalton-ordmap-entries-value"></a>
+#### <a href="#coalton-ordmap-entries-value"><code>(ENTRIES MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L158-L161">src</a></sub></sup><a name="coalton-ordmap-entries-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> #[:KEY :VALUE]</code>
 
 Iterate over the `#[key value]` pairs in MP, sorted by the keys in least-to-greatest order.
@@ -8711,7 +8723,7 @@ Iterate over the `#[key value]` pairs in MP, sorted by the keys in least-to-grea
 
 ***
 
-#### <a href="#coalton-ordmap-insert-value"><code>(INSERT MP K V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L118-L122">src</a></sub></sup><a name="coalton-ordmap-insert-value"></a>
+#### <a href="#coalton-ordmap-insert-value"><code>(INSERT MP K V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L125-L129">src</a></sub></sup><a name="coalton-ordmap-insert-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY * :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Returns an OrdMap in which the key `k` is associated with `v` added
@@ -8721,7 +8733,7 @@ to the `mp`.  If `mp` already contains mapping for `k`, it is replaced.
 
 ***
 
-#### <a href="#coalton-ordmap-intersection-value"><code>(INTERSECTION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L285-L290">src</a></sub></sup><a name="coalton-ordmap-intersection-value"></a>
+#### <a href="#coalton-ordmap-intersection-value"><code>(INTERSECTION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L292-L297">src</a></sub></sup><a name="coalton-ordmap-intersection-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Construct an OrdMap contaning elements whose key appears in both `a` and `b`.
@@ -8731,7 +8743,7 @@ The resulting values are from `a`.
 
 ***
 
-#### <a href="#coalton-ordmap-keys-value"><code>(KEYS MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L161-L164">src</a></sub></sup><a name="coalton-ordmap-keys-value"></a>
+#### <a href="#coalton-ordmap-keys-value"><code>(KEYS MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L168-L171">src</a></sub></sup><a name="coalton-ordmap-keys-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :KEY</code>
 
 Iterate over the keys in MP, sorted least-to-greatest.
@@ -8740,7 +8752,7 @@ Iterate over the keys in MP, sorted least-to-greatest.
 
 ***
 
-#### <a href="#coalton-ordmap-lookup-value"><code>(LOOKUP MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L85-L88">src</a></sub></sup><a name="coalton-ordmap-lookup-value"></a>
+#### <a href="#coalton-ordmap-lookup-value"><code>(LOOKUP MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L92-L95">src</a></sub></sup><a name="coalton-ordmap-lookup-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY &rarr; <a href="#coalton-optional-type">Optional</a> :VALUE</code>
 
 Retrieve the value associated with K in MP, or None if MP does not contain K.
@@ -8749,7 +8761,7 @@ Retrieve the value associated with K in MP, or None if MP does not contain K.
 
 ***
 
-#### <a href="#coalton-ordmap-lookup-neighbors-value"><code>(LOOKUP-NEIGHBORS MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L106-L114">src</a></sub></sup><a name="coalton-ordmap-lookup-neighbors-value"></a>
+#### <a href="#coalton-ordmap-lookup-neighbors-value"><code>(LOOKUP-NEIGHBORS MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L113-L121">src</a></sub></sup><a name="coalton-ordmap-lookup-neighbors-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY &rarr; #[(<a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]) (<a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]) (<a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE])]</code>
 
 Returns elements LO, ON, and HI, such that LO has the closest
@@ -8761,7 +8773,7 @@ Any of these values can be None if there's no such entry.
 
 ***
 
-#### <a href="#coalton-ordmap-max-key-entry-value"><code>(MAX-KEY-ENTRY MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L91-L94">src</a></sub></sup><a name="coalton-ordmap-max-key-entry-value"></a>
+#### <a href="#coalton-ordmap-max-key-entry-value"><code>(MAX-KEY-ENTRY MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L98-L101">src</a></sub></sup><a name="coalton-ordmap-max-key-entry-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]</code>
 
 Returns the entry `#[:key :value]` with the maximum key in the map `mp`. If the map is empty, None is returned.
@@ -8770,7 +8782,7 @@ Returns the entry `#[:key :value]` with the maximum key in the map `mp`. If the 
 
 ***
 
-#### <a href="#coalton-ordmap-min-key-entry-value"><code>(MIN-KEY-ENTRY MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L97-L100">src</a></sub></sup><a name="coalton-ordmap-min-key-entry-value"></a>
+#### <a href="#coalton-ordmap-min-key-entry-value"><code>(MIN-KEY-ENTRY MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L104-L107">src</a></sub></sup><a name="coalton-ordmap-min-key-entry-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> #[:KEY :VALUE]</code>
 
 Returns the entry `#[:key :value]` with the minimum key in the map `mp`. If the map is empty, None is returned.
@@ -8779,7 +8791,7 @@ Returns the entry `#[:key :value]` with the minimum key in the map `mp`. If the 
 
 ***
 
-#### <a href="#coalton-ordmap-remove-value"><code>(REMOVE MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L144-L148">src</a></sub></sup><a name="coalton-ordmap-remove-value"></a>
+#### <a href="#coalton-ordmap-remove-value"><code>(REMOVE MP K)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L151-L155">src</a></sub></sup><a name="coalton-ordmap-remove-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Returns an OrdMap in which the association with key 'k' is removed from
@@ -8789,7 +8801,7 @@ Returns an OrdMap in which the association with key 'k' is removed from
 
 ***
 
-#### <a href="#coalton-ordmap-replace-value"><code>(REPLACE MP K V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L135-L140">src</a></sub></sup><a name="coalton-ordmap-replace-value"></a>
+#### <a href="#coalton-ordmap-replace-value"><code>(REPLACE MP K V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L142-L147">src</a></sub></sup><a name="coalton-ordmap-replace-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY * :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Returns an OrdMap in which the key `k` is associated with `v` replaced
@@ -8800,7 +8812,7 @@ If `mp` doesn't has an association with `k`, `mp` is returned as is.
 
 ***
 
-#### <a href="#coalton-ordmap-union-value"><code>(UNION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L274-L282">src</a></sub></sup><a name="coalton-ordmap-union-value"></a>
+#### <a href="#coalton-ordmap-union-value"><code>(UNION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L281-L289">src</a></sub></sup><a name="coalton-ordmap-union-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Construct an OrdMap containing all the mappings of both A and B.
@@ -8813,7 +8825,7 @@ The operation is associative, but not commutative.
 
 ***
 
-#### <a href="#coalton-ordmap-update-value"><code>(UPDATE MP K F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L245-L270">src</a></sub></sup><a name="coalton-ordmap-update-value"></a>
+#### <a href="#coalton-ordmap-update-value"><code>(UPDATE MP K F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L252-L277">src</a></sub></sup><a name="coalton-ordmap-update-value"></a>
 <code>&forall; :KEY :VALUE :A. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :KEY * (<a href="#coalton-optional-type">Optional</a> :VALUE &rarr; <a href="#coalton-optional-type">Optional</a> :VALUE * :A) &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * :A</code>
 
 Lookup an association with `k` in `mp`.  If there's an entry, call `f`
@@ -8839,7 +8851,7 @@ result, where v' is the previous value associated with k.
 
 ***
 
-#### <a href="#coalton-ordmap-values-iter-value"><code>(VALUES-ITER MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L167-L170">src</a></sub></sup><a name="coalton-ordmap-values-iter-value"></a>
+#### <a href="#coalton-ordmap-values-iter-value"><code>(VALUES-ITER MP)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L174-L177">src</a></sub></sup><a name="coalton-ordmap-values-iter-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :VALUE</code>
 
 Iterate over the values in MP, sorted by their corresponding keys in least-to-greatest order.
@@ -8848,7 +8860,7 @@ Iterate over the values in MP, sorted by their corresponding keys in least-to-gr
 
 ***
 
-#### <a href="#coalton-ordmap-xor-value"><code>(XOR A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L300-L305">src</a></sub></sup><a name="coalton-ordmap-xor-value"></a>
+#### <a href="#coalton-ordmap-xor-value"><code>(XOR A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L307-L312">src</a></sub></sup><a name="coalton-ordmap-xor-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-classes-ord-class">Ord</a> :KEY &rArr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE * <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 Returns an OrdMap that contains mappings either in `a` or in `b`,
@@ -8858,7 +8870,7 @@ but not in both.
 
 ***
 
-#### <a href="#coalton-ordmap-empty-value"><code>EMPTY</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L73-L75">src</a></sub></sup><a name="coalton-ordmap-empty-value"></a>
+#### <a href="#coalton-ordmap-empty-value"><code>EMPTY</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L74-L76">src</a></sub></sup><a name="coalton-ordmap-empty-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE</code>
 
 A OrdMap containing no mappings.
@@ -8871,7 +8883,7 @@ A OrdMap containing no mappings.
 
 ### Types
 
-#### <a href="#coalton-ordtree-ordtree-type"><code>OrdTree</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L43-L60">src</a></sub></sup><a name="coalton-ordtree-ordtree-type"></a>
+#### <a href="#coalton-ordtree-ordtree-type"><code>OrdTree</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L44-L61">src</a></sub></sup><a name="coalton-ordtree-ordtree-type"></a>
 - <code>Empty</code> 
   - exported; an empty tree.
 
@@ -8895,7 +8907,7 @@ A 1-2 brother tree, sorted by `<=>` and unique by `==`.
 
 ### Values
 
-#### <a href="#coalton-ordtree-adjoin-value"><code>(ADJOIN T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L245-L258">src</a></sub></sup><a name="coalton-ordtree-adjoin-value"></a>
+#### <a href="#coalton-ordtree-adjoin-value"><code>(ADJOIN T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L270-L283">src</a></sub></sup><a name="coalton-ordtree-adjoin-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an ordtree that has a new entry `a`.  If `t` already has an entry
@@ -8905,7 +8917,16 @@ which is `==` to `a`, however, the original `t` is returned as is.
 
 ***
 
-#### <a href="#coalton-ordtree-decreasing-order-value"><code>(DECREASING-ORDER TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L429-L444">src</a></sub></sup><a name="coalton-ordtree-decreasing-order-value"></a>
+#### <a href="#coalton-ordtree-count-value"><code>(COUNT TREE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L92-L94">src</a></sub></sup><a name="coalton-ordtree-count-value"></a>
+<code>&forall; :ELT. <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-integer-type">Integer</a></code>
+
+Return the number of distinct elements in `tree` in constant time.
+
+
+
+***
+
+#### <a href="#coalton-ordtree-decreasing-order-value"><code>(DECREASING-ORDER TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L454-L469">src</a></sub></sup><a name="coalton-ordtree-decreasing-order-value"></a>
 <code>&forall; :ELT. <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 Returns an iterator that traverses elements in `tre` in decreasing order.
@@ -8914,7 +8935,7 @@ Returns an iterator that traverses elements in `tre` in decreasing order.
 
 ***
 
-#### <a href="#coalton-ordtree-difference-value"><code>(DIFFERENCE A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L545-L547">src</a></sub></sup><a name="coalton-ordtree-difference-value"></a>
+#### <a href="#coalton-ordtree-difference-value"><code>(DIFFERENCE A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L570-L572">src</a></sub></sup><a name="coalton-ordtree-difference-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an OrdTree that contains elements in `a` but not in `b`.
@@ -8923,13 +8944,13 @@ Returns an OrdTree that contains elements in `a` but not in `b`.
 
 ***
 
-#### <a href="#coalton-ordtree-empty?-value"><code>(EMPTY? T)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L63-L66">src</a></sub></sup><a name="coalton-ordtree-empty?-value"></a>
+#### <a href="#coalton-ordtree-empty?-value"><code>(EMPTY? T)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L64-L67">src</a></sub></sup><a name="coalton-ordtree-empty?-value"></a>
 <code>&forall; :ELT. <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 
 ***
 
-#### <a href="#coalton-ordtree-increasing-order-value"><code>(INCREASING-ORDER TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L410-L426">src</a></sub></sup><a name="coalton-ordtree-increasing-order-value"></a>
+#### <a href="#coalton-ordtree-increasing-order-value"><code>(INCREASING-ORDER TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L435-L451">src</a></sub></sup><a name="coalton-ordtree-increasing-order-value"></a>
 <code>&forall; :ELT. <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :ELT</code>
 
 Returns an iterator that traverses elements in `tre` in increasing order.
@@ -8939,7 +8960,7 @@ This is same as (iter:into-iter tre).
 
 ***
 
-#### <a href="#coalton-ordtree-insert-value"><code>(INSERT T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L227-L241">src</a></sub></sup><a name="coalton-ordtree-insert-value"></a>
+#### <a href="#coalton-ordtree-insert-value"><code>(INSERT T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L252-L266">src</a></sub></sup><a name="coalton-ordtree-insert-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an ordtree that has an new entry `a` added to `t`.  If `t` already
@@ -8950,7 +8971,7 @@ existing entry.
 
 ***
 
-#### <a href="#coalton-ordtree-intersection-value"><code>(INTERSECTION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L533-L542">src</a></sub></sup><a name="coalton-ordtree-intersection-value"></a>
+#### <a href="#coalton-ordtree-intersection-value"><code>(INTERSECTION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L558-L567">src</a></sub></sup><a name="coalton-ordtree-intersection-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an OrdTree that contains elements that appear in both `a` and `b`.
@@ -8960,7 +8981,7 @@ The resulting elements are from `a`.
 
 ***
 
-#### <a href="#coalton-ordtree-lookup-value"><code>(LOOKUP HAYSTACK NEEDLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L103-L105">src</a></sub></sup><a name="coalton-ordtree-lookup-value"></a>
+#### <a href="#coalton-ordtree-lookup-value"><code>(LOOKUP HAYSTACK NEEDLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L128-L130">src</a></sub></sup><a name="coalton-ordtree-lookup-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 If HAYSTACK contains an element `==` to NEEDLE, return it.
@@ -8969,7 +8990,7 @@ If HAYSTACK contains an element `==` to NEEDLE, return it.
 
 ***
 
-#### <a href="#coalton-ordtree-lookup-neighbors-value"><code>(LOOKUP-NEIGHBORS HAYSTACK NEEDLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L489-L495">src</a></sub></sup><a name="coalton-ordtree-lookup-neighbors-value"></a>
+#### <a href="#coalton-ordtree-lookup-neighbors-value"><code>(LOOKUP-NEIGHBORS HAYSTACK NEEDLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L514-L520">src</a></sub></sup><a name="coalton-ordtree-lookup-neighbors-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; #[(<a href="#coalton-optional-type">Optional</a> :ELT) (<a href="#coalton-optional-type">Optional</a> :ELT) (<a href="#coalton-optional-type">Optional</a> :ELT)]</code>
 
 Returns elements LO, ON, and HI, such that LO is the closest
@@ -8982,7 +9003,7 @@ if there's no such element.
 
 ***
 
-#### <a href="#coalton-ordtree-max-element-value"><code>(MAX-ELEMENT TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L454-L456">src</a></sub></sup><a name="coalton-ordtree-max-element-value"></a>
+#### <a href="#coalton-ordtree-max-element-value"><code>(MAX-ELEMENT TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L479-L481">src</a></sub></sup><a name="coalton-ordtree-max-element-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 Returns the maximum element in the tree, or None if the tree is empty.
@@ -8991,7 +9012,7 @@ Returns the maximum element in the tree, or None if the tree is empty.
 
 ***
 
-#### <a href="#coalton-ordtree-min-element-value"><code>(MIN-ELEMENT TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L470-L472">src</a></sub></sup><a name="coalton-ordtree-min-element-value"></a>
+#### <a href="#coalton-ordtree-min-element-value"><code>(MIN-ELEMENT TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L495-L497">src</a></sub></sup><a name="coalton-ordtree-min-element-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT</code>
 
 Returns the minimum element in the tree, or None if the tree is empty.
@@ -9000,7 +9021,7 @@ Returns the minimum element in the tree, or None if the tree is empty.
 
 ***
 
-#### <a href="#coalton-ordtree-remove-value"><code>(REMOVE T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L280-L284">src</a></sub></sup><a name="coalton-ordtree-remove-value"></a>
+#### <a href="#coalton-ordtree-remove-value"><code>(REMOVE T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L305-L309">src</a></sub></sup><a name="coalton-ordtree-remove-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an ordtree that is the same as `t` except that the entry
@@ -9011,7 +9032,7 @@ which is `==` to `a` is removed.  If `t` does not have such an entry,
 
 ***
 
-#### <a href="#coalton-ordtree-replace-value"><code>(REPLACE T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L262-L276">src</a></sub></sup><a name="coalton-ordtree-replace-value"></a>
+#### <a href="#coalton-ordtree-replace-value"><code>(REPLACE T A)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L287-L301">src</a></sub></sup><a name="coalton-ordtree-replace-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an ordtree that has an entry `a` only if `t` already has an
@@ -9022,7 +9043,7 @@ entry which is `==` to `a`.  The original entry is replaced with the given
 
 ***
 
-#### <a href="#coalton-ordtree-transform-elements-value"><code>(TRANSFORM-ELEMENTS F TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L393-L406">src</a></sub></sup><a name="coalton-ordtree-transform-elements-value"></a>
+#### <a href="#coalton-ordtree-transform-elements-value"><code>(TRANSFORM-ELEMENTS F TRE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L418-L431">src</a></sub></sup><a name="coalton-ordtree-transform-elements-value"></a>
 <code>&forall; :A :B. (:A &rarr; :B) * <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :A &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :B</code>
 
 Returns a tree whose element consists of the result of `f` applied to
@@ -9038,7 +9059,7 @@ We do not name this `map` because of this restriction.
 
 ***
 
-#### <a href="#coalton-ordtree-union-value"><code>(UNION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L527-L530">src</a></sub></sup><a name="coalton-ordtree-union-value"></a>
+#### <a href="#coalton-ordtree-union-value"><code>(UNION A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L552-L555">src</a></sub></sup><a name="coalton-ordtree-union-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Returns an OrdTree that contains all the elements from `a` and `b`.
@@ -9048,7 +9069,7 @@ If both OrdTrees has the same (`==`) element, the one from `a` is taken.
 
 ***
 
-#### <a href="#coalton-ordtree-update-value"><code>(UPDATE T A F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L319-L336">src</a></sub></sup><a name="coalton-ordtree-update-value"></a>
+#### <a href="#coalton-ordtree-update-value"><code>(UPDATE T A F)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L344-L361">src</a></sub></sup><a name="coalton-ordtree-update-value"></a>
 <code>&forall; :ELT :A. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :ELT * (<a href="#coalton-optional-type">Optional</a> :ELT &rarr; <a href="#coalton-optional-type">Optional</a> :ELT * :A) &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * :A</code>
 
 Generic update.  Look for the element `a` in `t`.  If there's an entry,
@@ -9072,7 +9093,7 @@ carries extra info, though; see OrdMap implementation.
 
 ***
 
-#### <a href="#coalton-ordtree-xor-value"><code>(XOR A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L550-L562">src</a></sub></sup><a name="coalton-ordtree-xor-value"></a>
+#### <a href="#coalton-ordtree-xor-value"><code>(XOR A B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordtree.ct#L575-L587">src</a></sub></sup><a name="coalton-ordtree-xor-value"></a>
 <code>&forall; :ELT. <a href="#coalton-classes-ord-class">Ord</a> :ELT &rArr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT * <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT &rarr; <a href="#coalton-ordtree-ordtree-type">OrdTree</a> :ELT</code>
 
 Rdturns an OrdTree that contains elements either in `a` or in `b`,
@@ -9089,9 +9110,12 @@ Mutable FIFO queues with efficient insertion at the back and removal from the fr
 
 ### Types
 
-#### <a href="#coalton-queue-queue-type"><code>Queue</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L54-L55">src</a></sub></sup><a name="coalton-queue-queue-type"></a>
+#### <a href="#coalton-queue-queue-type"><code>Queue</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L54-L58">src</a></sub></sup><a name="coalton-queue-queue-type"></a>
 
 Unbounded FIFO queue implemented with a linked list.
+
+`into-iter` visits the items present when the iterator was created, in
+FIFO order, without removing them. Use `items!` to drain the queue instead.
 
 <details>
 <summary>Instances</summary>
@@ -9116,7 +9140,7 @@ Unbounded FIFO queue implemented with a linked list.
 
 ### Values
 
-#### <a href="#coalton-queue-append-value"><code>(APPEND Q1 Q2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L184-L189">src</a></sub></sup><a name="coalton-queue-append-value"></a>
+#### <a href="#coalton-queue-append-value"><code>(APPEND Q1 Q2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L192-L197">src</a></sub></sup><a name="coalton-queue-append-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A * <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-queue-queue-type">Queue</a> :A</code>
 
 Create a new queue containing the elements of `q1` followed by the elements of `q2`.
@@ -9125,7 +9149,7 @@ Create a new queue containing the elements of `q1` followed by the elements of `
 
 ***
 
-#### <a href="#coalton-queue-clear!-value"><code>(CLEAR! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L99-L106">src</a></sub></sup><a name="coalton-queue-clear!-value"></a>
+#### <a href="#coalton-queue-clear!-value"><code>(CLEAR! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L104-L111">src</a></sub></sup><a name="coalton-queue-clear!-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; Void</code>
 
 Clear all elements from `q`.
@@ -9134,7 +9158,7 @@ Clear all elements from `q`.
 
 ***
 
-#### <a href="#coalton-queue-copy-value"><code>(COPY Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L79-L95">src</a></sub></sup><a name="coalton-queue-copy-value"></a>
+#### <a href="#coalton-queue-copy-value"><code>(COPY Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L82-L100">src</a></sub></sup><a name="coalton-queue-copy-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-queue-queue-type">Queue</a> :A</code>
 
 Return a new queue containing the same elements as `q`.
@@ -9143,7 +9167,7 @@ Return a new queue containing the same elements as `q`.
 
 ***
 
-#### <a href="#coalton-queue-empty?-value"><code>(EMPTY? Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L73-L76">src</a></sub></sup><a name="coalton-queue-empty?-value"></a>
+#### <a href="#coalton-queue-empty?-value"><code>(EMPTY? Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L76-L79">src</a></sub></sup><a name="coalton-queue-empty?-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is `q` empty?
@@ -9152,7 +9176,7 @@ Is `q` empty?
 
 ***
 
-#### <a href="#coalton-queue-extend!-value"><code>(EXTEND! Q ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L192-L198">src</a></sub></sup><a name="coalton-queue-extend!-value"></a>
+#### <a href="#coalton-queue-extend!-value"><code>(EXTEND! Q ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L200-L206">src</a></sub></sup><a name="coalton-queue-extend!-value"></a>
 <code>&forall; :ELT :CONTAINER. <a href="#coalton-iterator-intoiterator-class">IntoIterator</a> :CONTAINER :ELT &rArr; <a href="#coalton-queue-queue-type">Queue</a> :ELT * :CONTAINER &rarr; Void</code>
 
 Push every element in `iter` to the end of `q`.
@@ -9161,7 +9185,7 @@ Push every element in `iter` to the end of `q`.
 
 ***
 
-#### <a href="#coalton-queue-index-value"><code>(INDEX IDX Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L170-L174">src</a></sub></sup><a name="coalton-queue-index-value"></a>
+#### <a href="#coalton-queue-index-value"><code>(INDEX IDX Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L178-L182">src</a></sub></sup><a name="coalton-queue-index-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Return the `idx`th element of `q`.
@@ -9170,7 +9194,7 @@ Return the `idx`th element of `q`.
 
 ***
 
-#### <a href="#coalton-queue-index-unsafe-value"><code>(INDEX-UNSAFE IDX Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L178-L181">src</a></sub></sup><a name="coalton-queue-index-unsafe-value"></a>
+#### <a href="#coalton-queue-index-unsafe-value"><code>(INDEX-UNSAFE IDX Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L186-L189">src</a></sub></sup><a name="coalton-queue-index-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; :A</code>
 
 Return the `idx`th element of `q` without checking if the element exists.
@@ -9179,7 +9203,7 @@ Return the `idx`th element of `q` without checking if the element exists.
 
 ***
 
-#### <a href="#coalton-queue-items!-value"><code>(ITEMS! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L201-L206">src</a></sub></sup><a name="coalton-queue-items!-value"></a>
+#### <a href="#coalton-queue-items!-value"><code>(ITEMS! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L209-L214">src</a></sub></sup><a name="coalton-queue-items!-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> :A</code>
 
 Returns an iterator over the items of `q`, removing items as they are returned.
@@ -9188,7 +9212,7 @@ Returns an iterator over the items of `q`, removing items as they are returned.
 
 ***
 
-#### <a href="#coalton-queue-length-value"><code>(LENGTH Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L66-L69">src</a></sub></sup><a name="coalton-queue-length-value"></a>
+#### <a href="#coalton-queue-length-value"><code>(LENGTH Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L69-L72">src</a></sub></sup><a name="coalton-queue-length-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Returns the length of `q`.
@@ -9197,7 +9221,7 @@ Returns the length of `q`.
 
 ***
 
-#### <a href="#coalton-queue-new-value"><code>(NEW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L59-L62">src</a></sub></sup><a name="coalton-queue-new-value"></a>
+#### <a href="#coalton-queue-new-value"><code>(NEW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L62-L65">src</a></sub></sup><a name="coalton-queue-new-value"></a>
 <code>&forall; :A. Void &rarr; <a href="#coalton-queue-queue-type">Queue</a> :A</code>
 
 Create a new empty queue.
@@ -9206,7 +9230,7 @@ Create a new empty queue.
 
 ***
 
-#### <a href="#coalton-queue-peek-value"><code>(PEEK Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L154-L158">src</a></sub></sup><a name="coalton-queue-peek-value"></a>
+#### <a href="#coalton-queue-peek-value"><code>(PEEK Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L161-L165">src</a></sub></sup><a name="coalton-queue-peek-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Peek at the first item of `q`.
@@ -9215,16 +9239,16 @@ Peek at the first item of `q`.
 
 ***
 
-#### <a href="#coalton-queue-peek-unsafe-value"><code>(PEEK-UNSAFE Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L162-L166">src</a></sub></sup><a name="coalton-queue-peek-unsafe-value"></a>
+#### <a href="#coalton-queue-peek-unsafe-value"><code>(PEEK-UNSAFE Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L169-L174">src</a></sub></sup><a name="coalton-queue-peek-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; :A</code>
 
-Peek at the first item of `q` without checking if the queue is empty.
+Return the first item of `q`. Signal an error if `q` is empty.
 
 
 
 ***
 
-#### <a href="#coalton-queue-pop!-value"><code>(POP! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L136-L140">src</a></sub></sup><a name="coalton-queue-pop!-value"></a>
+#### <a href="#coalton-queue-pop!-value"><code>(POP! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L141-L145">src</a></sub></sup><a name="coalton-queue-pop!-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Remove and return the first item of `q`.
@@ -9233,16 +9257,16 @@ Remove and return the first item of `q`.
 
 ***
 
-#### <a href="#coalton-queue-pop-unsafe!-value"><code>(POP-UNSAFE! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L144-L150">src</a></sub></sup><a name="coalton-queue-pop-unsafe!-value"></a>
+#### <a href="#coalton-queue-pop-unsafe!-value"><code>(POP-UNSAFE! Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L149-L157">src</a></sub></sup><a name="coalton-queue-pop-unsafe!-value"></a>
 <code>&forall; :A. <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; :A</code>
 
-Remove and return the first item of `q` without checking if the queue is empty.
+Remove and return the first item of `q`. Signal an error if `q` is empty.
 
 
 
 ***
 
-#### <a href="#coalton-queue-push!-value"><code>(PUSH! ITEM Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L109-L132">src</a></sub></sup><a name="coalton-queue-push!-value"></a>
+#### <a href="#coalton-queue-push!-value"><code>(PUSH! ITEM Q)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/queue.ct#L114-L137">src</a></sub></sup><a name="coalton-queue-push!-value"></a>
 <code>&forall; :A. :A * <a href="#coalton-queue-queue-type">Queue</a> :A &rarr; Void</code>
 
 Push `item` onto the end of `q`.
@@ -10537,7 +10561,7 @@ Methods:
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-seq-seq-type">Seq</a> :A)</code>
 - <code>(<a href="#coalton-show-show-class">Show</a> :KEY) (<a href="#coalton-show-show-class">Show</a> :VALUE) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-queue-queue-type">Queue</a> :A)</code>
-- <code>(<a href="#coalton-classes-hash-class">Hash</a> :K) (<a href="#coalton-show-show-class">Show</a> :K) (<a href="#coalton-show-show-class">Show</a> :V) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
+- <code>(<a href="#coalton-show-show-class">Show</a> :K) (<a href="#coalton-show-show-class">Show</a> :V) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashmap-hashmap-type">HashMap</a> :K :V)</code>
 - <code>(<a href="#coalton-show-show-class">Show</a> :KEY) (<a href="#coalton-show-show-class">Show</a> :VALUE) &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-hashtable-hashtable-type">HashTable</a> :KEY :VALUE)</code>
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-lisparray-lisparray-type">LispArray</a> :A)</code>
@@ -10628,7 +10652,12 @@ Show each of the items `items` sequentially.
 
 ### Types
 
-#### <a href="#coalton-slice-slice-type"><code>Slice</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L37-L37">src</a></sub></sup><a name="coalton-slice-slice-type"></a>
+#### <a href="#coalton-slice-slice-type"><code>Slice</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L34-L38">src</a></sub></sup><a name="coalton-slice-slice-type"></a>
+
+A live window into a vector. Writes are visible through both views.
+Shrinking the vector hides positions past its length. Growing it can make
+those positions visible again, but never extends the original window.
+
 <details>
 <summary>Instances</summary>
 
@@ -10640,7 +10669,7 @@ Show each of the items `items` sequentially.
 - <code><a href="#coalton-iterator-intoiterator-class">IntoIterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A) :A</code>
 - <code><a href="#coalton-classes-iso-class">Iso</a> (<a href="#coalton-slice-slice-type">Slice</a> :A) (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-slice-slice-type">Slice</a> :0)</code>
-- <code><a href="#coalton-slice-sliceable-class">Sliceable</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
+- <code><a href="#coalton-slice-sliceable-class">Sliceable</a> <a href="#coalton-slice-slice-type">Slice</a></code>
 
 </details>
 
@@ -10650,7 +10679,7 @@ Show each of the items `items` sequentially.
 
 ### Values
 
-#### <a href="#coalton-slice-index-value"><code>(INDEX IDX S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L88-L92">src</a></sub></sup><a name="coalton-slice-index-value"></a>
+#### <a href="#coalton-slice-index-value"><code>(INDEX IDX S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L84-L88">src</a></sub></sup><a name="coalton-slice-index-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-slice-slice-type">Slice</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Lookup the element at `index` in `s`.
@@ -10659,61 +10688,62 @@ Lookup the element at `index` in `s`.
 
 ***
 
-#### <a href="#coalton-slice-index-unsafe-value"><code>(INDEX-UNSAFE IDX S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L96-L99">src</a></sub></sup><a name="coalton-slice-index-unsafe-value"></a>
+#### <a href="#coalton-slice-index-unsafe-value"><code>(INDEX-UNSAFE IDX (%SLICE V START _))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L92-L94">src</a></sub></sup><a name="coalton-slice-index-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-slice-slice-type">Slice</a> :A &rarr; :A</code>
 
-Lookup the element at `index` in `s` without bounds checking.
+Read `idx` without checking that it is within the current slice length.
 
 
 
 ***
 
-#### <a href="#coalton-slice-iter-chunked-value"><code>(ITER-CHUNKED SIZE S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L119-L144">src</a></sub></sup><a name="coalton-slice-iter-chunked-value"></a>
-<code>&forall; (:B (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> (:B :A) &rArr; <a href="#coalton-ufix-type">UFix</a> * :B :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
+#### <a href="#coalton-slice-iter-chunked-value"><code>(ITER-CHUNKED SIZE S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L124-L126">src</a></sub></sup><a name="coalton-slice-iter-chunked-value"></a>
+<code>&forall; (:S (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> :S &rArr; <a href="#coalton-ufix-type">UFix</a> * :S :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
 
-Divide `s` into a series of slices of length `size`. Will return a final shorter slice if `s` does not divide evenly.
-
-
-
-***
-
-#### <a href="#coalton-slice-iter-chunked-exact-value"><code>(ITER-CHUNKED-EXACT SIZE S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L147-L159">src</a></sub></sup><a name="coalton-slice-iter-chunked-exact-value"></a>
-<code>&forall; (:B (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> (:B :A) &rArr; <a href="#coalton-ufix-type">UFix</a> * :B :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
-
-Divide `s` into a series of slices of length `size`. Will skip trailing elements if `s` does not divide evenly.
+Yield chunks of positive length `size`, including a shorter final chunk.
 
 
 
 ***
 
-#### <a href="#coalton-slice-iter-sliding-value"><code>(ITER-SLIDING SIZE S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L102-L116">src</a></sub></sup><a name="coalton-slice-iter-sliding-value"></a>
-<code>&forall; (:B (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> (:B :A) &rArr; <a href="#coalton-ufix-type">UFix</a> * :B :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
+#### <a href="#coalton-slice-iter-chunked-exact-value"><code>(ITER-CHUNKED-EXACT SIZE S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L129-L131">src</a></sub></sup><a name="coalton-slice-iter-chunked-exact-value"></a>
+<code>&forall; (:S (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> :S &rArr; <a href="#coalton-ufix-type">UFix</a> * :S :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
 
-Returns an iterator that yields a series of overlapping slices of length `size`.
+Yield chunks of positive length `size`, skipping a shorter final chunk.
 
 
 
 ***
 
-#### <a href="#coalton-slice-length-value"><code>(LENGTH S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L72-L75">src</a></sub></sup><a name="coalton-slice-length-value"></a>
+#### <a href="#coalton-slice-iter-sliding-value"><code>(ITER-SLIDING SIZE S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L119-L121">src</a></sub></sup><a name="coalton-slice-iter-sliding-value"></a>
+<code>&forall; (:S (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> :S &rArr; <a href="#coalton-ufix-type">UFix</a> * :S :A &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> (<a href="#coalton-slice-slice-type">Slice</a> :A)</code>
+
+Yield overlapping windows of positive length `size`.
+
+
+
+***
+
+#### <a href="#coalton-slice-length-value"><code>(LENGTH S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L68-L71">src</a></sub></sup><a name="coalton-slice-length-value"></a>
 <code>&forall; :A. <a href="#coalton-slice-slice-type">Slice</a> :A &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
-Returns the length of `s`.
+Return the number of currently visible elements of `s`.
 
 
 
 ***
 
-#### <a href="#coalton-slice-new-value"><code>(NEW START LEN V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L51-L68">src</a></sub></sup><a name="coalton-slice-new-value"></a>
-<code>&forall; (:B (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> (:B :A) &rArr; <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * :B :A &rarr; <a href="#coalton-slice-slice-type">Slice</a> :A</code>
+#### <a href="#coalton-slice-new-value"><code>(NEW START LEN SOURCE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L56-L64">src</a></sub></sup><a name="coalton-slice-new-value"></a>
+<code>&forall; (:S (Type &rarr; Type)) :A. <a href="#coalton-slice-sliceable-class">Sliceable</a> :S &rArr; <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> * :S :A &rarr; <a href="#coalton-slice-slice-type">Slice</a> :A</code>
 
-Create a new slice backed by `v` starting at index `start` and continuing for `len` elements.
+View `len` elements of `source` starting at `start`. The range must be
+in bounds. An empty range may start at the end of the source.
 
 
 
 ***
 
-#### <a href="#coalton-slice-set!-value"><code>(SET! IDX ITEM S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L79-L84">src</a></sub></sup><a name="coalton-slice-set!-value"></a>
+#### <a href="#coalton-slice-set!-value"><code>(SET! IDX ITEM S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L75-L80">src</a></sub></sup><a name="coalton-slice-set!-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * :A * <a href="#coalton-slice-slice-type">Slice</a> :A &rarr; Void</code>
 
 Set the element at index `idx` in `s` to `item`.
@@ -10726,7 +10756,7 @@ Set the element at index `idx` in `s` to `item`.
 
 ### Values
 
-#### <a href="#coalton-string-chars-value"><code>(CHARS STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L158-L169">src</a></sub></sup><a name="coalton-string-chars-value"></a>
+#### <a href="#coalton-string-chars-value"><code>(CHARS STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L159-L170">src</a></sub></sup><a name="coalton-string-chars-value"></a>
 <code><a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-iterator-iterator-type">Iterator</a> <a href="#coalton-char-type">Char</a></code>
 
 Returns an iterator over the characters in `str`.
@@ -10744,7 +10774,7 @@ Concatenate STR1 and STR2 together, returning a new string.
 
 ***
 
-#### <a href="#coalton-string-downcase-value"><code>(DOWNCASE STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L180-L183">src</a></sub></sup><a name="coalton-string-downcase-value"></a>
+#### <a href="#coalton-string-downcase-value"><code>(DOWNCASE STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L181-L184">src</a></sub></sup><a name="coalton-string-downcase-value"></a>
 <code><a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-string-type">String</a></code>
 
 Returns a new string with lowercase characters.
@@ -10762,7 +10792,7 @@ The length of a string STR.
 
 ***
 
-#### <a href="#coalton-string-parse-int-value"><code>(PARSE-INT STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L117-L123">src</a></sub></sup><a name="coalton-string-parse-int-value"></a>
+#### <a href="#coalton-string-parse-int-value"><code>(PARSE-INT STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L118-L124">src</a></sub></sup><a name="coalton-string-parse-int-value"></a>
 <code><a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-integer-type">Integer</a></code>
 
 Parse the integer in string `str`.
@@ -10771,7 +10801,7 @@ Parse the integer in string `str`.
 
 ***
 
-#### <a href="#coalton-string-ref-value"><code>(REF STR IDX)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L134-L138">src</a></sub></sup><a name="coalton-string-ref-value"></a>
+#### <a href="#coalton-string-ref-value"><code>(REF STR IDX)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L135-L139">src</a></sub></sup><a name="coalton-string-ref-value"></a>
 <code><a href="#coalton-string-type">String</a> * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-char-type">Char</a></code>
 
 Return the `idx`th character of `str`.
@@ -10780,7 +10810,7 @@ Return the `idx`th character of `str`.
 
 ***
 
-#### <a href="#coalton-string-ref-unchecked-value"><code>(REF-UNCHECKED STR IDX)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L127-L130">src</a></sub></sup><a name="coalton-string-ref-unchecked-value"></a>
+#### <a href="#coalton-string-ref-unchecked-value"><code>(REF-UNCHECKED STR IDX)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L128-L131">src</a></sub></sup><a name="coalton-string-ref-unchecked-value"></a>
 <code><a href="#coalton-string-type">String</a> * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-char-type">Char</a></code>
 
 Return the `idx`th character of `str`. This function is partial.
@@ -10826,11 +10856,10 @@ does not have that suffix.
 
 ***
 
-#### <a href="#coalton-string-strip-suffix-value"><code>(STRIP-SUFFIX SUFFIX STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L106-L114">src</a></sub></sup><a name="coalton-string-strip-suffix-value"></a>
+#### <a href="#coalton-string-strip-suffix-value"><code>(STRIP-SUFFIX SUFFIX STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L106-L115">src</a></sub></sup><a name="coalton-string-strip-suffix-value"></a>
 <code><a href="#coalton-string-type">String</a> * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-string-type">String</a></code>
 
-Returns a string without a give suffix, or `None` if the string
-does not have that suffix.
+Return `str` without `suffix`, or `None` if it does not end in `suffix`.
 
 
 
@@ -10845,7 +10874,7 @@ Compute a substring of a string bounded by given indices.
 
 ***
 
-#### <a href="#coalton-string-substring-index-value"><code>(SUBSTRING-INDEX SMALL BIG)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L141-L146">src</a></sub></sup><a name="coalton-string-substring-index-value"></a>
+#### <a href="#coalton-string-substring-index-value"><code>(SUBSTRING-INDEX SMALL BIG)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L142-L147">src</a></sub></sup><a name="coalton-string-substring-index-value"></a>
 <code><a href="#coalton-string-type">String</a> * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 If the first argument appears as a substring within the second argument, return the starting index into the second argument.
@@ -10854,7 +10883,7 @@ If the first argument appears as a substring within the second argument, return 
 
 ***
 
-#### <a href="#coalton-string-substring?-value"><code>(SUBSTRING? SMALL BIG)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L150-L155">src</a></sub></sup><a name="coalton-string-substring?-value"></a>
+#### <a href="#coalton-string-substring?-value"><code>(SUBSTRING? SMALL BIG)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L151-L156">src</a></sub></sup><a name="coalton-string-substring?-value"></a>
 <code><a href="#coalton-string-type">String</a> * <a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Return true if the first argument appears as a substring within the second argument.
@@ -10863,7 +10892,7 @@ Return true if the first argument appears as a substring within the second argum
 
 ***
 
-#### <a href="#coalton-string-upcase-value"><code>(UPCASE STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L173-L176">src</a></sub></sup><a name="coalton-string-upcase-value"></a>
+#### <a href="#coalton-string-upcase-value"><code>(UPCASE STR)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/string.ct#L174-L177">src</a></sub></sup><a name="coalton-string-upcase-value"></a>
 <code><a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-string-type">String</a></code>
 
 Returns a new string with uppercase characters.
@@ -12611,7 +12640,11 @@ Resizable mutable vectors with efficient indexed access and amortized end update
 
 ### Types
 
-#### <a href="#coalton-vector-vector-type"><code>Vector</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L64-L64">src</a></sub></sup><a name="coalton-vector-vector-type"></a>
+#### <a href="#coalton-vector-vector-type"><code>Vector</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L64-L66">src</a></sub></sup><a name="coalton-vector-vector-type"></a>
+
+A growable array. Iterators read slots on demand but do not follow
+elements appended beyond the length at iterator creation.
+
 <details>
 <summary>Instances</summary>
 
@@ -12642,7 +12675,7 @@ Resizable mutable vectors with efficient indexed access and amortized end update
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-vector-vector-type">Vector</a> :0)</code>
 - <code><a href="#coalton-classes-semigroup-class">Semigroup</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
 - <code><a href="#coalton-show-show-class">Show</a> :A &rArr; <a href="#coalton-show-show-class">Show</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
-- <code><a href="#coalton-slice-sliceable-class">Sliceable</a> (<a href="#coalton-vector-vector-type">Vector</a> :A)</code>
+- <code><a href="#coalton-slice-sliceable-class">Sliceable</a> <a href="#coalton-vector-vector-type">Vector</a></code>
 
 </details>
 
@@ -12652,7 +12685,7 @@ Resizable mutable vectors with efficient indexed access and amortized end update
 
 ### Values
 
-#### <a href="#coalton-vector-append-value"><code>(APPEND V1 V2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L266-L279">src</a></sub></sup><a name="coalton-vector-append-value"></a>
+#### <a href="#coalton-vector-append-value"><code>(APPEND V1 V2)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L269-L282">src</a></sub></sup><a name="coalton-vector-append-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Create a new vector containing the elements of `v1` followed by the elements of `v2`.
@@ -12661,7 +12694,7 @@ Create a new vector containing the elements of `v1` followed by the elements of 
 
 ***
 
-#### <a href="#coalton-vector-capacity-value"><code>(CAPACITY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L121-L124">src</a></sub></sup><a name="coalton-vector-capacity-value"></a>
+#### <a href="#coalton-vector-capacity-value"><code>(CAPACITY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L123-L126">src</a></sub></sup><a name="coalton-vector-capacity-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Returns the number of elements that `v` can store without resizing.
@@ -12670,7 +12703,7 @@ Returns the number of elements that `v` can store without resizing.
 
 ***
 
-#### <a href="#coalton-vector-clear!-value"><code>(CLEAR! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L174-L176">src</a></sub></sup><a name="coalton-vector-clear!-value"></a>
+#### <a href="#coalton-vector-clear!-value"><code>(CLEAR! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L176-L178">src</a></sub></sup><a name="coalton-vector-clear!-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Set the capacity of `v` to `0`.
@@ -12679,7 +12712,7 @@ Set the capacity of `v` to `0`.
 
 ***
 
-#### <a href="#coalton-vector-copy-value"><code>(COPY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L140-L145">src</a></sub></sup><a name="coalton-vector-copy-value"></a>
+#### <a href="#coalton-vector-copy-value"><code>(COPY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L142-L147">src</a></sub></sup><a name="coalton-vector-copy-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Return a new vector containing the same elements as `v`.
@@ -12688,7 +12721,7 @@ Return a new vector containing the same elements as `v`.
 
 ***
 
-#### <a href="#coalton-vector-empty?-value"><code>(EMPTY? V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L128-L130">src</a></sub></sup><a name="coalton-vector-empty?-value"></a>
+#### <a href="#coalton-vector-empty?-value"><code>(EMPTY? V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L130-L132">src</a></sub></sup><a name="coalton-vector-empty?-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is `v` empty?
@@ -12697,16 +12730,17 @@ Is `v` empty?
 
 ***
 
-#### <a href="#coalton-vector-extend!-value"><code>(EXTEND! VEC ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L333-L352">src</a></sub></sup><a name="coalton-vector-extend!-value"></a>
+#### <a href="#coalton-vector-extend!-value"><code>(EXTEND! VEC ITER)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L336-L357">src</a></sub></sup><a name="coalton-vector-extend!-value"></a>
 <code>&forall; :ELT :CONTAINER. <a href="#coalton-iterator-intoiterator-class">IntoIterator</a> :CONTAINER :ELT &rArr; <a href="#coalton-vector-vector-type">Vector</a> :ELT * :CONTAINER &rarr; Void</code>
 
-Push every element in `iter` to the end of `vec`.
+Push every element in `iter` to the end of `vec`. Extending a vector
+with itself appends its original elements once.
 
 
 
 ***
 
-#### <a href="#coalton-vector-find-elem-value"><code>(FIND-ELEM E V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L251-L263">src</a></sub></sup><a name="coalton-vector-find-elem-value"></a>
+#### <a href="#coalton-vector-find-elem-value"><code>(FIND-ELEM E V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L254-L266">src</a></sub></sup><a name="coalton-vector-find-elem-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-eq-class">Eq</a> :A &rArr; :A * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> <a href="#coalton-ufix-type">UFix</a></code>
 
 Find the index of element `e` in `v`.
@@ -12715,7 +12749,7 @@ Find the index of element `e` in `v`.
 
 ***
 
-#### <a href="#coalton-vector-head-value"><code>(HEAD V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L226-L228">src</a></sub></sup><a name="coalton-vector-head-value"></a>
+#### <a href="#coalton-vector-head-value"><code>(HEAD V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L229-L231">src</a></sub></sup><a name="coalton-vector-head-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Return the first item of `v`.
@@ -12724,7 +12758,7 @@ Return the first item of `v`.
 
 ***
 
-#### <a href="#coalton-vector-head-unsafe-value"><code>(HEAD-UNSAFE V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L232-L234">src</a></sub></sup><a name="coalton-vector-head-unsafe-value"></a>
+#### <a href="#coalton-vector-head-unsafe-value"><code>(HEAD-UNSAFE V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L235-L237">src</a></sub></sup><a name="coalton-vector-head-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; :A</code>
 
 Return the first item of `v` without first checking if `v` is empty.
@@ -12733,7 +12767,7 @@ Return the first item of `v` without first checking if `v` is empty.
 
 ***
 
-#### <a href="#coalton-vector-index-value"><code>(INDEX IDX V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L202-L206">src</a></sub></sup><a name="coalton-vector-index-value"></a>
+#### <a href="#coalton-vector-index-value"><code>(INDEX IDX V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L205-L209">src</a></sub></sup><a name="coalton-vector-index-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Return the `idx`th element of `v`.
@@ -12742,7 +12776,7 @@ Return the `idx`th element of `v`.
 
 ***
 
-#### <a href="#coalton-vector-index-unsafe-value"><code>(INDEX-UNSAFE IDX V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L210-L213">src</a></sub></sup><a name="coalton-vector-index-unsafe-value"></a>
+#### <a href="#coalton-vector-index-unsafe-value"><code>(INDEX-UNSAFE IDX V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L213-L216">src</a></sub></sup><a name="coalton-vector-index-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; :A</code>
 
 Return the `idx`th element of `v` without checking if the element exists.
@@ -12751,7 +12785,7 @@ Return the `idx`th element of `v` without checking if the element exists.
 
 ***
 
-#### <a href="#coalton-vector-last-value"><code>(LAST V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L238-L242">src</a></sub></sup><a name="coalton-vector-last-value"></a>
+#### <a href="#coalton-vector-last-value"><code>(LAST V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L241-L245">src</a></sub></sup><a name="coalton-vector-last-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Return the last element of `v`.
@@ -12760,7 +12794,7 @@ Return the last element of `v`.
 
 ***
 
-#### <a href="#coalton-vector-last-unsafe-value"><code>(LAST-UNSAFE V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L246-L248">src</a></sub></sup><a name="coalton-vector-last-unsafe-value"></a>
+#### <a href="#coalton-vector-last-unsafe-value"><code>(LAST-UNSAFE V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L249-L251">src</a></sub></sup><a name="coalton-vector-last-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; :A</code>
 
 Return the last element of `v` without first checking if `v` is empty.
@@ -12769,7 +12803,7 @@ Return the last element of `v` without first checking if `v` is empty.
 
 ***
 
-#### <a href="#coalton-vector-length-value"><code>(LENGTH V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L100-L103">src</a></sub></sup><a name="coalton-vector-length-value"></a>
+#### <a href="#coalton-vector-length-value"><code>(LENGTH V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L102-L105">src</a></sub></sup><a name="coalton-vector-length-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Returns the length of `v`.
@@ -12778,7 +12812,7 @@ Returns the length of `v`.
 
 ***
 
-#### <a href="#coalton-vector-new-value"><code>(NEW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L68-L70">src</a></sub></sup><a name="coalton-vector-new-value"></a>
+#### <a href="#coalton-vector-new-value"><code>(NEW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L70-L72">src</a></sub></sup><a name="coalton-vector-new-value"></a>
 <code>&forall; :A. Void &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Create a new empty vector
@@ -12787,7 +12821,7 @@ Create a new empty vector
 
 ***
 
-#### <a href="#coalton-vector-pop!-value"><code>(POP! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L187-L191">src</a></sub></sup><a name="coalton-vector-pop!-value"></a>
+#### <a href="#coalton-vector-pop!-value"><code>(POP! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L189-L193">src</a></sub></sup><a name="coalton-vector-pop!-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Remove and return the last item of `v`.
@@ -12796,7 +12830,7 @@ Remove and return the last item of `v`.
 
 ***
 
-#### <a href="#coalton-vector-pop-unsafe!-value"><code>(POP-UNSAFE! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L195-L198">src</a></sub></sup><a name="coalton-vector-pop-unsafe!-value"></a>
+#### <a href="#coalton-vector-pop-unsafe!-value"><code>(POP-UNSAFE! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L197-L201">src</a></sub></sup><a name="coalton-vector-pop-unsafe!-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; :A</code>
 
 Remove and return the last item of `v` without checking if the vector is empty.
@@ -12805,7 +12839,7 @@ Remove and return the last item of `v` without checking if the vector is empty.
 
 ***
 
-#### <a href="#coalton-vector-push!-value"><code>(PUSH! ITEM V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L180-L183">src</a></sub></sup><a name="coalton-vector-push!-value"></a>
+#### <a href="#coalton-vector-push!-value"><code>(PUSH! ITEM V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L182-L185">src</a></sub></sup><a name="coalton-vector-push!-value"></a>
 <code>&forall; :A. :A * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-ufix-type">UFix</a></code>
 
 Append `item` to `v` and resize `v` if necessary, returning the index of the new item.
@@ -12814,7 +12848,7 @@ Append `item` to `v` and resize `v` if necessary, returning the index of the new
 
 ***
 
-#### <a href="#coalton-vector-resect!-value"><code>(RESECT! V START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L160-L170">src</a></sub></sup><a name="coalton-vector-resect!-value"></a>
+#### <a href="#coalton-vector-resect!-value"><code>(RESECT! V START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L162-L172">src</a></sub></sup><a name="coalton-vector-resect!-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A * <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> &rarr; Void</code>
 
 Destructively kills a subsequence in a vector bounded by given indices.
@@ -12826,7 +12860,7 @@ length of `v` are ignored.
 
 ***
 
-#### <a href="#coalton-vector-reverse-value"><code>(REVERSE V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L289-L295">src</a></sub></sup><a name="coalton-vector-reverse-value"></a>
+#### <a href="#coalton-vector-reverse-value"><code>(REVERSE V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L292-L298">src</a></sub></sup><a name="coalton-vector-reverse-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Returns a fresh vector with the elements of vector `v` in reverse order.  The original vector isn't modified.
@@ -12835,7 +12869,7 @@ Returns a fresh vector with the elements of vector `v` in reverse order.  The or
 
 ***
 
-#### <a href="#coalton-vector-reverse!-value"><code>(REVERSE! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L283-L286">src</a></sub></sup><a name="coalton-vector-reverse!-value"></a>
+#### <a href="#coalton-vector-reverse!-value"><code>(REVERSE! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L286-L289">src</a></sub></sup><a name="coalton-vector-reverse!-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Returns a vector with the elements of vector `v` in reverse order.  The original vector may be destroyed to produce the result.
@@ -12844,7 +12878,7 @@ Returns a vector with the elements of vector `v` in reverse order.  The original
 
 ***
 
-#### <a href="#coalton-vector-set!-value"><code>(SET! IDX ITEM V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L217-L222">src</a></sub></sup><a name="coalton-vector-set!-value"></a>
+#### <a href="#coalton-vector-set!-value"><code>(SET! IDX ITEM V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L220-L225">src</a></sub></sup><a name="coalton-vector-set!-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * :A * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Set the `idx`th element of `v` to `item`. This function left intentionally unsafe because it does not have a return value to check.
@@ -12853,7 +12887,7 @@ Set the `idx`th element of `v` to `item`. This function left intentionally unsaf
 
 ***
 
-#### <a href="#coalton-vector-set-capacity!-value"><code>(SET-CAPACITY! NEW-CAPACITY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L148-L156">src</a></sub></sup><a name="coalton-vector-set-capacity!-value"></a>
+#### <a href="#coalton-vector-set-capacity!-value"><code>(SET-CAPACITY! NEW-CAPACITY V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L150-L158">src</a></sub></sup><a name="coalton-vector-set-capacity!-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Set the capacity of `v` to `new-capacity`. Setting the capacity to lower then the length will remove elements from the end.
@@ -12862,7 +12896,7 @@ Set the capacity of `v` to `new-capacity`. Setting the capacity to lower then th
 
 ***
 
-#### <a href="#coalton-vector-singleton-value"><code>(SINGLETON X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L94-L96">src</a></sub></sup><a name="coalton-vector-singleton-value"></a>
+#### <a href="#coalton-vector-singleton-value"><code>(SINGLETON X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L96-L98">src</a></sub></sup><a name="coalton-vector-singleton-value"></a>
 <code>&forall; :A. :A &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Create a new vector with a single element equal to `x`
@@ -12871,7 +12905,7 @@ Create a new vector with a single element equal to `x`
 
 ***
 
-#### <a href="#coalton-vector-singleton?-value"><code>(SINGLETON? V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L134-L136">src</a></sub></sup><a name="coalton-vector-singleton?-value"></a>
+#### <a href="#coalton-vector-singleton?-value"><code>(SINGLETON? V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L136-L138">src</a></sub></sup><a name="coalton-vector-singleton?-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is `v` a singleton?
@@ -12880,7 +12914,7 @@ Is `v` a singleton?
 
 ***
 
-#### <a href="#coalton-vector-sort!-value"><code>(SORT! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L328-L330">src</a></sub></sup><a name="coalton-vector-sort!-value"></a>
+#### <a href="#coalton-vector-sort!-value"><code>(SORT! V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L331-L333">src</a></sub></sup><a name="coalton-vector-sort!-value"></a>
 <code>&forall; :A. <a href="#coalton-classes-ord-class">Ord</a> :A &rArr; <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Sort a vector in-place in ascending order.
@@ -12889,7 +12923,7 @@ Sort a vector in-place in ascending order.
 
 ***
 
-#### <a href="#coalton-vector-sort-by!-value"><code>(SORT-BY! F V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L316-L324">src</a></sub></sup><a name="coalton-vector-sort-by!-value"></a>
+#### <a href="#coalton-vector-sort-by!-value"><code>(SORT-BY! F V)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L319-L327">src</a></sub></sup><a name="coalton-vector-sort-by!-value"></a>
 <code>&forall; :A. (:A * :A &rarr; <a href="#coalton-boolean-type">Boolean</a>) * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; Void</code>
 
 Sort a vector in-place with predicate function `f`.
@@ -12898,7 +12932,7 @@ Sort a vector in-place with predicate function `f`.
 
 ***
 
-#### <a href="#coalton-vector-subseq-value"><code>(SUBSEQ V START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L107-L117">src</a></sub></sup><a name="coalton-vector-subseq-value"></a>
+#### <a href="#coalton-vector-subseq-value"><code>(SUBSEQ V START END)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L109-L119">src</a></sub></sup><a name="coalton-vector-subseq-value"></a>
 <code>&forall; :A. <a href="#coalton-vector-vector-type">Vector</a> :A * <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Compute a subseq of a vector bounded by given indices.
@@ -12910,7 +12944,7 @@ length of `v` are ignored.
 
 ***
 
-#### <a href="#coalton-vector-swap-remove!-value"><code>(SWAP-REMOVE! IDX VEC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L299-L303">src</a></sub></sup><a name="coalton-vector-swap-remove!-value"></a>
+#### <a href="#coalton-vector-swap-remove!-value"><code>(SWAP-REMOVE! IDX VEC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L302-L306">src</a></sub></sup><a name="coalton-vector-swap-remove!-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; <a href="#coalton-optional-type">Optional</a> :A</code>
 
 Remove the element `idx` from `vec` and replace it with the last element in `vec`. Then return the removed element.
@@ -12919,7 +12953,7 @@ Remove the element `idx` from `vec` and replace it with the last element in `vec
 
 ***
 
-#### <a href="#coalton-vector-swap-remove-unsafe!-value"><code>(SWAP-REMOVE-UNSAFE! IDX VEC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L306-L313">src</a></sub></sup><a name="coalton-vector-swap-remove-unsafe!-value"></a>
+#### <a href="#coalton-vector-swap-remove-unsafe!-value"><code>(SWAP-REMOVE-UNSAFE! IDX VEC)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L309-L316">src</a></sub></sup><a name="coalton-vector-swap-remove-unsafe!-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-vector-vector-type">Vector</a> :A &rarr; :A</code>
 
 Remove the element `idx` from `vec` and replace it with the last element in `vec` without bounds checking. Then return the removed element.
@@ -12928,7 +12962,7 @@ Remove the element `idx` from `vec` and replace it with the last element in `vec
 
 ***
 
-#### <a href="#coalton-vector-with-capacity-value"><code>(WITH-CAPACITY N)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L74-L77">src</a></sub></sup><a name="coalton-vector-with-capacity-value"></a>
+#### <a href="#coalton-vector-with-capacity-value"><code>(WITH-CAPACITY N)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L76-L79">src</a></sub></sup><a name="coalton-vector-with-capacity-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Create a new vector with `n` elements preallocated.
@@ -12937,7 +12971,7 @@ Create a new vector with `n` elements preallocated.
 
 ***
 
-#### <a href="#coalton-vector-with-initial-element-value"><code>(WITH-INITIAL-ELEMENT N X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L81-L90">src</a></sub></sup><a name="coalton-vector-with-initial-element-value"></a>
+#### <a href="#coalton-vector-with-initial-element-value"><code>(WITH-INITIAL-ELEMENT N X)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/vector.ct#L83-L92">src</a></sub></sup><a name="coalton-vector-with-initial-element-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * :A &rarr; <a href="#coalton-vector-vector-type">Vector</a> :A</code>
 
 Create a new vector with `n` elements equal to `x`.
