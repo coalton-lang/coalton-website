@@ -1,6 +1,5 @@
 ---
 title: "Coalton for Common Lispers"
-description: "Why Coalton matters to Common Lisp programmers and how to think about programming in Coalton."
 hideMeta: true
 math: true
 weight: 15
