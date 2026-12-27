@@ -30,6 +30,8 @@ layout: two-pane
 - <a href="#coalton-file-package"><code>COALTON/FILE</code></a>
 - <a href="#coalton-format-package"><code>COALTON/FORMAT</code></a>
 - <a href="#coalton-functions-package"><code>COALTON/FUNCTIONS</code></a>
+- <a href="#coalton-graphics-package"><code>COALTON/GRAPHICS</code></a>
+- <a href="#coalton-graphics-runtime-package"><code>COALTON/GRAPHICS/RUNTIME</code></a>
 - <a href="#coalton-hash-package"><code>COALTON/HASH</code></a>
 - <a href="#coalton-hashmap-package"><code>COALTON/HASHMAP</code></a>
 - <a href="#coalton-hashtable-package"><code>COALTON/HASHTABLE</code></a>
@@ -2331,6 +2333,9 @@ Methods:
 <details>
 <summary>Instances</summary>
 
+- <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-ufix-type">UFix</a> &rArr; <a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+- <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-ufix-type">UFix</a> &rArr; <a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-graphics-key-type">Key</a></code>
+- <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-u32-type">U32</a> &rArr; <a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-graphics-color-type">Color</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-xmath-realalgebraic-realalgebraic-type">RealAlgebraic</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-xmath-computable-reals-creal-type">CReal</a></code>
 - <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-xmath-big-float-big-float-type">Big-Float</a></code>
@@ -2403,6 +2408,7 @@ Methods:
 <details>
 <summary>Instances</summary>
 
+- <code><a href="#coalton-classes-exception-class">Exception</a> <a href="#coalton-graphics-runtime-screen-closed-type">SCREEN-CLOSED</a></code>
 - <code><a href="#coalton-classes-exception-class">Exception</a> <a href="#coalton-threads-parallel-taskaborted-type">TaskAborted</a></code>
 - <code><a href="#coalton-classes-exception-class">Exception</a> <a href="#coalton-threads-thread-threadaborted-type">ThreadAborted</a></code>
 - <code><a href="#coalton-classes-exception-class">Exception</a> <a href="#coalton-file-fileerror-type">FileError</a></code>
@@ -5163,6 +5169,886 @@ For example, the following expressions are equivalent.
 `(disjoin* f g h)`
 
 `(fn (x) (or (f x) (g x) (h x)))`
+
+
+
+***
+
+# Package `COALTON/GRAPHICS`<a name="coalton-graphics-package"></a>
+
+
+A simple, general-purpose 2D graphics API for Coalton and Common Lisp.
+
+Inspired by QBASIC, it provides a small set of drawing and input functions
+for projects such as games, scientific visualizations, and interactive sketches.
+It is designed to work particularly well for interactive development with
+the Mine IDE.
+
+Both languages call the same functions and draw on the same canvas.
+Add `coalton/graphics` to your project's ASDF dependencies. To use the
+`gfx:` prefix shown below, include `(:local-nicknames (#:gfx #:coalton/graphics))`
+in your package definition.
+
+To animate a scene, write a function that draws one frame. `gfx:animate!`
+runs the loop for you, passing your function the time in seconds since
+the last frame. The canvas is double-buffered: your function draws on a
+copy of the previous frame, and the buffers swap only when it returns
+normally.
+
+As an introductory example, consider a program that draws a yellow circle
+under the mouse pointer:
+
+```lisp
+(coalton-toplevel
+  (declare draw (F32 -> Void))
+  (define (draw _)
+    (let (values x y) = (gfx:mouse-position))
+    (gfx:clear! gfx:Black)
+    (gfx:circle! x y 24 gfx:Yellow)
+    (when (gfx:key-pressed? gfx:KeyEscape)
+      (gfx:stop!)))
+
+  (declare main (Void -> Void))
+  (define (main)
+    (gfx:screen! 640 480)
+    (gfx:animate! draw)))
+```
+
+Call `(main)` to open the window. Move the mouse and the circle follows.
+Omit `gfx:clear!` to leave a trail. In this example, Escape stops the
+animation. A standalone program closes the window when the animation
+stops; Mine keeps the last frame on screen.
+
+For a still picture, draw once after `gfx:screen!` and call `gfx:show!`
+instead of `gfx:animate!`. In a standalone program, run `main` on the
+initial thread. In Mine, both functions return immediately to the REPL.
+
+### Types
+
+#### <a href="#coalton-graphics-color-type"><code>Color</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L167-L169">src</a></sub></sup><a name="coalton-graphics-color-type"></a>
+
+An RGBA color with eight bits per channel.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-u32-type">U32</a> &rArr; <a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-graphics-color-type">Color</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-color-type">Color</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-graphics-image-type"><code>Image</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L243-L244">src</a></sub></sup><a name="coalton-graphics-image-type"></a>
+
+An image stored in Lisp memory, independent of the lifetime of a window.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-image-type">Image</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-graphics-key-type"><code>Key</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L365-L367">src</a></sub></sup><a name="coalton-graphics-key-type"></a>
+
+A physical key, using the US keyboard layout.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-ufix-type">UFix</a> &rArr; <a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-graphics-key-type">Key</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-key-type">Key</a></code>
+
+</details>
+
+
+
+***
+
+#### <a href="#coalton-graphics-mousebutton-type"><code>MouseButton</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L436-L438">src</a></sub></sup><a name="coalton-graphics-mousebutton-type"></a>
+
+A button on the mouse.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-ufix-type">UFix</a> &rArr; <a href="#coalton-classes-eq-class">Eq</a> <a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+
+</details>
+
+
+
+***
+
+### Values
+
+#### <a href="#coalton-graphics-animate!-value"><code>(ANIMATE! DRAW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L505-L508">src</a></sub></sup><a name="coalton-graphics-animate!-value"></a>
+<code>(<a href="#coalton-f32-type">F32</a> &rarr; Void) &rarr; Void</code>
+
+Call draw once per frame with elapsed seconds, starting at zero.
+In Mine, return to the REPL immediately.
+
+
+
+***
+
+#### <a href="#coalton-graphics-blit!-value"><code>(BLIT! IMAGE X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L357-L361">src</a></sub></sup><a name="coalton-graphics-blit!-value"></a>
+<code><a href="#coalton-graphics-image-type">Image</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; Void</code>
+
+Draw an image with its upper left corner at x, y.
+
+
+
+***
+
+#### <a href="#coalton-graphics-circle!-value"><code>(CIRCLE! X Y RADIUS (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L323-L329">src</a></sub></sup><a name="coalton-graphics-circle!-value"></a>
+<code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &key (:outline <a href="#coalton-boolean-type">Boolean</a>) &rarr; Void</code>
+
+Draw a circle centered at x, y, blending the color over the canvas.
+Use `:outline True` for a one-pixel outline instead of a fill.
+
+
+
+***
+
+#### <a href="#coalton-graphics-clear!-value"><code>(CLEAR! (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L265-L269">src</a></sub></sup><a name="coalton-graphics-clear!-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
+
+Replace every pixel on the canvas with the given color, including its alpha channel.
+
+
+
+***
+
+#### <a href="#coalton-graphics-close!-value"><code>(CLOSE!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L238-L240">src</a></sub></sup><a name="coalton-graphics-close!-value"></a>
+<code>Void &rarr; Void</code>
+
+Stop the animation and release the window and its graphics resources.
+
+
+
+***
+
+#### <a href="#coalton-graphics-draw!-value"><code>(DRAW! DRAW)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L486-L491">src</a></sub></sup><a name="coalton-graphics-draw!-value"></a>
+<code>(Void &rarr; Void) &rarr; Void</code>
+
+Group drawing commands into a single frame. An error discards the changes.
+Call this between frames, not inside another drawing or animation callback.
+
+
+
+***
+
+#### <a href="#coalton-graphics-image-height-value"><code>(IMAGE-HEIGHT IMAGE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L254-L256">src</a></sub></sup><a name="coalton-graphics-image-height-value"></a>
+<code><a href="#coalton-graphics-image-type">Image</a> &rarr; <a href="#coalton-integer-type">Integer</a></code>
+
+Return the height of `image` in pixels.
+
+
+
+***
+
+#### <a href="#coalton-graphics-image-width-value"><code>(IMAGE-WIDTH IMAGE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L248-L250">src</a></sub></sup><a name="coalton-graphics-image-width-value"></a>
+<code><a href="#coalton-graphics-image-type">Image</a> &rarr; <a href="#coalton-integer-type">Integer</a></code>
+
+Return the width of `image` in pixels.
+
+
+
+***
+
+#### <a href="#coalton-graphics-key-value"><code>(KEY CH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L409-L414">src</a></sub></sup><a name="coalton-graphics-key-value"></a>
+<code><a href="#coalton-char-type">Char</a> &rarr; <a href="#coalton-graphics-key-type">Key</a></code>
+
+The key for an ASCII letter (either case), digit, space, or unshifted US punctuation character.
+
+
+
+***
+
+#### <a href="#coalton-graphics-key-down?-value"><code>(KEY-DOWN? (%KEY CODE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L417-L420">src</a></sub></sup><a name="coalton-graphics-key-down?-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Is this key held down?
+
+
+
+***
+
+#### <a href="#coalton-graphics-key-pressed?-value"><code>(KEY-PRESSED? (%KEY CODE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L423-L426">src</a></sub></sup><a name="coalton-graphics-key-pressed?-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Was this key first pressed in this frame?
+
+
+
+***
+
+#### <a href="#coalton-graphics-key-released?-value"><code>(KEY-RELEASED? (%KEY CODE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L429-L432">src</a></sub></sup><a name="coalton-graphics-key-released?-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Was this key released in this frame?
+
+
+
+***
+
+#### <a href="#coalton-graphics-line!-value"><code>(LINE! X1 Y1 X2 Y2 (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L306-L310">src</a></sub></sup><a name="coalton-graphics-line!-value"></a>
+<code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
+
+Draw a line between two points, blending the color over the canvas.
+
+
+
+***
+
+#### <a href="#coalton-graphics-load-image-value"><code>(LOAD-IMAGE PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L340-L342">src</a></sub></sup><a name="coalton-graphics-load-image-value"></a>
+<code><a href="#coalton-string-type">String</a> &rarr; <a href="#coalton-graphics-image-type">Image</a></code>
+
+Read an image file, for example a PNG. No open window is required.
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouse-down?-value"><code>(MOUSE-DOWN? (%BUTTON BUTTON))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L456-L459">src</a></sub></sup><a name="coalton-graphics-mouse-down?-value"></a>
+<code><a href="#coalton-graphics-mousebutton-type">MouseButton</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Is this mouse button held down?
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouse-position-value"><code>(MOUSE-POSITION)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L474-L477">src</a></sub></sup><a name="coalton-graphics-mouse-position-value"></a>
+<code>Void &rarr; <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a></code>
+
+Return the mouse x and y coordinates in canvas pixels. The pointer can be outside the canvas.
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouse-pressed?-value"><code>(MOUSE-PRESSED? (%BUTTON BUTTON))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L462-L465">src</a></sub></sup><a name="coalton-graphics-mouse-pressed?-value"></a>
+<code><a href="#coalton-graphics-mousebutton-type">MouseButton</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Was this mouse button first pressed in this frame?
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouse-released?-value"><code>(MOUSE-RELEASED? (%BUTTON BUTTON))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L468-L471">src</a></sub></sup><a name="coalton-graphics-mouse-released?-value"></a>
+<code><a href="#coalton-graphics-mousebutton-type">MouseButton</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Was this mouse button released in this frame?
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouse-wheel-value"><code>(MOUSE-WHEEL)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L480-L483">src</a></sub></sup><a name="coalton-graphics-mouse-wheel-value"></a>
+<code>Void &rarr; <a href="#coalton-f32-type">F32</a></code>
+
+Return this frame's signed wheel movement on the axis with the larger motion, or zero if still.
+
+
+
+***
+
+#### <a href="#coalton-graphics-pause!-value"><code>(PAUSE!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L511-L513">src</a></sub></sup><a name="coalton-graphics-pause!-value"></a>
+<code>Void &rarr; Void</code>
+
+Suspend the animation without closing the window.
+
+
+
+***
+
+#### <a href="#coalton-graphics-paused?-value"><code>(PAUSED?)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L516-L518">src</a></sub></sup><a name="coalton-graphics-paused?-value"></a>
+<code>Void &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Is the current animation paused?
+
+
+
+***
+
+#### <a href="#coalton-graphics-pixel!-value"><code>(PIXEL! X Y (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L286-L289">src</a></sub></sup><a name="coalton-graphics-pixel!-value"></a>
+<code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
+
+Set one pixel to the exact RGBA value without blending. Ignore writes outside the canvas.
+
+
+
+***
+
+#### <a href="#coalton-graphics-pixel-at-value"><code>(PIXEL-AT X Y)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L300-L303">src</a></sub></sup><a name="coalton-graphics-pixel-at-value"></a>
+<code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &rarr; <a href="#coalton-graphics-color-type">Color</a></code>
+
+Read the current canvas, including changes made so far in this frame.
+
+
+
+***
+
+#### <a href="#coalton-graphics-present!-value"><code>(PRESENT!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L494-L497">src</a></sub></sup><a name="coalton-graphics-present!-value"></a>
+<code>Void &rarr; Void</code>
+
+Present the canvas and poll events once in a standalone program's own loop.
+Mine owns its event loop and rejects this call. Use `animate!` there.
+
+
+
+***
+
+#### <a href="#coalton-graphics-rectangle!-value"><code>(RECTANGLE! X Y WIDTH HEIGHT (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L313-L320">src</a></sub></sup><a name="coalton-graphics-rectangle!-value"></a>
+<code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &key (:outline <a href="#coalton-boolean-type">Boolean</a>) &rarr; Void</code>
+
+Draw a rectangle with its upper left corner at x, y, blending the color over the canvas.
+Use `:outline True` for a one-pixel border instead of a fill.
+
+
+
+***
+
+#### <a href="#coalton-graphics-resume!-value"><code>(RESUME!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L526-L528">src</a></sub></sup><a name="coalton-graphics-resume!-value"></a>
+<code>Void &rarr; Void</code>
+
+Continue the paused animation.
+
+
+
+***
+
+#### <a href="#coalton-graphics-rgb-value"><code>(RGB R G B)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L183-L185">src</a></sub></sup><a name="coalton-graphics-rgb-value"></a>
+<code><a href="#coalton-u8-type">U8</a> * <a href="#coalton-u8-type">U8</a> * <a href="#coalton-u8-type">U8</a> &rarr; <a href="#coalton-graphics-color-type">Color</a></code>
+
+Make an opaque color from three intensities in the range 0 through 255.
+
+
+
+***
+
+#### <a href="#coalton-graphics-rgba-value"><code>(RGBA R G B ALPHA)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L173-L179">src</a></sub></sup><a name="coalton-graphics-rgba-value"></a>
+<code><a href="#coalton-u8-type">U8</a> * <a href="#coalton-u8-type">U8</a> * <a href="#coalton-u8-type">U8</a> * <a href="#coalton-u8-type">U8</a> &rarr; <a href="#coalton-graphics-color-type">Color</a></code>
+
+Make a color from red, green, blue, and opacity (0 transparent, 255 opaque).
+
+
+
+***
+
+#### <a href="#coalton-graphics-save-image!-value"><code>(SAVE-IMAGE! IMAGE PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L346-L348">src</a></sub></sup><a name="coalton-graphics-save-image!-value"></a>
+<code><a href="#coalton-graphics-image-type">Image</a> * <a href="#coalton-string-type">String</a> &rarr; Void</code>
+
+Write an image to a .png file, replacing it if it exists. No open window is required.
+
+
+
+***
+
+#### <a href="#coalton-graphics-save-screen!-value"><code>(SAVE-SCREEN! PATH)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L352-L354">src</a></sub></sup><a name="coalton-graphics-save-screen!-value"></a>
+<code><a href="#coalton-string-type">String</a> &rarr; Void</code>
+
+Write the canvas, including drawing so far this frame, to a .png file, replacing it if it exists.
+
+
+
+***
+
+#### <a href="#coalton-graphics-screen!-value"><code>(SCREEN! WIDTH HEIGHT)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L220-L224">src</a></sub></sup><a name="coalton-graphics-screen!-value"></a>
+<code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> &key (:title <a href="#coalton-string-type">String</a>) &rarr; Void</code>
+
+Open a black canvas with the given window title, replacing any previous window.
+The origin is at the top left. If the window is smaller, the whole canvas scales to fit.
+
+
+
+***
+
+#### <a href="#coalton-graphics-screen-open?-value"><code>(SCREEN-OPEN?)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L233-L235">src</a></sub></sup><a name="coalton-graphics-screen-open?-value"></a>
+<code>Void &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
+
+Is there a graphics window?
+
+
+
+***
+
+#### <a href="#coalton-graphics-screen-size-value"><code>(SCREEN-SIZE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L259-L262">src</a></sub></sup><a name="coalton-graphics-screen-size-value"></a>
+<code>Void &rarr; <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a></code>
+
+Return the width and height of the canvas in pixels, independent of display scaling.
+
+
+
+***
+
+#### <a href="#coalton-graphics-set-title!-value"><code>(SET-TITLE! TITLE)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L227-L230">src</a></sub></sup><a name="coalton-graphics-set-title!-value"></a>
+<code><a href="#coalton-string-type">String</a> &rarr; Void</code>
+
+Change the window title without replacing the canvas or stopping the animation.
+
+
+
+***
+
+#### <a href="#coalton-graphics-show!-value"><code>(SHOW!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L500-L502">src</a></sub></sup><a name="coalton-graphics-show!-value"></a>
+<code>Void &rarr; Void</code>
+
+Keep a standalone window open until closed. In mine the REPL already does this.
+
+
+
+***
+
+#### <a href="#coalton-graphics-step!-value"><code>(STEP!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L521-L523">src</a></sub></sup><a name="coalton-graphics-step!-value"></a>
+<code>Void &rarr; Void</code>
+
+Advance the animation by one sixtieth of a second and leave it paused.
+
+
+
+***
+
+#### <a href="#coalton-graphics-stop!-value"><code>(STOP!)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L531-L533">src</a></sub></sup><a name="coalton-graphics-stop!-value"></a>
+<code>Void &rarr; Void</code>
+
+Remove the animation. In mine, keep the canvas for further drawing.
+
+
+
+***
+
+#### <a href="#coalton-graphics-text!-value"><code>(TEXT! STRING X Y SIZE (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L332-L336">src</a></sub></sup><a name="coalton-graphics-text!-value"></a>
+<code><a href="#coalton-string-type">String</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
+
+Draw text in the default font at a positive size in pixels.
+
+
+
+***
+
+#### <a href="#coalton-graphics-black-value"><code>BLACK</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L188-L190">src</a></sub></sup><a name="coalton-graphics-black-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a></code>
+
+Opaque black.
+
+
+
+***
+
+#### <a href="#coalton-graphics-blue-value"><code>BLUE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L208-L210">src</a></sub></sup><a name="coalton-graphics-blue-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a></code>
+
+Opaque blue.
+
+
+
+***
+
+#### <a href="#coalton-graphics-green-value"><code>GREEN</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L203-L205">src</a></sub></sup><a name="coalton-graphics-green-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a></code>
+
+Opaque green.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keybackspace-value"><code>KEYBACKSPACE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L373-L373">src</a></sub></sup><a name="coalton-graphics-keybackspace-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Backspace key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keydelete-value"><code>KEYDELETE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L375-L375">src</a></sub></sup><a name="coalton-graphics-keydelete-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The forward Delete key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keydown-value"><code>KEYDOWN</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L378-L378">src</a></sub></sup><a name="coalton-graphics-keydown-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The down arrow key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyend-value"><code>KEYEND</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L383-L383">src</a></sub></sup><a name="coalton-graphics-keyend-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The End key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyenter-value"><code>KEYENTER</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L371-L371">src</a></sub></sup><a name="coalton-graphics-keyenter-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Enter or Return key on the main keyboard.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyescape-value"><code>KEYESCAPE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L370-L370">src</a></sub></sup><a name="coalton-graphics-keyescape-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Escape key. Pressing it does not close the window.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf1-value"><code>KEYF1</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L385-L385">src</a></sub></sup><a name="coalton-graphics-keyf1-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F1 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf10-value"><code>KEYF10</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L394-L394">src</a></sub></sup><a name="coalton-graphics-keyf10-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F10 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf11-value"><code>KEYF11</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L395-L395">src</a></sub></sup><a name="coalton-graphics-keyf11-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F11 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf12-value"><code>KEYF12</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L396-L396">src</a></sub></sup><a name="coalton-graphics-keyf12-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F12 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf2-value"><code>KEYF2</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L386-L386">src</a></sub></sup><a name="coalton-graphics-keyf2-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F2 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf3-value"><code>KEYF3</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L387-L387">src</a></sub></sup><a name="coalton-graphics-keyf3-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F3 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf4-value"><code>KEYF4</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L388-L388">src</a></sub></sup><a name="coalton-graphics-keyf4-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F4 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf5-value"><code>KEYF5</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L389-L389">src</a></sub></sup><a name="coalton-graphics-keyf5-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F5 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf6-value"><code>KEYF6</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L390-L390">src</a></sub></sup><a name="coalton-graphics-keyf6-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F6 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf7-value"><code>KEYF7</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L391-L391">src</a></sub></sup><a name="coalton-graphics-keyf7-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F7 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf8-value"><code>KEYF8</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L392-L392">src</a></sub></sup><a name="coalton-graphics-keyf8-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F8 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyf9-value"><code>KEYF9</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L393-L393">src</a></sub></sup><a name="coalton-graphics-keyf9-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The F9 function key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyhome-value"><code>KEYHOME</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L382-L382">src</a></sub></sup><a name="coalton-graphics-keyhome-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Home key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyinsert-value"><code>KEYINSERT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L374-L374">src</a></sub></sup><a name="coalton-graphics-keyinsert-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Insert key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyleft-value"><code>KEYLEFT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L377-L377">src</a></sub></sup><a name="coalton-graphics-keyleft-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The left arrow key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyleftalt-value"><code>KEYLEFTALT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L400-L400">src</a></sub></sup><a name="coalton-graphics-keyleftalt-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The left Alt or Option key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyleftcontrol-value"><code>KEYLEFTCONTROL</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L399-L399">src</a></sub></sup><a name="coalton-graphics-keyleftcontrol-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The left Control key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyleftshift-value"><code>KEYLEFTSHIFT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L398-L398">src</a></sub></sup><a name="coalton-graphics-keyleftshift-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The left Shift key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyleftsuper-value"><code>KEYLEFTSUPER</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L401-L401">src</a></sub></sup><a name="coalton-graphics-keyleftsuper-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The left Super, Windows, or Command key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keypagedown-value"><code>KEYPAGEDOWN</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L381-L381">src</a></sub></sup><a name="coalton-graphics-keypagedown-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Page Down key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keypageup-value"><code>KEYPAGEUP</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L380-L380">src</a></sub></sup><a name="coalton-graphics-keypageup-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Page Up key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyright-value"><code>KEYRIGHT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L376-L376">src</a></sub></sup><a name="coalton-graphics-keyright-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The right arrow key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyrightalt-value"><code>KEYRIGHTALT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L404-L404">src</a></sub></sup><a name="coalton-graphics-keyrightalt-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The right Alt or Option key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyrightcontrol-value"><code>KEYRIGHTCONTROL</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L403-L403">src</a></sub></sup><a name="coalton-graphics-keyrightcontrol-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The right Control key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyrightshift-value"><code>KEYRIGHTSHIFT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L402-L402">src</a></sub></sup><a name="coalton-graphics-keyrightshift-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The right Shift key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyrightsuper-value"><code>KEYRIGHTSUPER</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L405-L405">src</a></sub></sup><a name="coalton-graphics-keyrightsuper-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The right Super, Windows, or Command key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyspace-value"><code>KEYSPACE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L369-L369">src</a></sub></sup><a name="coalton-graphics-keyspace-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The space bar.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keytab-value"><code>KEYTAB</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L372-L372">src</a></sub></sup><a name="coalton-graphics-keytab-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The Tab key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-keyup-value"><code>KEYUP</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L379-L379">src</a></sub></sup><a name="coalton-graphics-keyup-value"></a>
+<code><a href="#coalton-graphics-key-type">Key</a></code>
+
+The up arrow key.
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouseleft-value"><code>MOUSELEFT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L441-L443">src</a></sub></sup><a name="coalton-graphics-mouseleft-value"></a>
+<code><a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+
+The left mouse button.
+
+
+
+***
+
+#### <a href="#coalton-graphics-mousemiddle-value"><code>MOUSEMIDDLE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L451-L453">src</a></sub></sup><a name="coalton-graphics-mousemiddle-value"></a>
+<code><a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+
+The middle mouse button.
+
+
+
+***
+
+#### <a href="#coalton-graphics-mouseright-value"><code>MOUSERIGHT</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L446-L448">src</a></sub></sup><a name="coalton-graphics-mouseright-value"></a>
+<code><a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+
+The right mouse button.
+
+
+
+***
+
+#### <a href="#coalton-graphics-red-value"><code>RED</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L198-L200">src</a></sub></sup><a name="coalton-graphics-red-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a></code>
+
+Opaque red.
+
+
+
+***
+
+#### <a href="#coalton-graphics-white-value"><code>WHITE</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L193-L195">src</a></sub></sup><a name="coalton-graphics-white-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a></code>
+
+Opaque white.
+
+
+
+***
+
+#### <a href="#coalton-graphics-yellow-value"><code>YELLOW</code></a> <sup><sub>[VALUE] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L213-L215">src</a></sub></sup><a name="coalton-graphics-yellow-value"></a>
+<code><a href="#coalton-graphics-color-type">Color</a></code>
+
+Opaque yellow.
+
+
+
+***
+
+# Package `COALTON/GRAPHICS/RUNTIME`<a name="coalton-graphics-runtime-package"></a>
+
+### Types
+
+#### <a href="#coalton-graphics-runtime-screen-closed-type"><code>SCREEN-CLOSED</code></a> <sup><sub>[TYPE] · <a href="https://github.com/coalton-lang/coalton/tree/main/&lt;macroexpansion&gt;#L1-L1">src</a></sub></sup><a name="coalton-graphics-runtime-screen-closed-type"></a>
+
+Signaled when an operation requires a graphics window and none is open.
+
+<details>
+<summary>Instances</summary>
+
+- <code><a href="#coalton-classes-exception-class">Exception</a> <a href="#coalton-graphics-runtime-screen-closed-type">SCREEN-CLOSED</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-runtime-screen-closed-type">SCREEN-CLOSED</a></code>
+
+</details>
 
 
 
@@ -12489,6 +13375,11 @@ Methods:
 <details>
 <summary>Instances</summary>
 
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-mousebutton-type">MouseButton</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-key-type">Key</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-image-type">Image</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-color-type">Color</a></code>
+- <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-graphics-runtime-screen-closed-type">SCREEN-CLOSED</a></code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> (<a href="#coalton-threads-parallel-future-type">Future</a> :0)</code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-threads-parallel-scope-type">Scope</a></code>
 - <code><a href="#coalton-types-runtimerepr-class">RuntimeRepr</a> <a href="#coalton-threads-parallel-taskaborted-type">TaskAborted</a></code>
