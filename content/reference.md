@@ -4160,7 +4160,7 @@ execution in the operation. Returns Unit.
 
 ***
 
-#### <a href="#coalton-experimental-do-control-loops-adv-unwrap-loop-value"><code>(UNWRAP-LOOP (LOOPT M-STP))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/experimental/do-control-loops-adv.ct#L86-L89">src</a></sub></sup><a name="coalton-experimental-do-control-loops-adv-unwrap-loop-value"></a>
+#### <a href="#coalton-experimental-do-control-loops-adv-unwrap-loop-value"><code>(UNWRAP-LOOP ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/experimental/do-control-loops-adv.ct#L86-L89">src</a></sub></sup><a name="coalton-experimental-do-control-loops-adv-unwrap-loop-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A. <a href="#coalton-experimental-do-control-loops-adv-loopt-type">LoopT</a> :M :A &rarr; :M (<a href="#coalton-experimental-do-control-loops-adv-step-type">Step</a> :A)</code>
 
 Advance a LoopT computation by one step, returning whether it asked to continue,
@@ -5309,7 +5309,7 @@ Draw an image with its upper left corner at x, y.
 
 ***
 
-#### <a href="#coalton-graphics-circle!-value"><code>(CIRCLE! X Y RADIUS (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L323-L329">src</a></sub></sup><a name="coalton-graphics-circle!-value"></a>
+#### <a href="#coalton-graphics-circle!-value"><code>(CIRCLE! X Y RADIUS ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L323-L329">src</a></sub></sup><a name="coalton-graphics-circle!-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &key (:outline <a href="#coalton-boolean-type">Boolean</a>) &rarr; Void</code>
 
 Draw a circle centered at x, y, blending the color over the canvas.
@@ -5319,7 +5319,7 @@ Use `:outline True` for a one-pixel outline instead of a fill.
 
 ***
 
-#### <a href="#coalton-graphics-clear!-value"><code>(CLEAR! (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L265-L269">src</a></sub></sup><a name="coalton-graphics-clear!-value"></a>
+#### <a href="#coalton-graphics-clear!-value"><code>(CLEAR! ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L265-L269">src</a></sub></sup><a name="coalton-graphics-clear!-value"></a>
 <code><a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
 
 Replace every pixel on the canvas with the given color, including its alpha channel.
@@ -5374,7 +5374,7 @@ The key for an ASCII letter (either case), digit, space, or unshifted US punctua
 
 ***
 
-#### <a href="#coalton-graphics-key-down?-value"><code>(KEY-DOWN? (%KEY CODE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L417-L420">src</a></sub></sup><a name="coalton-graphics-key-down?-value"></a>
+#### <a href="#coalton-graphics-key-down?-value"><code>(KEY-DOWN? ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L417-L420">src</a></sub></sup><a name="coalton-graphics-key-down?-value"></a>
 <code><a href="#coalton-graphics-key-type">Key</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is this key held down?
@@ -5383,7 +5383,7 @@ Is this key held down?
 
 ***
 
-#### <a href="#coalton-graphics-key-pressed?-value"><code>(KEY-PRESSED? (%KEY CODE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L423-L426">src</a></sub></sup><a name="coalton-graphics-key-pressed?-value"></a>
+#### <a href="#coalton-graphics-key-pressed?-value"><code>(KEY-PRESSED? ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L423-L426">src</a></sub></sup><a name="coalton-graphics-key-pressed?-value"></a>
 <code><a href="#coalton-graphics-key-type">Key</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Was this key first pressed in this frame?
@@ -5392,7 +5392,7 @@ Was this key first pressed in this frame?
 
 ***
 
-#### <a href="#coalton-graphics-key-released?-value"><code>(KEY-RELEASED? (%KEY CODE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L429-L432">src</a></sub></sup><a name="coalton-graphics-key-released?-value"></a>
+#### <a href="#coalton-graphics-key-released?-value"><code>(KEY-RELEASED? ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L429-L432">src</a></sub></sup><a name="coalton-graphics-key-released?-value"></a>
 <code><a href="#coalton-graphics-key-type">Key</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Was this key released in this frame?
@@ -5401,7 +5401,7 @@ Was this key released in this frame?
 
 ***
 
-#### <a href="#coalton-graphics-line!-value"><code>(LINE! X1 Y1 X2 Y2 (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L306-L310">src</a></sub></sup><a name="coalton-graphics-line!-value"></a>
+#### <a href="#coalton-graphics-line!-value"><code>(LINE! X1 Y1 X2 Y2 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L306-L310">src</a></sub></sup><a name="coalton-graphics-line!-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
 
 Draw a line between two points, blending the color over the canvas.
@@ -5419,7 +5419,7 @@ Read an image file, for example a PNG. No open window is required.
 
 ***
 
-#### <a href="#coalton-graphics-mouse-down?-value"><code>(MOUSE-DOWN? (%BUTTON BUTTON))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L456-L459">src</a></sub></sup><a name="coalton-graphics-mouse-down?-value"></a>
+#### <a href="#coalton-graphics-mouse-down?-value"><code>(MOUSE-DOWN? ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L456-L459">src</a></sub></sup><a name="coalton-graphics-mouse-down?-value"></a>
 <code><a href="#coalton-graphics-mousebutton-type">MouseButton</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Is this mouse button held down?
@@ -5437,7 +5437,7 @@ Return the mouse x and y coordinates in canvas pixels. The pointer can be outsid
 
 ***
 
-#### <a href="#coalton-graphics-mouse-pressed?-value"><code>(MOUSE-PRESSED? (%BUTTON BUTTON))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L462-L465">src</a></sub></sup><a name="coalton-graphics-mouse-pressed?-value"></a>
+#### <a href="#coalton-graphics-mouse-pressed?-value"><code>(MOUSE-PRESSED? ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L462-L465">src</a></sub></sup><a name="coalton-graphics-mouse-pressed?-value"></a>
 <code><a href="#coalton-graphics-mousebutton-type">MouseButton</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Was this mouse button first pressed in this frame?
@@ -5446,7 +5446,7 @@ Was this mouse button first pressed in this frame?
 
 ***
 
-#### <a href="#coalton-graphics-mouse-released?-value"><code>(MOUSE-RELEASED? (%BUTTON BUTTON))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L468-L471">src</a></sub></sup><a name="coalton-graphics-mouse-released?-value"></a>
+#### <a href="#coalton-graphics-mouse-released?-value"><code>(MOUSE-RELEASED? ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L468-L471">src</a></sub></sup><a name="coalton-graphics-mouse-released?-value"></a>
 <code><a href="#coalton-graphics-mousebutton-type">MouseButton</a> &rarr; <a href="#coalton-boolean-type">Boolean</a></code>
 
 Was this mouse button released in this frame?
@@ -5482,7 +5482,7 @@ Is the current animation paused?
 
 ***
 
-#### <a href="#coalton-graphics-pixel!-value"><code>(PIXEL! X Y (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L286-L289">src</a></sub></sup><a name="coalton-graphics-pixel!-value"></a>
+#### <a href="#coalton-graphics-pixel!-value"><code>(PIXEL! X Y ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L286-L289">src</a></sub></sup><a name="coalton-graphics-pixel!-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
 
 Set one pixel to the exact RGBA value without blending. Ignore writes outside the canvas.
@@ -5510,7 +5510,7 @@ Mine owns its event loop and rejects this call. Use `animate!` there.
 
 ***
 
-#### <a href="#coalton-graphics-rectangle!-value"><code>(RECTANGLE! X Y WIDTH HEIGHT (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L313-L320">src</a></sub></sup><a name="coalton-graphics-rectangle!-value"></a>
+#### <a href="#coalton-graphics-rectangle!-value"><code>(RECTANGLE! X Y WIDTH HEIGHT ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L313-L320">src</a></sub></sup><a name="coalton-graphics-rectangle!-value"></a>
 <code><a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &key (:outline <a href="#coalton-boolean-type">Boolean</a>) &rarr; Void</code>
 
 Draw a rectangle with its upper left corner at x, y, blending the color over the canvas.
@@ -5629,7 +5629,7 @@ Remove the animation. In mine, keep the canvas for further drawing.
 
 ***
 
-#### <a href="#coalton-graphics-text!-value"><code>(TEXT! STRING X Y SIZE (%COLOR COLOR))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L332-L336">src</a></sub></sup><a name="coalton-graphics-text!-value"></a>
+#### <a href="#coalton-graphics-text!-value"><code>(TEXT! STRING X Y SIZE ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/graphics/graphics.ct#L332-L336">src</a></sub></sup><a name="coalton-graphics-text!-value"></a>
 <code><a href="#coalton-string-type">String</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-integer-type">Integer</a> * <a href="#coalton-graphics-color-type">Color</a> &rarr; Void</code>
 
 Draw text in the default font at a positive size in pixels.
@@ -8935,7 +8935,7 @@ Retrieve an aspect of the computation environment.
 
 ***
 
-#### <a href="#coalton-monad-environment-local-envt-value"><code>(LOCAL-ENVT FENV (ENVT FENV-&gt;A))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L125-L128">src</a></sub></sup><a name="coalton-monad-environment-local-envt-value"></a>
+#### <a href="#coalton-monad-environment-local-envt-value"><code>(LOCAL-ENVT FENV ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L125-L128">src</a></sub></sup><a name="coalton-monad-environment-local-envt-value"></a>
 <code>&forall; :ENV (:M (Type &rarr; Type)) :VALUE. (:ENV &rarr; :ENV) * <a href="#coalton-monad-environment-envt-type">EnvT</a> :ENV :M :VALUE &rarr; <a href="#coalton-monad-environment-envt-type">EnvT</a> :ENV :M :VALUE</code>
 
 Run a computation in a modified environment.
@@ -8944,13 +8944,13 @@ Run a computation in a modified environment.
 
 ***
 
-#### <a href="#coalton-monad-environment-map-envt-value"><code>(MAP-ENVT FMA-&gt;NB (ENVT FENV-&gt;MA))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L156-L158">src</a></sub></sup><a name="coalton-monad-environment-map-envt-value"></a>
+#### <a href="#coalton-monad-environment-map-envt-value"><code>(MAP-ENVT FMA-&gt;NB ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L156-L158">src</a></sub></sup><a name="coalton-monad-environment-map-envt-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A (:N (Type &rarr; Type)) :B :ENV. (:M :A &rarr; :N :B) * <a href="#coalton-monad-environment-envt-type">EnvT</a> :ENV :M :A &rarr; <a href="#coalton-monad-environment-envt-type">EnvT</a> :ENV :N :B</code>
 
 
 ***
 
-#### <a href="#coalton-monad-environment-run-env-value"><code>(RUN-ENV (ENV ENV-COMPUTATION) E)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L53-L55">src</a></sub></sup><a name="coalton-monad-environment-run-env-value"></a>
+#### <a href="#coalton-monad-environment-run-env-value"><code>(RUN-ENV ARG1 E)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L53-L55">src</a></sub></sup><a name="coalton-monad-environment-run-env-value"></a>
 <code>&forall; :ENV :VALUE. <a href="#coalton-monad-environment-env-type">Env</a> :ENV :VALUE * :ENV &rarr; :VALUE</code>
 
 Run a Env inside an environment.
@@ -8959,7 +8959,7 @@ Run a Env inside an environment.
 
 ***
 
-#### <a href="#coalton-monad-environment-run-envt-value"><code>(RUN-ENVT (ENVT FENV-&gt;VAL) E)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L145-L147">src</a></sub></sup><a name="coalton-monad-environment-run-envt-value"></a>
+#### <a href="#coalton-monad-environment-run-envt-value"><code>(RUN-ENVT ARG1 E)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/environment.ct#L145-L147">src</a></sub></sup><a name="coalton-monad-environment-run-envt-value"></a>
 <code>&forall; :ENV (:M (Type &rarr; Type)) :VALUE. <a href="#coalton-monad-environment-envt-type">EnvT</a> :ENV :M :VALUE * :ENV &rarr; :M :VALUE</code>
 
 Run a EnvT inside an environment.
@@ -9116,7 +9116,7 @@ References: [here](https://github.com/purescript/purescript-free/blob/v5.1.0/src
 
 ### Values
 
-#### <a href="#coalton-monad-freet-fold-freet-value"><code>(FOLD-FREET F (FREET M))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/freet.ct#L174-L182">src</a></sub></sup><a name="coalton-monad-freet-fold-freet-value"></a>
+#### <a href="#coalton-monad-freet-fold-freet-value"><code>(FOLD-FREET F ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/freet.ct#L174-L182">src</a></sub></sup><a name="coalton-monad-freet-fold-freet-value"></a>
 <code>&forall; (:F (Type &rarr; Type)) (:M (Type &rarr; Type)) :A (:T ((Type &rarr; Type) &rarr; Type &rarr; Type)). (<a href="#coalton-classes-monadtransformer-class">MonadTransformer</a> :T) (<a href="#coalton-classes-monad-class">Monad</a> (:T :M)) (<a href="#coalton-classes-monad-class">Monad</a> :M) &rArr; (:F (<a href="#coalton-monad-freet-freet-type">FreeT</a> :F :M :A) &rarr; :T :M (<a href="#coalton-monad-freet-freet-type">FreeT</a> :F :M :A)) * <a href="#coalton-monad-freet-freet-type">FreeT</a> :F :M :A &rarr; :T :M :A</code>
 
 
@@ -9132,7 +9132,7 @@ functor `f` at a time.
 
 ***
 
-#### <a href="#coalton-monad-freet-unwrap-freet-value"><code>(UNWRAP-FREET (FREET M))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/freet.ct#L80-L84">src</a></sub></sup><a name="coalton-monad-freet-unwrap-freet-value"></a>
+#### <a href="#coalton-monad-freet-unwrap-freet-value"><code>(UNWRAP-FREET ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/freet.ct#L80-L84">src</a></sub></sup><a name="coalton-monad-freet-unwrap-freet-value"></a>
 <code>&forall; (:F (Type &rarr; Type)) (:M (Type &rarr; Type)) :A. <a href="#coalton-monad-freet-freet-type">FreeT</a> :F :M :A &rarr; :M (<a href="#coalton-monad-freet-freef-type">FreeF</a> :F :A (<a href="#coalton-monad-freet-freet-type">FreeT</a> :F :M :A))</code>
 
 Unwrap one layer of the the free monad transformer, returning a value of the base
@@ -9168,7 +9168,7 @@ A bare computation. Not useful on its own, but is useful for running Monad trans
 
 ### Values
 
-#### <a href="#coalton-monad-identity-run-identity-value"><code>(RUN-IDENTITY (IDENTITY A))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/identity.ct#L23-L24">src</a></sub></sup><a name="coalton-monad-identity-run-identity-value"></a>
+#### <a href="#coalton-monad-identity-run-identity-value"><code>(RUN-IDENTITY ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/identity.ct#L23-L24">src</a></sub></sup><a name="coalton-monad-identity-run-identity-value"></a>
 <code>&forall; :A. <a href="#coalton-monad-identity-identity-type">Identity</a> :A &rarr; :A</code>
 
 
@@ -9203,13 +9203,13 @@ A monadic computation that returns an Optional.
 
 ### Values
 
-#### <a href="#coalton-monad-optionalt-map-optionalt-value"><code>(MAP-OPTIONALT F (OPTIONALT M))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/optionalt.ct#L35-L36">src</a></sub></sup><a name="coalton-monad-optionalt-map-optionalt-value"></a>
+#### <a href="#coalton-monad-optionalt-map-optionalt-value"><code>(MAP-OPTIONALT F ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/optionalt.ct#L35-L36">src</a></sub></sup><a name="coalton-monad-optionalt-map-optionalt-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A (:N (Type &rarr; Type)) :B. (:M (<a href="#coalton-optional-type">Optional</a> :A) &rarr; :N (<a href="#coalton-optional-type">Optional</a> :B)) * <a href="#coalton-monad-optionalt-optionalt-type">OptionalT</a> :M :A &rarr; <a href="#coalton-monad-optionalt-optionalt-type">OptionalT</a> :N :B</code>
 
 
 ***
 
-#### <a href="#coalton-monad-optionalt-run-optionalt-value"><code>(RUN-OPTIONALT (OPTIONALT M))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/optionalt.ct#L28-L29">src</a></sub></sup><a name="coalton-monad-optionalt-run-optionalt-value"></a>
+#### <a href="#coalton-monad-optionalt-run-optionalt-value"><code>(RUN-OPTIONALT ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/optionalt.ct#L28-L29">src</a></sub></sup><a name="coalton-monad-optionalt-run-optionalt-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A. <a href="#coalton-monad-optionalt-optionalt-type">OptionalT</a> :M :A &rarr; :M (<a href="#coalton-optional-type">Optional</a> :A)</code>
 
 
@@ -9276,13 +9276,13 @@ Map FERR over the error value of a Result contained in M.
 
 ***
 
-#### <a href="#coalton-monad-resultt-map-resultt-value"><code>(MAP-RESULTT F (RESULTT M))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/resultt.ct#L41-L42">src</a></sub></sup><a name="coalton-monad-resultt-map-resultt-value"></a>
+#### <a href="#coalton-monad-resultt-map-resultt-value"><code>(MAP-RESULTT F ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/resultt.ct#L41-L42">src</a></sub></sup><a name="coalton-monad-resultt-map-resultt-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :E1 :A (:N (Type &rarr; Type)) :E2 :B. (:M (<a href="#coalton-classes-result-type">Result</a> :E1 :A) &rarr; :N (<a href="#coalton-classes-result-type">Result</a> :E2 :B)) * <a href="#coalton-monad-resultt-resultt-type">ResultT</a> :E1 :M :A &rarr; <a href="#coalton-monad-resultt-resultt-type">ResultT</a> :E2 :N :B</code>
 
 
 ***
 
-#### <a href="#coalton-monad-resultt-run-resultt-value"><code>(RUN-RESULTT (RESULTT M))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/resultt.ct#L34-L35">src</a></sub></sup><a name="coalton-monad-resultt-run-resultt-value"></a>
+#### <a href="#coalton-monad-resultt-run-resultt-value"><code>(RUN-RESULTT ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/resultt.ct#L34-L35">src</a></sub></sup><a name="coalton-monad-resultt-run-resultt-value"></a>
 <code>&forall; :ERR (:M (Type &rarr; Type)) :OK. <a href="#coalton-monad-resultt-resultt-type">ResultT</a> :ERR :M :OK &rarr; :M (<a href="#coalton-classes-result-type">Result</a> :ERR :OK)</code>
 
 
@@ -9415,7 +9415,7 @@ Lift a stateless computation into a stateful context.
 
 ***
 
-#### <a href="#coalton-monad-statet-map-statet-value"><code>(MAP-STATET FMA-&gt;NB (STATET FS-&gt;MSA))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L81-L84">src</a></sub></sup><a name="coalton-monad-statet-map-statet-value"></a>
+#### <a href="#coalton-monad-statet-map-statet-value"><code>(MAP-STATET FMA-&gt;NB ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L81-L84">src</a></sub></sup><a name="coalton-monad-statet-map-statet-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :S :A (:N (Type &rarr; Type)) :B. (:M #[:S :A] &rarr; :N #[:S :B]) * <a href="#coalton-monad-statet-statet-type">StateT</a> :S :M :A &rarr; <a href="#coalton-monad-statet-statet-type">StateT</a> :S :N :B</code>
 
 Map the return value, the final state, and the execution context.
@@ -9442,7 +9442,7 @@ A stateful computation with state set to the given state. The returned value is 
 
 ***
 
-#### <a href="#coalton-monad-statet-run-statet-value"><code>(RUN-STATET (STATET FS-&gt;MSA) S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L58-L59">src</a></sub></sup><a name="coalton-monad-statet-run-statet-value"></a>
+#### <a href="#coalton-monad-statet-run-statet-value"><code>(RUN-STATET ARG1 S)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/monad/statet.ct#L58-L59">src</a></sub></sup><a name="coalton-monad-statet-run-statet-value"></a>
 <code>&forall; :S (:M (Type &rarr; Type)) :A. <a href="#coalton-classes-applicative-class">Applicative</a> :M &rArr; <a href="#coalton-monad-statet-statet-type">StateT</a> :S :M :A * :S &rarr; :M #[:S :A]</code>
 
 
@@ -9573,7 +9573,7 @@ If `iter` contains duplicate keys, later values will overwrite earlier values.
 
 ***
 
-#### <a href="#coalton-ordmap-count-value"><code>(COUNT (%MAP TREE))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L86-L88">src</a></sub></sup><a name="coalton-ordmap-count-value"></a>
+#### <a href="#coalton-ordmap-count-value"><code>(COUNT ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/ordmap.ct#L86-L88">src</a></sub></sup><a name="coalton-ordmap-count-value"></a>
 <code>&forall; :KEY :VALUE. <a href="#coalton-ordmap-ordmap-type">OrdMap</a> :KEY :VALUE &rarr; <a href="#coalton-integer-type">Integer</a></code>
 
 Return the number of keys in the map in constant time.
@@ -11574,7 +11574,7 @@ Lookup the element at `index` in `s`.
 
 ***
 
-#### <a href="#coalton-slice-index-unsafe-value"><code>(INDEX-UNSAFE IDX (%SLICE V START _))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L92-L94">src</a></sub></sup><a name="coalton-slice-index-unsafe-value"></a>
+#### <a href="#coalton-slice-index-unsafe-value"><code>(INDEX-UNSAFE IDX ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/slice.ct#L92-L94">src</a></sub></sup><a name="coalton-slice-index-unsafe-value"></a>
 <code>&forall; :A. <a href="#coalton-ufix-type">UFix</a> * <a href="#coalton-slice-slice-type">Slice</a> :A &rarr; :A</code>
 
 Read `idx` without checking that it is within the current slice length.
@@ -13213,7 +13213,7 @@ Offer the processor running the calling thread to other threads.
 
 ### Values
 
-#### <a href="#coalton-tuple-fst-value"><code>(FST #[A _])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L48-L50">src</a></sub></sup><a name="coalton-tuple-fst-value"></a>
+#### <a href="#coalton-tuple-fst-value"><code>(FST ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L48-L50">src</a></sub></sup><a name="coalton-tuple-fst-value"></a>
 <code>&forall; :A :B. #[:A :B] &rarr; :A</code>
 
 Get the first element of a tuple.
@@ -13222,7 +13222,7 @@ Get the first element of a tuple.
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple-value"><code>(SEQUENCE-TUPLE #[A? B?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L59-L65">src</a></sub></sup><a name="coalton-tuple-sequence-tuple-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple-value"><code>(SEQUENCE-TUPLE ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L59-L65">src</a></sub></sup><a name="coalton-tuple-sequence-tuple-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B)] &rarr; :M #[:A :B]</code>
 
 Flatten a tuple of wrapped values. Particularly useful for types like
@@ -13232,7 +13232,7 @@ Flatten a tuple of wrapped values. Particularly useful for types like
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple3-value"><code>(SEQUENCE-TUPLE3 #[A? B? C?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L76-L83">src</a></sub></sup><a name="coalton-tuple-sequence-tuple3-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple3-value"><code>(SEQUENCE-TUPLE3 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L76-L83">src</a></sub></sup><a name="coalton-tuple-sequence-tuple3-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B :C. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C)] &rarr; :M #[:A :B :C]</code>
 
 Flatten a tuple of wrapped values. Particularly useful for types like
@@ -13242,7 +13242,7 @@ Flatten a tuple of wrapped values. Particularly useful for types like
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple4-value"><code>(SEQUENCE-TUPLE4 #[A? B? C? D?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L95-L103">src</a></sub></sup><a name="coalton-tuple-sequence-tuple4-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple4-value"><code>(SEQUENCE-TUPLE4 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L95-L103">src</a></sub></sup><a name="coalton-tuple-sequence-tuple4-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B :C :D. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D)] &rarr; :M #[:A :B :C :D]</code>
 
 Flatten a tuple of wrapped values. Particularly useful for types like
@@ -13252,7 +13252,7 @@ Flatten a tuple of wrapped values. Particularly useful for types like
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple5-value"><code>(SEQUENCE-TUPLE5 #[A? B? C? D? E?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L116-L125">src</a></sub></sup><a name="coalton-tuple-sequence-tuple5-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple5-value"><code>(SEQUENCE-TUPLE5 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L116-L125">src</a></sub></sup><a name="coalton-tuple-sequence-tuple5-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E)] &rarr; :M #[:A :B :C :D :E]</code>
 
 Flatten a tuple of wrapped values. Particularly useful for types like
@@ -13262,7 +13262,7 @@ Flatten a tuple of wrapped values. Particularly useful for types like
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple6-value"><code>(SEQUENCE-TUPLE6 #[A? B? C? D? E? F?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L139-L148">src</a></sub></sup><a name="coalton-tuple-sequence-tuple6-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple6-value"><code>(SEQUENCE-TUPLE6 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L139-L148">src</a></sub></sup><a name="coalton-tuple-sequence-tuple6-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E :F. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E) (:M :F)] &rarr; :M #[:A :B :C :D :E :F]</code>
 
 Flatten a tuple of wrapped values.
@@ -13271,7 +13271,7 @@ Flatten a tuple of wrapped values.
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple7-value"><code>(SEQUENCE-TUPLE7 #[A? B? C? D? E? F? G?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L163-L173">src</a></sub></sup><a name="coalton-tuple-sequence-tuple7-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple7-value"><code>(SEQUENCE-TUPLE7 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L163-L173">src</a></sub></sup><a name="coalton-tuple-sequence-tuple7-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E :F :G. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E) (:M :F) (:M :G)] &rarr; :M #[:A :B :C :D :E :F :G]</code>
 
 Flatten a tuple of wrapped values.
@@ -13280,7 +13280,7 @@ Flatten a tuple of wrapped values.
 
 ***
 
-#### <a href="#coalton-tuple-sequence-tuple8-value"><code>(SEQUENCE-TUPLE8 #[A? B? C? D? E? F? G? H?])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L189-L200">src</a></sub></sup><a name="coalton-tuple-sequence-tuple8-value"></a>
+#### <a href="#coalton-tuple-sequence-tuple8-value"><code>(SEQUENCE-TUPLE8 ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L189-L200">src</a></sub></sup><a name="coalton-tuple-sequence-tuple8-value"></a>
 <code>&forall; (:M (Type &rarr; Type)) :A :B :C :D :E :F :G :H. <a href="#coalton-classes-monad-class">Monad</a> :M &rArr; #[(:M :A) (:M :B) (:M :C) (:M :D) (:M :E) (:M :F) (:M :G) (:M :H)] &rarr; :M #[:A :B :C :D :E :F :G :H]</code>
 
 Flatten a tuple of wrapped values.
@@ -13289,7 +13289,7 @@ Flatten a tuple of wrapped values.
 
 ***
 
-#### <a href="#coalton-tuple-snd-value"><code>(SND #[_ B])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L54-L56">src</a></sub></sup><a name="coalton-tuple-snd-value"></a>
+#### <a href="#coalton-tuple-snd-value"><code>(SND ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L54-L56">src</a></sub></sup><a name="coalton-tuple-snd-value"></a>
 <code>&forall; :A :B. #[:A :B] &rarr; :B</code>
 
 Get the second element of a tuple.
@@ -13298,7 +13298,7 @@ Get the second element of a tuple.
 
 ***
 
-#### <a href="#coalton-tuple-swap-value"><code>(SWAP #[A B])</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L223-L225">src</a></sub></sup><a name="coalton-tuple-swap-value"></a>
+#### <a href="#coalton-tuple-swap-value"><code>(SWAP ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/library/tuple.ct#L223-L225">src</a></sub></sup><a name="coalton-tuple-swap-value"></a>
 <code>&forall; :A :B. #[:A :B] &rarr; #[:B :A]</code>
 
 Exchange the two elements of a tuple.
@@ -14332,7 +14332,7 @@ Note: Ord only compares the primal component.
 
 ### Values
 
-#### <a href="#coalton-xmath-dual-dual-part-value"><code>(DUAL-PART (DUAL _ D))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/xmath/dual.ct#L98-L100">src</a></sub></sup><a name="coalton-xmath-dual-dual-part-value"></a>
+#### <a href="#coalton-xmath-dual-dual-part-value"><code>(DUAL-PART ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/xmath/dual.ct#L98-L100">src</a></sub></sup><a name="coalton-xmath-dual-dual-part-value"></a>
 <code>&forall; :T. <a href="#coalton-xmath-dual-dual-type">Dual</a> :T &rarr; :T</code>
 
 The dual (i.e., derivative) part of a dual number.
@@ -14341,7 +14341,7 @@ The dual (i.e., derivative) part of a dual number.
 
 ***
 
-#### <a href="#coalton-xmath-dual-primal-part-value"><code>(PRIMAL-PART (DUAL P _))</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/xmath/dual.ct#L93-L95">src</a></sub></sup><a name="coalton-xmath-dual-primal-part-value"></a>
+#### <a href="#coalton-xmath-dual-primal-part-value"><code>(PRIMAL-PART ARG1)</code></a> <sup><sub>[FUNCTION] · <a href="https://github.com/coalton-lang/coalton/tree/main/xmath/dual.ct#L93-L95">src</a></sub></sup><a name="coalton-xmath-dual-primal-part-value"></a>
 <code>&forall; :T. <a href="#coalton-xmath-dual-dual-type">Dual</a> :T &rarr; :T</code>
 
 The primal (i.e., real) part of a dual number.
