@@ -1798,7 +1798,7 @@ Signal a `Panic` whose message is the result of applying the CL format string DA
 
 Internally mutable cell.
 
-In release mode, a locally bound `Cell :a` created with `new` that does not
+In Release mode, a locally bound `Cell :a` created with `new` that does not
 escape its lexical scope (i.e., is used only with `read`, `write!`, `swap!`, and
 operations that inline to them such as `update!`, `update-swap!`, `increment!`,
 `decrement!`, `push!`, and `pop!`, including inside `for` loops, `match`/`if`
@@ -1849,7 +1849,7 @@ Add one to the contents of `cel`, storing and returning the new value.
 
 Create a new mutable cell containing `data`.
 
-In release mode, if the resulting `Cell` is bound locally and never escapes, the
+In Release mode, if the resulting `Cell` is bound locally and never escapes, the
 compiler eliminates the `cell-internal` allocation and stores `data` in a typed
 local lexical variable.
 
@@ -10195,7 +10195,7 @@ The type of a drawn value usually follows from how it is used, and determines th
     :until (== i n)))
 ```
 
-A distribution can be made once and drawn from any number of times, as `die` is here, or made in the call to `draw!`. In release mode the two are equally fast.
+A distribution can be made once and drawn from any number of times, as `die` is here, or made in the call to `draw!`. In Release mode the two are equally fast.
 
 To get the same values every time a program runs, for example in a simulation or a test, seed a generator with a number instead:
 
@@ -10373,7 +10373,7 @@ A new source, which cycles through fixed words, for example to test code that co
 
 ## Performance
 
-`draw!`, the distribution constructors, and the source methods are inlined. When the types of the source and the distribution are known at compile time, for example because the source is declared as a `DefaultGenerator` or a `Xoshiro256`, drawing compiles to straight-line code that allocates nothing. In release mode, with a `Xoshiro256` or `DefaultGenerator`, a word, a standard value, or a value from an interval of a fixed-width integer or float type then takes one or two nanoseconds, and a Bernoulli, normal, or exponential value a few nanoseconds, whether the distribution is stored in a variable or made in the call to `draw!`, as in `(rand:draw! gen (rand:uniform 0 n))`. Development mode, which favors redefinition over speed, reads the parameters of a distribution stored in a variable through function calls, which makes drawing from it several times slower.
+`draw!`, the distribution constructors, and the source methods are inlined. When the types of the source and the distribution are known at compile time, for example because the source is declared as a `DefaultGenerator` or a `Xoshiro256`, drawing compiles to straight-line code that allocates nothing. In Release mode, with a `Xoshiro256` or `DefaultGenerator`, a word, a standard value, or a value from an interval of a fixed-width integer or float type then takes one or two nanoseconds, and a Bernoulli, normal, or exponential value a few nanoseconds, whether the distribution is stored in a variable or made in the call to `draw!`, as in `(rand:draw! gen (rand:uniform 0 n))`. Dev mode, which favors redefinition over speed, reads the parameters of a distribution stored in a variable through function calls, which makes drawing from it several times slower.
 
 Code that is generic in the type of its source or distribution calls their methods through their dictionaries, which is also several times slower.
 
